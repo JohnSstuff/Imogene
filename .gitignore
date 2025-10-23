@@ -32,3 +32,6 @@ bin/
 /*.png
 /*.bmp
 /*.jpg
+/build/
+/.gradle/
+/gradle/

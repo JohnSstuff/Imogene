@@ -21,6 +21,7 @@ import javax.swing.*;
 import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.util.Stack;
 
 public class ImageScreen extends JPanel {
 
@@ -36,6 +37,9 @@ public class ImageScreen extends JPanel {
     public static GeneticAlgorithm currentGA;
     public static boolean halt;
 
+    //Undo/Redo Stack
+    private static final Stack<BitMapImage> undoStack = new Stack<>();
+    private static final Stack<BitMapImage> redoStack = new Stack<>();
     // Singleton pattern
     private static final ImageScreen instance = new ImageScreen();
 
@@ -44,6 +48,7 @@ public class ImageScreen extends JPanel {
     }
 
     public ImageScreen() {
+
 
         // Border layout to accommodate the central image screen and the two sidebars
         super(new BorderLayout());
@@ -93,6 +98,30 @@ public class ImageScreen extends JPanel {
             }
         }
     }
+    public static void saveState() {
+        if (currentImage != null) {
+            // Deep copy to avoid shared references
+            undoStack.push(new BitMapImage(currentImage.getRgb()));
+            redoStack.clear(); // once you make a new change, redo history is invalid
+        }
+    }
+
+    public static void undo() {
+        if (!undoStack.isEmpty()) {
+            redoStack.push(new BitMapImage(currentImage.getRgb()));
+            currentImage = undoStack.pop();
+            redraw();
+        }
+    }
+
+    public static void redo() {
+        if (!redoStack.isEmpty()) {
+            undoStack.push(new BitMapImage(currentImage.getRgb()));
+            currentImage = redoStack.pop();
+            redraw();
+        }
+    }
+
 
 
 }
