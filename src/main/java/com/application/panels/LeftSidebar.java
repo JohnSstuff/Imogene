@@ -343,6 +343,24 @@ public class LeftSidebar extends JPanel {
         btnRedo.setAlignmentX(Component.CENTER_ALIGNMENT);
         btnUndo.setMaximumSize(new Dimension(Integer.MAX_VALUE, btnUndo.getPreferredSize().height));
         btnRedo.setMaximumSize(new Dimension(Integer.MAX_VALUE, btnRedo.getPreferredSize().height));
+
+        //Allows for hotkey binds for undo & redo
+        InputMap inputMap = getInputMap(JComponent.WHEN_IN_FOCUSED_WINDOW);
+        ActionMap actionMap = getActionMap();
+
+        inputMap.put(KeyStroke.getKeyStroke("control Z"), "undo");
+        inputMap.put(KeyStroke.getKeyStroke("control Y"), "redo");
+
+        actionMap.put("undo", new AbstractAction() {
+            @Override public void actionPerformed(ActionEvent e) {
+                ImageScreen.undo();
+            }
+        });
+        actionMap.put("redo", new AbstractAction() {
+            @Override public void actionPerformed(ActionEvent e) {
+                ImageScreen.redo();
+            }
+        });
     }
 
     public void setRemote(boolean remote) {
