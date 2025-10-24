@@ -1,7 +1,5 @@
 import com.application.FontManager;
-import com.application.panels.ApplicationWindow;
 import com.application.panels.ImageScreen;
-import com.application.panels.LeftSidebar;
 import com.utils.BitMapImage;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
@@ -13,6 +11,7 @@ import static org.junit.jupiter.api.Assertions.*;
 
 public class UndoRedoTests {
     private final Random random = new Random();
+
     @Test
     public void testUndoRedo() {
 
@@ -24,8 +23,8 @@ public class UndoRedoTests {
         //Next lets change the image!
         BitMapImage modified = new BitMapImage(ImageScreen.currentImage.getRgb());
         int[][][] rgb = modified.getRgb();
-        for (int y = 0; y < modified.getHeight()-1; y++) {
-            for (int x = 0; x < modified.getWidth()-1; x++) {
+        for (int y = 0; y < modified.getHeight() - 1; y++) {
+            for (int x = 0; x < modified.getWidth() - 1; x++) {
                 rgb[y][x][0] = random.nextInt(256);
                 rgb[y][x][1] = random.nextInt(256);
                 rgb[y][x][2] = random.nextInt(256);
