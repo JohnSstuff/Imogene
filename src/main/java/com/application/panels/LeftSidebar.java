@@ -9,6 +9,12 @@ import com.utils.ImageUtils;
 import javax.swing.*;
 import java.awt.*;
 import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
+// added imports to save files (FileInputStream & FileOutputStream)
+import java.io.FileInputStream;
+import java.io.FileOutputStream;
+// adding IOException as a fail safe
+import java.io.IOException;
 
 import static com.application.panels.ImageScreen.saveState;
 
@@ -24,6 +30,27 @@ public class LeftSidebar extends JPanel {
     private boolean remote = false;
 
     // Buttons moved out for visibility customisation
+    private final JButton generateRandom;
+    private final JButton generateColour;
+    private final JButton filterGrayscale;
+    private final JButton filterSmoothSoft;
+    private final JButton filterSmoothMedium;
+    private final JButton filterSmoothHard;
+    private final JButton filterInvert;
+    private final JButton redRebalance;
+    private final JButton greenRebalance;
+    private final JButton blueRebalance;
+    private final JButton btnRedOntoGreen;
+    private final JButton btnGreenOntoBlue;
+    private final JButton btnBlueOntoRed;
+    private final JButton btnHueOntoSaturation;
+    private final JButton btnSaturationOntoLightness;
+    private final JButton btnLightnessOntoHue;
+    //Adding save and load buttons here
+    private JButton btnToSave;
+    private JButton btnToLoad;
+    private FileInputStream imgIn;
+    private FileOutputStream imgOut;
     private final JButton generateRandom;
     private final JButton generateColour;
     private final JButton filterGrayscale;
@@ -64,6 +91,33 @@ public class LeftSidebar extends JPanel {
                 ImageScreen.currentImage = ImageGenerator.randomPixels(ImageScreen.currentImageHeight, ImageScreen.currentImageWidth);
             }
             ImageScreen.redraw();
+        });
+
+        //Save file button actions
+        JLabel labelSaveOrLoad = new JLabel("Save/Load");
+        btnToSave = new JButton("Save");
+        btnToSave.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                //This will be how we select the file we want to save to.
+                JFileChooser chooseFiles = new JFileChooser();
+                chooseFiles.showOpenDialog(null); // select file
+                /*
+                 * This was used to debug and read an output. Returns integer
+                 *System.out.println(chooseFiles.showOpenDialog(null));
+                 */
+                //This will be how we copy the current image and save it to a directory
+                //Copy current image WIP
+            }
+        });
+
+        //Load file button actions
+        btnToLoad = new JButton("Load");
+        btnToLoad.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                //format there will also be an error here for now
+            }
         });
 
         generateColour = new JButton("Generate Colour");
@@ -360,6 +414,11 @@ public class LeftSidebar extends JPanel {
         add(btnSaturationOntoLightness);
         add(btnLightnessOntoHue);
 
+        //Save/Load button adding
+        add(labelSaveOrLoad);
+        add(btnToSave);
+        add(btnToLoad);
+
         // Center all buttons and labels of the left sidebar
         lblGeneration.setAlignmentX(Component.CENTER_ALIGNMENT);
         generateRandom.setAlignmentX(Component.CENTER_ALIGNMENT);
@@ -370,6 +429,8 @@ public class LeftSidebar extends JPanel {
         filterSmoothMedium.setAlignmentX(Component.CENTER_ALIGNMENT);
         filterSmoothHard.setAlignmentX(Component.CENTER_ALIGNMENT);
         filterInvert.setAlignmentX(Component.CENTER_ALIGNMENT);
+        //Save/Load label centre
+        labelSaveOrLoad.setAlignmentX(Component.CENTER_ALIGNMENT);
         //spectrumMaping.setAlignmentX(Component.CENTER_ALIGNMENT);
         redRebalance.setAlignmentX(Component.CENTER_ALIGNMENT);
         greenRebalance.setAlignmentX(Component.CENTER_ALIGNMENT);
@@ -381,6 +442,9 @@ public class LeftSidebar extends JPanel {
         btnHueOntoSaturation.setAlignmentX(Component.CENTER_ALIGNMENT);
         btnSaturationOntoLightness.setAlignmentX(Component.CENTER_ALIGNMENT);
         btnLightnessOntoHue.setAlignmentX(Component.CENTER_ALIGNMENT);
+        //Save/Load button centre
+        btnToSave.setAlignmentX(Component.CENTER_ALIGNMENT);
+        btnToLoad.setAlignmentX(Component.CENTER_ALIGNMENT);
 
         // Set all button widths to full width of the left sidebar
         generateRandom.setMaximumSize(new Dimension(Integer.MAX_VALUE, generateRandom.getPreferredSize().height));
@@ -390,6 +454,9 @@ public class LeftSidebar extends JPanel {
         filterSmoothMedium.setMaximumSize(new Dimension(Integer.MAX_VALUE, filterSmoothMedium.getPreferredSize().height));
         filterSmoothHard.setMaximumSize(new Dimension(Integer.MAX_VALUE, filterSmoothHard.getPreferredSize().height));
         filterInvert.setMaximumSize(new Dimension(Integer.MAX_VALUE, filterInvert.getPreferredSize().height));
+        //Save/Load width
+        btnToSave.setMaximumSize(new Dimension(Integer.MAX_VALUE, btnToSave.getPreferredSize().height));
+        btnToLoad.setMaximumSize(new Dimension(Integer.MAX_VALUE, btnToLoad.getPreferredSize().height));
         //spectrumMaping.setMaximumSize(new Dimension(Integer.MAX_VALUE, spectrumMaping.getPreferredSize().height));
         redRebalance.setMaximumSize(new Dimension(Integer.MAX_VALUE, redRebalance.getPreferredSize().height));
         greenRebalance.setMaximumSize(new Dimension(Integer.MAX_VALUE, greenRebalance.getPreferredSize().height));
