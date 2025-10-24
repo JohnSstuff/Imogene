@@ -92,8 +92,8 @@ public class ImageScreen extends JPanel {
 
     private static void paintImage(BitMapImage image) {
         int[][][] bitmap = image.getRgb();
-        for(int y = 0; y < ImageScreen.currentImageHeight; y++) {
-            for(int x = 0; x < ImageScreen.currentImageWidth; x++) {
+        for(int y = 0; y < image.getHeight(); y++) {
+            for(int x = 0; x < image.getWidth(); x++) {
                 drawPixel(x, y, new Color(bitmap[y][x][0], bitmap[y][x][1], bitmap[y][x][2]));
             }
         }
