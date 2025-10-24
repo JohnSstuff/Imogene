@@ -111,12 +111,14 @@ public class LeftSidebar extends JPanel {
             }
         });
 
-        //Load file button actions
+         //Load file button actions
         btnToLoad = new JButton("Load");
         btnToLoad.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
-                //format there will also be an error here for now
+                //Used JFileChooser the same way as you have to open files with this.
+                JFileChooser chooseFiles = new JFileChooser();
+                chooseFiles.getSelectedFile(); // select file to load
             }
         });
 
