@@ -10,11 +10,14 @@ import javax.swing.*;
 import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
-// added imports to save files (FileInputStream & FileOutputStream)
+// These will help with saving the image
+import java.awt.image.BufferedImage;
+import javax.imageio.ImageIO;
 import java.io.FileInputStream;
 import java.io.FileOutputStream;
-// adding IOException as a fail safe
-import java.io.IOException;
+import java.io.File;
+//using fileChooser so we can filter file types to save as
+import javax.swing.filechooser.FileNameExtensionFilter;
 
 import static com.application.panels.ImageScreen.saveState;
 
@@ -49,27 +52,11 @@ public class LeftSidebar extends JPanel {
     //Adding save and load buttons here
     private JButton btnToSave;
     private JButton btnToLoad;
+    //These will help save the image
     private FileInputStream imgIn;
     private FileOutputStream imgOut;
-    private final JButton generateRandom;
-    private final JButton generateColour;
-    private final JButton filterGrayscale;
-    private final JButton filterSmoothSoft;
-    private final JButton filterSmoothMedium;
-    private final JButton filterSmoothHard;
-    private final JButton filterInvert;
-    private final JButton redRebalance;
-    private final JButton greenRebalance;
-    private final JButton blueRebalance;
-    private final JButton btnRedOntoGreen;
-    private final JButton btnGreenOntoBlue;
-    private final JButton btnBlueOntoRed;
-    private final JButton btnHueOntoSaturation;
-    private final JButton btnSaturationOntoLightness;
-    private final JButton btnLightnessOntoHue;
+    private BufferedImage img;
 
-    JButton btnUndo = new JButton("Undo");
-    JButton btnRedo = new JButton("Redo");
 
 
     public LeftSidebar() {
@@ -99,19 +86,37 @@ public class LeftSidebar extends JPanel {
         btnToSave.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
+                //Condition for if there's nothing currently generated. Then we return a message instead of going to save
+                if(img == null){
+                    JOptionPane.showMessageDialog(null, "No current image");
+                    return;
+                }
                 //This will be how we select the file we want to save to.
                 JFileChooser chooseFiles = new JFileChooser();
-                chooseFiles.showOpenDialog(null); // select file
+                //Adding file types to save as
+                chooseFiles.setFileFilter((new FileNameExtensionFilter("png","jpeg", "jpg")));
+                chooseFiles.showOpenDialog(null); // select directory to save to
+
+                //copying image and saving it as a png/jpeg/jpg
+                if(chooseFiles.showSaveDialog(null) == JFileChooser.APPROVE_OPTION){
+                    File chosenFile = chooseFiles.getSelectedFile();
+                    if(!chosenFile.getName().toLowerCase().endsWith(".png")) {
+                        chosenFile = new File(chosenFile.getAbsolutePath() + ".png");
+                    }
+                    try{
+                        JOptionPane.showMessageDialog(null,  "image saved successfully");
+                    } catch(Exception e1){
+                        JOptionPane.showMessageDialog(null, "image save failed");
+                    }
+                }
                 /*
                  * This was used to debug and read an output. Returns integer
                  *System.out.println(chooseFiles.showOpenDialog(null));
                  */
-                //This will be how we copy the current image and save it to a directory
-                //Copy current image WIP
             }
         });
 
-         //Load file button actions
+        //Load file button actions
         btnToLoad = new JButton("Load");
         btnToLoad.addActionListener(new ActionListener() {
             @Override
