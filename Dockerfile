@@ -13,7 +13,6 @@ COPY . .
 RUN gradle clean build test
 
 ##now our actual container
-
 FROM eclipse-temurin:24-alpine
 
 ENV ARTIFACT_NAME=Imogene-*.jar
@@ -22,8 +21,6 @@ ENV APP_HOME=/usr/app/
 WORKDIR $APP_HOME
 
 COPY --from=TEMP_BUILD_IMAGE $APP_HOME/build/libs/$ARTIFACT_NAME .
-
-
 
 EXPOSE 8080
 
