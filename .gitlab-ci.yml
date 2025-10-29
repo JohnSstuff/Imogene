@@ -56,11 +56,6 @@ build-docker-image:
   rules:
     # Run only when a tag is pushed (release)
     - if: '$CI_COMMIT_BRANCH == "feature/undoredo"'
-      changes:
-        - Dockerfile
-        - build.gradle*
-        - settings.gradle*
-        - src/**/*
   artifacts:
     expire_in: 1 week
     reports:
