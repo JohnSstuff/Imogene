@@ -1,26 +1,11 @@
 package com.application.panels;
 
 import com.GA.GeneticAlgorithm;
-import com.GA.crossover.BlendCrossover;
-import com.GA.crossover.CrossoverFunction;
-import com.GA.crossover.EnsembleCrossoverFunction;
-import com.GA.crossover.PixelwiseRGBCrossover;
-import com.GA.fitness.*;
-import com.GA.fitness.adjustment.FitnessAdjustment;
-import com.GA.fitness.adjustment.NormalisationAdjustment;
-import com.GA.generation.GenerationFunction;
-import com.GA.generation.RandomBitmapGeneration;
-import com.GA.mutation.*;
-import com.GA.selection.RouletteWheelSelection;
-import com.GA.selection.SelectionFunction;
-import com.application.Application;
 import com.utils.BitMapImage;
-import com.utils.ImageRW;
 
 import javax.swing.*;
 import java.awt.*;
-import java.awt.event.ActionEvent;
-import java.awt.event.ActionListener;
+import java.util.Stack;
 
 public class ImageScreen extends JPanel {
 
@@ -36,6 +21,9 @@ public class ImageScreen extends JPanel {
     public static GeneticAlgorithm currentGA;
     public static boolean halt;
 
+    //Undo/Redo Stack
+    private static final Stack<BitMapImage> undoStack = new Stack<>();
+    private static final Stack<BitMapImage> redoStack = new Stack<>();
     // Singleton pattern
     private static final ImageScreen instance = new ImageScreen();
 
@@ -44,6 +32,7 @@ public class ImageScreen extends JPanel {
     }
 
     public ImageScreen() {
+
 
         // Border layout to accommodate the central image screen and the two sidebars
         super(new BorderLayout());
@@ -87,12 +76,36 @@ public class ImageScreen extends JPanel {
 
     private static void paintImage(BitMapImage image) {
         int[][][] bitmap = image.getRgb();
-        for(int y = 0; y < ImageScreen.currentImageHeight; y++) {
-            for(int x = 0; x < ImageScreen.currentImageWidth; x++) {
+        for(int y = 0; y < image.getHeight(); y++) {
+            for(int x = 0; x < image.getWidth(); x++) {
                 drawPixel(x, y, new Color(bitmap[y][x][0], bitmap[y][x][1], bitmap[y][x][2]));
             }
         }
     }
+    public static void saveState() {
+        if (currentImage != null) {
+            // Deep copy to avoid shared references
+            undoStack.push(new BitMapImage(currentImage.getRgb()));
+            redoStack.clear(); // once you make a new change, redo history is invalid
+        }
+    }
+
+    public static void undo() {
+        if (!undoStack.isEmpty()) {
+            redoStack.push(new BitMapImage(currentImage.getRgb()));
+            currentImage = undoStack.pop();
+            redraw();
+        }
+    }
+
+    public static void redo() {
+        if (!redoStack.isEmpty()) {
+            undoStack.push(new BitMapImage(currentImage.getRgb()));
+            currentImage = redoStack.pop();
+            redraw();
+        }
+    }
+
 
 
 }
