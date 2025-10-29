@@ -4,8 +4,6 @@ import javax.swing.*;
 import java.awt.*;
 import java.awt.image.BufferedImage;
 
-import static com.application.panels.ImageScreen.saveState;
-
 public class DrawingPanel extends JPanel {
     private BufferedImage canvas;
 
@@ -29,7 +27,6 @@ public class DrawingPanel extends JPanel {
 
     public void clearCanvas() {
         Graphics2D g2d = canvas.createGraphics();
-        saveState();
         g2d.setColor(Color.WHITE);
         g2d.fillRect(0, 0, getWidth(), getHeight());
         g2d.dispose();
