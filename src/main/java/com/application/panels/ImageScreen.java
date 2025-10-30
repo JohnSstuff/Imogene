@@ -1,33 +1,19 @@
 package com.application.panels;
 
 import com.GA.GeneticAlgorithm;
-import com.GA.crossover.BlendCrossover;
-import com.GA.crossover.CrossoverFunction;
-import com.GA.crossover.EnsembleCrossoverFunction;
-import com.GA.crossover.PixelwiseRGBCrossover;
-import com.GA.fitness.*;
-import com.GA.fitness.adjustment.FitnessAdjustment;
-import com.GA.fitness.adjustment.NormalisationAdjustment;
-import com.GA.generation.GenerationFunction;
-import com.GA.generation.RandomBitmapGeneration;
-import com.GA.mutation.*;
-import com.GA.selection.RouletteWheelSelection;
-import com.GA.selection.SelectionFunction;
-import com.application.Application;
 import com.utils.BitMapImage;
-import com.utils.ImageRW;
 
 import javax.swing.*;
 import java.awt.*;
 import java.awt.event.ActionEvent;
-import java.awt.event.ActionListener;
 
 public class ImageScreen extends JPanel {
 
     public static DrawingPanel drawingPanel;
 
-    public static final boolean UPSCALE = true;
-    public static final int UPSCALE_FACTOR = 6;
+    // Make UPSCALE mutable so tests and runtime can toggle it
+    public static boolean UPSCALE = true;
+    public static int UPSCALE_FACTOR = 6;
 
     public static int currentImageHeight = 100;
     public static int currentImageWidth = 133;
@@ -35,6 +21,9 @@ public class ImageScreen extends JPanel {
     public static BitMapImage currentImage;
     public static GeneticAlgorithm currentGA;
     public static boolean halt;
+
+    //Keep a reference to the split pane to update the drawing panel later
+    private final JSplitPane splitLeftCenter;
 
     // Singleton pattern
     private static final ImageScreen instance = new ImageScreen();
@@ -59,15 +48,110 @@ public class ImageScreen extends JPanel {
         JPanel rightPanel = RightSidebar.getInstance();
 
         // Create splitPanes to separate the screen into three resizable panels
-        JSplitPane splitLeftCenter = new JSplitPane(JSplitPane.HORIZONTAL_SPLIT, leftPanel, drawingPanel);
-        splitLeftCenter .setResizeWeight(0.10);
+        splitLeftCenter = new JSplitPane(JSplitPane.HORIZONTAL_SPLIT, leftPanel, drawingPanel);
+        splitLeftCenter.setResizeWeight(0.10);
         JSplitPane splitAll = new JSplitPane(JSplitPane.HORIZONTAL_SPLIT, splitLeftCenter, rightPanel);
         splitAll.setResizeWeight(0.85);
 
-        // Create the image screen JPanel and return it
-        setLayout(new BorderLayout()); // TODO: why is this here?
+        // Add control panel for resizing & scaling
+        JPanel controlPanel = createControlPanel();
+
+        // Add everything to main panel
+        setLayout(new BorderLayout());
+        add(controlPanel, BorderLayout.NORTH);  // Controls at the top
         add(splitAll, BorderLayout.CENTER);
 
+    }
+
+    /**
+     * Creates a small control panel at the top of the window with:
+     * width, height, upscale factor and apply changes button
+     */
+    private JPanel createControlPanel() {
+        JPanel panel = new JPanel();
+        panel.setLayout(new FlowLayout(FlowLayout.LEFT));
+
+        //Spinners for user input
+        JSpinner widthSpinner = new JSpinner(new SpinnerNumberModel(currentImageWidth, 10, 2000, 10));
+        JSpinner heightSpinner = new JSpinner(new SpinnerNumberModel(currentImageHeight, 10, 2000, 10));
+        JSpinner upscaleSpinner = new JSpinner(new SpinnerNumberModel(UPSCALE_FACTOR, 1, 20, 1));
+
+        JButton applyButton = new JButton("Apply Changes");
+
+        //Add components to panel
+        panel.add(new JLabel("Width:"));
+        panel.add(widthSpinner);
+        panel.add(new JLabel("Height:"));
+        panel.add(heightSpinner);
+        panel.add(new JLabel("Upscale:"));
+        panel.add(upscaleSpinner);
+        panel.add(applyButton);
+
+        applyButton.addActionListener(this::applyButtonAction);
+
+        return panel;
+    }
+
+    /**
+     * Apply Changes button:
+     * Updates the static image size and upscale factor, replaces the drawing panel in the split pane, and redraws the image if one is loaded.
+     */
+    private void applyButtonAction(ActionEvent e) {
+
+        //Find the Jspinner components from the control panel
+        JSpinner widthSpinner = null;
+        JSpinner heightSpinner = null;
+        JSpinner upscaleSpinner = null;
+
+        Component north = ((BorderLayout) this.getLayout()).getLayoutComponent(BorderLayout.NORTH);
+        if (north instanceof JPanel) {
+            Component[] comps = ((JPanel) north).getComponents();
+            int spinnerCount = 0;
+            for (Component c : comps) {
+                if (c instanceof JSpinner) {
+                    if (spinnerCount == 0) widthSpinner = (JSpinner) c;
+                    else if (spinnerCount == 1) heightSpinner = (JSpinner) c;
+                    else if (spinnerCount == 2) upscaleSpinner = (JSpinner) c;
+                    spinnerCount++;
+                }
+            }
+        }
+
+        if (widthSpinner == null || heightSpinner == null || upscaleSpinner == null) {
+            return;
+        }
+
+        //Get values
+        int newWidth = (int) widthSpinner.getValue();
+        int newHeight = (int) heightSpinner.getValue();
+        int newScale = (int) upscaleSpinner.getValue();
+
+        //Update values
+        currentImageWidth = newWidth;
+        currentImageHeight = newHeight;
+        UPSCALE_FACTOR = newScale;
+
+        //Replace existing drawing pane; with new one of updated size
+        DrawingPanel newPanel = new DrawingPanel(currentImageHeight, currentImageWidth);
+        newPanel.setLayout(new GridBagLayout());
+        if (splitLeftCenter != null) {
+            splitLeftCenter.setRightComponent(newPanel);
+        }
+        drawingPanel = newPanel;
+
+        revalidate();
+        repaint();
+
+        // Redraw if we have an image loaded
+        if (currentImage != null) {
+            redraw();
+        }
+
+        //Confirmation message
+        JOptionPane.showMessageDialog(null,
+                "Updated image size to " + newWidth + "x" + newHeight +
+                        " with upscale factor " + newScale,
+                "Settings Applied", JOptionPane.INFORMATION_MESSAGE);
     }
 
     public static void drawPixel(int x, int y, Color color) {
@@ -82,13 +166,17 @@ public class ImageScreen extends JPanel {
     }
 
     public static void redraw() {
+        if (ImageScreen.currentImage == null) return;
         paintImage(ImageScreen.currentImage);
     }
 
     private static void paintImage(BitMapImage image) {
+        if (image == null) return;
         int[][][] bitmap = image.getRgb();
-        for(int y = 0; y < ImageScreen.currentImageHeight; y++) {
-            for(int x = 0; x < ImageScreen.currentImageWidth; x++) {
+        int maxY = Math.min(ImageScreen.currentImageHeight, bitmap.length);
+        int maxX = Math.min(ImageScreen.currentImageWidth, (bitmap.length > 0 ? bitmap[0].length : 0));
+        for(int y = 0; y < maxY; y++) {
+            for(int x = 0; x < maxX; x++) {
                 drawPixel(x, y, new Color(bitmap[y][x][0], bitmap[y][x][1], bitmap[y][x][2]));
             }
         }
