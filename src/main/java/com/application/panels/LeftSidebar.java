@@ -4,6 +4,7 @@ import com.API.FilterConnector;
 import com.API.GenerationConnector;
 import com.GA.ImageGenerator;
 import com.GA.generation.RandomColorGeneration;
+import com.utils.BitMapImage;
 import com.utils.ImageUtils;
 
 import javax.swing.*;
@@ -13,9 +14,8 @@ import java.awt.event.ActionListener;
 // These will help with saving the image
 import java.awt.image.BufferedImage;
 import javax.imageio.ImageIO;
-import java.io.FileInputStream;
-import java.io.FileOutputStream;
 import java.io.File;
+import java.io.IOException;
 //using fileChooser so we can filter file types to save as
 import javax.swing.filechooser.FileNameExtensionFilter;
 
@@ -52,11 +52,6 @@ public class LeftSidebar extends JPanel {
     //Adding save and load buttons here
     private JButton btnToSave;
     private JButton btnToLoad;
-    //These will help save the image
-    private FileInputStream imgIn;
-    private FileOutputStream imgOut;
-    private BufferedImage img;
-
 
 
     public LeftSidebar() {
@@ -86,33 +81,45 @@ public class LeftSidebar extends JPanel {
         btnToSave.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
+                //This will be how we select the file we want to save to.
+                JFileChooser chooseFiles = new JFileChooser();
+                //making it easier to identify more file types in one go so none of them appear twice
+                FileNameExtensionFilter fTypes = new FileNameExtensionFilter("png", "PNG Image","jpg", "jpeg", "gif");
+                //object representing the file we want to save("." meaning the directory we're saving to)
+                File fileIn = new File("." +  fTypes);
+                chooseFiles.setFileFilter(fTypes);
+                chooseFiles.showOpenDialog(null); // select directory to save to
+
                 //Condition for if there's nothing currently generated. Then we return a message instead of going to save
-                if(img == null){
+                if(fileIn == null){
                     JOptionPane.showMessageDialog(null, "No current image");
                     return;
                 }
-                //This will be how we select the file we want to save to.
-                JFileChooser chooseFiles = new JFileChooser();
-                //Adding file types to save as
-                chooseFiles.setFileFilter((new FileNameExtensionFilter("png","jpeg", "jpg")));
-                chooseFiles.showOpenDialog(null); // select directory to save to
 
-                //copying image and saving it as a png/jpeg/jpg
-                if(chooseFiles.showSaveDialog(null) == JFileChooser.APPROVE_OPTION){
-                    File chosenFile = chooseFiles.getSelectedFile();
-                    if(!chosenFile.getName().toLowerCase().endsWith(".png")) {
-                        chosenFile = new File(chosenFile.getAbsolutePath() + ".png");
+                if(fileIn != null){
+                    //copying image and saving it as a png/PNG Image/jpeg/jpg/gif
+                    if(chooseFiles.showSaveDialog(null) == JFileChooser.APPROVE_OPTION){
+                        File chosenFile = chooseFiles.getSelectedFile();
+                        if(!chosenFile.getName().toLowerCase().endsWith(String.valueOf(fTypes))) {
+                            chosenFile = new File(chosenFile.getAbsolutePath() + fTypes);
+                        }
+                        try{
+                            //using this to read the image and recognise its there
+                            BufferedImage saveImg = ImageIO.read(fileIn);
+                            //will take current image and copy that to a directory (I've called it a file that's quite confusing, might change this later)
+                            ImageIO.write(saveImg, String.valueOf(fTypes), chosenFile);
+
+                            JOptionPane.showMessageDialog(null,  "image saved successfully");
+                        } catch(Exception e1){
+                            JOptionPane.showMessageDialog(null, "image save failed");
+                        }
+                        System.out.println(chooseFiles.showOpenDialog(null));
                     }
-                    try{
-                        JOptionPane.showMessageDialog(null,  "image saved successfully");
-                    } catch(Exception e1){
-                        JOptionPane.showMessageDialog(null, "image save failed");
-                    }
+                    /*
+                    * This was used to debug and read an output. Returns integer
+                    *System.out.println(chooseFiles.showOpenDialog(null));
+                     */
                 }
-                /*
-                 * This was used to debug and read an output. Returns integer
-                 *System.out.println(chooseFiles.showOpenDialog(null));
-                 */
             }
         });
 
