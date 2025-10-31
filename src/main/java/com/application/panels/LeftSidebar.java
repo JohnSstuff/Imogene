@@ -238,6 +238,9 @@ public class LeftSidebar extends JPanel {
 
                         //Uploads image to the DrawingPanel
                         ImageScreen.redraw();
+                        //Repaint the image panel
+                        ImageScreen.getInstance().revalidate();
+                        ImageScreen.getInstance().repaint();
 
                         JOptionPane.showMessageDialog(null,
                                 "Image loaded successfully");
