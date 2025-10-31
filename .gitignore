@@ -34,6 +34,9 @@ bin/
 /*.png
 /*.bmp
 /*.jpg
+/build/
+/.gradle/
+/gradle/
 
 ### Gradle build and cache ###
 .gradle/

@@ -3,12 +3,15 @@ package com.application.panels;
 import com.application.Application;
 import com.utils.BitMapImage;
 import com.utils.ImageUtils;
-
+import com.API.GAConnector;
+import java.io.IOException;
 import javax.swing.*;
 import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.util.function.Function;
+
+import static com.application.panels.ImageScreen.saveState;
 
 public class GAGenerationsPanel extends JPanel {
 
@@ -33,14 +36,14 @@ public class GAGenerationsPanel extends JPanel {
         JButton btnReset = new JButton("Reset");
         JButton btnApplySmoothing = new JButton("Apply Smoothing");
         JButton btnSaveAsGif = new JButton("Save as GIF");
+
         btnRun.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
                 int generations;
                 try {
                     generations = Integer.parseInt(txtGenerations.getText());
-                }
-                catch (NumberFormatException ex) {
+                } catch (NumberFormatException ex) {
                     System.out.println("Can't interpret \"" + txtGenerations.getText() + "\" as an integer");
                     return;
                 }
@@ -50,30 +53,70 @@ public class GAGenerationsPanel extends JPanel {
                 btnReset.setEnabled(false);
                 btnApplySmoothing.setEnabled(false);
                 generationsRunning = generations;
-                new Thread(() -> {
-                    status = "Running";
-                    updateStatusString();
-                    for(int i = 0; i < generations; i++) {
-                        if(ImageScreen.halt) break;
-                        currentGenerationNumber = i + 1;
+
+                if(LeftSidebar.getInstance().isRemote()) {
+                    new Thread(() -> {
+                        String sessionID = null;
+                        try {
+                            GAParametersPanel paramsPanel = GAParametersPanel.getInstance();
+                            String paramsJson = paramsPanel.getParametersAsJson();
+
+                            sessionID = GAConnector.startGA(paramsJson);
+                            if (sessionID == null || sessionID.isEmpty()) {
+                                throw new IOException("Failed to get a valid session ID from the server.");
+                            }
+                        } catch (Exception ex) {
+                            ex.printStackTrace();
+                        }
+
+                        status = "Running";
                         updateStatusString();
-                        ImageScreen.currentGA.gaStep();
-                        if(ImageScreen.halt) break;
-                        //System.out.println("Step");
-                        SwingUtilities.invokeLater(() -> {
-                            ImageScreen.currentImage = ImageScreen.currentGA.best.getLast().getImage();
-                            ImageScreen.redraw();
-                        });
-                        //System.out.println("Thread painted");
-                    }
-                    btnRun.setEnabled(true);
-                    btnHalt.setEnabled(false);
-                    btnReset.setEnabled(true);
-                    btnApplySmoothing.setEnabled(true);
-                    status = "Finished";
-                    updateStatusString();
-                    //ga.finished = true; // TODO: no longer needed
-                }).start();
+                        for(int i = 0; i < generations; i++) {
+                            if(ImageScreen.halt) break;
+                            currentGenerationNumber = i + 1;
+                            updateStatusString();
+                            try {
+                                BitMapImage image = GAConnector.nextGA(sessionID);
+                                ImageScreen.currentImage = image;
+                            } catch (Exception ex) {
+                                ex.printStackTrace();
+                                break;
+                            }
+                            if(ImageScreen.halt) break;
+                            SwingUtilities.invokeLater(() -> {
+                                ImageScreen.redraw();
+                            });
+                        }
+                        btnRun.setEnabled(true);
+                        btnHalt.setEnabled(false);
+                        btnReset.setEnabled(true);
+                        btnApplySmoothing.setEnabled(true);
+                        status = "Finished";
+                        updateStatusString();
+                    }).start();
+                } else {
+                    new Thread(() -> {
+                        status = "Running";
+                        updateStatusString();
+                        for(int i = 0; i < generations; i++) {
+                            if(ImageScreen.halt) break;
+                            currentGenerationNumber = i + 1;
+                            updateStatusString();
+                            ImageScreen.currentGA.gaStep();
+                            if(ImageScreen.halt) break;
+                            SwingUtilities.invokeLater(() -> {
+                                ImageScreen.currentImage = ImageScreen.currentGA.best.getLast().getImage();
+                                ImageScreen.redraw();
+                            });
+                        }
+                        btnRun.setEnabled(true);
+                        btnHalt.setEnabled(false);
+                        btnReset.setEnabled(true);
+                        btnApplySmoothing.setEnabled(true);
+                        status = "Finished";
+                        updateStatusString();
+                    }).start();
+                }
             }
         });
 
