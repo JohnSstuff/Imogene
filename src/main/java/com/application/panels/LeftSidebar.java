@@ -55,15 +55,14 @@ public class LeftSidebar extends JPanel {
         generateRandom.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
-                if(remote) {
+                if (remote) {
                     try {
                         saveState();
                         ImageScreen.currentImage = GenerationConnector.requestGeneration(GenerationConnector.RANDOM_BITMAP, ImageScreen.currentImageHeight, ImageScreen.currentImageWidth);
                     } catch (Exception ex) {
                         ex.printStackTrace();
                     }
-                }
-                else {
+                } else {
                     saveState();
                     ImageScreen.currentImage = ImageGenerator.randomPixels(ImageScreen.currentImageHeight, ImageScreen.currentImageWidth);
                 }
@@ -75,15 +74,14 @@ public class LeftSidebar extends JPanel {
         generateColour.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
-                if(remote) {
+                if (remote) {
                     try {
                         saveState();
                         ImageScreen.currentImage = GenerationConnector.requestGeneration(GenerationConnector.RANDOM_COLOUR, ImageScreen.currentImageHeight, ImageScreen.currentImageWidth);
                     } catch (Exception ex) {
                         ex.printStackTrace();
                     }
-                }
-                else {
+                } else {
                     saveState();
                     ImageScreen.currentImage = (new RandomColorGeneration()).generate(ImageScreen.currentImageHeight, ImageScreen.currentImageWidth).getImage();
                 }
@@ -98,15 +96,14 @@ public class LeftSidebar extends JPanel {
         filterGrayscale.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
-                if(remote) {
+                if (remote) {
                     try {
                         saveState();
                         ImageScreen.currentImage = FilterConnector.requestFilter(FilterConnector.FILTER_GRAYSCALE, ImageScreen.currentImage);
                     } catch (Exception ex) {
                         ex.printStackTrace();
                     }
-                }
-                else {
+                } else {
                     saveState();
                     ImageScreen.currentImage = ImageUtils.grayscale(ImageScreen.currentImage);
                 }
@@ -118,20 +115,17 @@ public class LeftSidebar extends JPanel {
         filterSmoothSoft.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
-<<<<<<< src/main/java/com/application/panels/LeftSidebar.java
                 if (remote) {
                     try {
                         ImageScreen.currentImage = FilterConnector.requestFilter(FilterConnector.FILTER_SMOOTH_SOFT, ImageScreen.currentImage);
+                        saveState();
                     } catch (Exception ex) {
                         ex.printStackTrace();
                     }
                 } else {
                     ImageScreen.currentImage = ImageUtils.smoothFilter(ImageScreen.currentImage, 0.8, 0.025);
-                } finally {
                     saveState();
                 }
-=======
->>>>>>> src/main/java/com/application/panels/LeftSidebar.java
                 ImageScreen.redraw();
             }
         });
@@ -140,20 +134,17 @@ public class LeftSidebar extends JPanel {
         filterSmoothMedium.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
-<<<<<<< src/main/java/com/application/panels/LeftSidebar.java
                 if (remote) {
                     try {
                         ImageScreen.currentImage = FilterConnector.requestFilter(FilterConnector.FILTER_SMOOTH_MEDIUM, ImageScreen.currentImage);
+                        saveState();
                     } catch (Exception ex) {
                         ex.printStackTrace();
                     }
                 } else {
                     ImageScreen.currentImage = ImageUtils.smoothFilter(ImageScreen.currentImage, 0.5, 0.0625);
-                }finally {
-                   saveState(); 
+                    saveState();
                 }
-=======
->>>>>>> src/main/java/com/application/panels/LeftSidebar.java
                 ImageScreen.redraw();
             }
         });
@@ -162,19 +153,19 @@ public class LeftSidebar extends JPanel {
         filterSmoothHard.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
-<<<<<<< src/main/java/com/application/panels/LeftSidebar.java
+
                 if (remote) {
                     try {
                         ImageScreen.currentImage = FilterConnector.requestFilter(FilterConnector.FILTER_SMOOTH_HARD, ImageScreen.currentImage);
+                        saveState();
                     } catch (Exception ex) {
                         ex.printStackTrace();
                     }
                 } else {
                     ImageScreen.currentImage = ImageUtils.smoothFilter(ImageScreen.currentImage, 0.2, 0.1);
-                }finally {
-                   saveState(); 
+                    saveState();
                 }
->>>>>>> src/main/java/com/application/panels/LeftSidebar.java
+
                 ImageScreen.redraw();
             }
         });
@@ -190,8 +181,7 @@ public class LeftSidebar extends JPanel {
                     } catch (Exception ex) {
                         ex.printStackTrace();
                     }
-                }
-                else {
+                } else {
                     saveState();
                     ImageScreen.currentImage = ImageUtils.invert(ImageScreen.currentImage);
                 }
@@ -203,20 +193,17 @@ public class LeftSidebar extends JPanel {
         redRebalance.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
-<<<<<<< src/main/java/com/application/panels/LeftSidebar.java
                 if (remote) {
                     try {
                         ImageScreen.currentImage = FilterConnector.requestFilter(FilterConnector.FILTER_RED_REBALANCE, ImageScreen.currentImage);
+                        saveState();
                     } catch (Exception ex) {
                         ex.printStackTrace();
                     }
                 } else {
                     ImageScreen.currentImage = ImageUtils.rgbBalancing(ImageScreen.currentImage, 0.6, 0.2, 0.2);
-                } finally {
-                   saveState(); 
+                    saveState();
                 }
-=======
->>>>>>> src/main/java/com/application/panels/LeftSidebar.java
                 ImageScreen.redraw();
             }
         });
@@ -225,20 +212,18 @@ public class LeftSidebar extends JPanel {
         greenRebalance.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
-<<<<<<< src/main/java/com/application/panels/LeftSidebar.java
+
                 if (remote) {
                     try {
                         ImageScreen.currentImage = FilterConnector.requestFilter(FilterConnector.FILTER_GREEN_REBALANCE, ImageScreen.currentImage);
+                        saveState();
                     } catch (Exception ex) {
                         ex.printStackTrace();
                     }
                 } else {
                     ImageScreen.currentImage = ImageUtils.rgbBalancing(ImageScreen.currentImage, 0.2, 0.6, 0.2);
-                } finally {
-                   saveState(); 
+                    saveState();
                 }
-=======
->>>>>>> src/main/java/com/application/panels/LeftSidebar.java
                 ImageScreen.redraw();
             }
         });
@@ -247,20 +232,18 @@ public class LeftSidebar extends JPanel {
         blueRebalance.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
-<<<<<<< src/main/java/com/application/panels/LeftSidebar.java
+
                 if (remote) {
                     try {
                         ImageScreen.currentImage = FilterConnector.requestFilter(FilterConnector.FILTER_BLUE_REBALANCE, ImageScreen.currentImage);
+                        saveState();
                     } catch (Exception ex) {
                         ex.printStackTrace();
                     }
                 } else {
                     ImageScreen.currentImage = ImageUtils.rgbBalancing(ImageScreen.currentImage, 0.2, 0.2, 0.6);
-                } finally {
-                   saveState(); 
+                    saveState();
                 }
-=======
->>>>>>> src/main/java/com/application/panels/LeftSidebar.java
                 ImageScreen.redraw();
             }
         });
@@ -271,19 +254,18 @@ public class LeftSidebar extends JPanel {
         btnRedOntoGreen.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
-<<<<<<< src/main/java/com/application/panels/LeftSidebar.java
+
                 if (remote) {
                     try {
                         ImageScreen.currentImage = FilterConnector.requestFilter(FilterConnector.FILTER_RED_ONTO_GREEN, ImageScreen.currentImage);
+                        saveState();
                     } catch (Exception ex) {
                         ex.printStackTrace();
                     }
                 } else {
                     ImageScreen.currentImage = ImageUtils.spectralProjection(ImageScreen.currentImage, "Red", "Green");
-                } finally {
-                   saveState(); 
+                    saveState();
                 }
->>>>>>> src/main/java/com/application/panels/LeftSidebar.java
                 ImageScreen.redraw();
             }
         });
@@ -292,21 +274,17 @@ public class LeftSidebar extends JPanel {
         btnGreenOntoBlue.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
-<<<<<<< src/main/java/com/application/panels/LeftSidebar.java
                 if (remote) {
                     try {
                         ImageScreen.currentImage = FilterConnector.requestFilter(FilterConnector.FILTER_GREEN_ONTO_BLUE, ImageScreen.currentImage);
+                        saveState();
                     } catch (Exception ex) {
                         ex.printStackTrace();
                     }
                 } else {
                     ImageScreen.currentImage = ImageUtils.spectralProjection(ImageScreen.currentImage, "Green", "Blue");
+                    saveState();
                 }
-=======
-                finally {
-                   saveState(); 
-                }
->>>>>>> src/main/java/com/application/panels/LeftSidebar.java
                 ImageScreen.redraw();
             }
         });
@@ -315,21 +293,18 @@ public class LeftSidebar extends JPanel {
         btnBlueOntoRed.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
-<<<<<<< src/main/java/com/application/panels/LeftSidebar.java
+
                 if (remote) {
                     try {
                         ImageScreen.currentImage = FilterConnector.requestFilter(FilterConnector.FILTER_BLUE_ONTO_RED, ImageScreen.currentImage);
+                        saveState();
                     } catch (Exception ex) {
                         ex.printStackTrace();
                     }
                 } else {
                     ImageScreen.currentImage = ImageUtils.spectralProjection(ImageScreen.currentImage, "Blue", "Red");
+                    saveState();
                 }
-=======
-                finally {
-                   saveState(); 
-                }
->>>>>>> src/main/java/com/application/panels/LeftSidebar.java
                 ImageScreen.redraw();
             }
         });
@@ -338,21 +313,20 @@ public class LeftSidebar extends JPanel {
         btnHueOntoSaturation.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
-<<<<<<< src/main/java/com/application/panels/LeftSidebar.java
+
                 if (remote) {
                     try {
                         ImageScreen.currentImage = FilterConnector.requestFilter(FilterConnector.FILTER_HUE_ONTO_SATURATION, ImageScreen.currentImage);
+                        saveState();
                     } catch (Exception ex) {
                         ex.printStackTrace();
                     }
                 } else {
                     ImageScreen.currentImage = ImageUtils.spectralProjection(ImageScreen.currentImage, "Hue", "Saturation");
+                    saveState();
                 }
-=======
-                finally {
-                   saveState(); 
-                }
->>>>>>> src/main/java/com/application/panels/LeftSidebar.java
+
+
                 ImageScreen.redraw();
             }
         });
@@ -361,21 +335,18 @@ public class LeftSidebar extends JPanel {
         btnSaturationOntoLightness.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
-<<<<<<< src/main/java/com/application/panels/LeftSidebar.java
+
                 if (remote) {
                     try {
                         ImageScreen.currentImage = FilterConnector.requestFilter(FilterConnector.FILTER_SATURATION_ONTO_LIGHTNESS, ImageScreen.currentImage);
+                        saveState();
                     } catch (Exception ex) {
                         ex.printStackTrace();
                     }
                 } else {
                     ImageScreen.currentImage = ImageUtils.spectralProjection(ImageScreen.currentImage, "Saturation", "Lightness");
+                    saveState();
                 }
-=======
-                finally {
-                   saveState(); 
-                }
->>>>>>> src/main/java/com/application/panels/LeftSidebar.java
                 ImageScreen.redraw();
             }
         });
@@ -384,21 +355,19 @@ public class LeftSidebar extends JPanel {
         btnLightnessOntoHue.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
-<<<<<<< src/main/java/com/application/panels/LeftSidebar.java
                 if (remote) {
                     try {
                         ImageScreen.currentImage = FilterConnector.requestFilter(FilterConnector.FILTER_LIGHTNESS_ONTO_HUE, ImageScreen.currentImage);
+                        saveState();
                     } catch (Exception ex) {
                         ex.printStackTrace();
                     }
                 } else {
                     ImageScreen.currentImage = ImageUtils.spectralProjection(ImageScreen.currentImage, "Lightness", "Hue");
+                    saveState();
                 }
-=======
-                finally {
-                   saveState(); 
-                }
->>>>>>> src/main/java/com/application/panels/LeftSidebar.java
+
+
                 ImageScreen.redraw();
             }
         });
@@ -499,12 +468,14 @@ public class LeftSidebar extends JPanel {
         inputMap.put(KeyStroke.getKeyStroke("control Y"), "redo");
 
         actionMap.put("undo", new AbstractAction() {
-            @Override public void actionPerformed(ActionEvent e) {
+            @Override
+            public void actionPerformed(ActionEvent e) {
                 ImageScreen.undo();
             }
         });
         actionMap.put("redo", new AbstractAction() {
-            @Override public void actionPerformed(ActionEvent e) {
+            @Override
+            public void actionPerformed(ActionEvent e) {
                 ImageScreen.redo();
             }
         });
