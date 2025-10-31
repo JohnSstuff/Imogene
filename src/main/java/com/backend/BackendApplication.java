@@ -203,11 +203,18 @@ public class BackendApplication {
                 InputStream is = exchange.getRequestBody();
                 String body = new String(is.readAllBytes(), StandardCharsets.UTF_8);
 
-                int height = Integer.parseInt(extractJsonValue(body, "height"));
-                int width = Integer.parseInt(extractJsonValue(body, "width"));
-                int populationSize = Integer.parseInt(extractJsonValue(body, "populationSize"));
-                int elite = Integer.parseInt(extractJsonValue(body, "elite"));
-                int regeneration = Integer.parseInt(extractJsonValue(body, "regeneration"));
+                String heightStr = extractJsonValue(body, "height");
+                String widthStr = extractJsonValue(body, "width");
+                String popSizeStr = extractJsonValue(body, "populationSize");
+                String eliteStr = extractJsonValue(body, "elite");
+                String regenStr = extractJsonValue(body, "regeneration");
+
+                int height = (heightStr != null) ? Integer.parseInt(heightStr) : 100;
+                int width = (widthStr != null) ? Integer.parseInt(widthStr) : 133;
+                int populationSize = (popSizeStr != null) ? Integer.parseInt(popSizeStr) : 1000;
+                int elite = (eliteStr != null) ? Integer.parseInt(eliteStr) : 30;
+                int regeneration = (regenStr != null) ? Integer.parseInt(regenStr) : 50;
+
                 String generationFunctionOption = extractJsonValue(body, "generationFunction");
                 String fitnessFunctionOption = extractJsonValue(body, "fitnessFunction");
                 String fitnessFunctionImagePath = extractJsonValue(body, "fitnessFunctionImagePath");
