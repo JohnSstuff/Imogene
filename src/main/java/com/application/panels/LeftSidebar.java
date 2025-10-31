@@ -9,7 +9,6 @@ import com.utils.ImageUtils;
 import javax.swing.*;
 import java.awt.*;
 import java.awt.event.ActionEvent;
-import java.awt.event.ActionListener;
 
 import static com.application.panels.ImageScreen.saveState;
 
