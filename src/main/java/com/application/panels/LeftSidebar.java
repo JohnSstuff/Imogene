@@ -723,25 +723,37 @@ public class LeftSidebar extends JPanel {
 
     //Helper methods
 
-    //load
-    //Converting BufferedImage to a BitMapImage
     public static BitMapImage toBitMapImage(BufferedImage buffimg){
+
+        if(buffimg == null){
+            System.err.println("File couldn't be read");
+            return null;
+        }
+
         //Getting BufferedImage dimensions
         int width = buffimg.getWidth();
         int height = buffimg.getHeight();
-        BitMapImage bmi = new BitMapImage(width, height);
+        int[][][] bitMap = new int [height][width][4]; //4 element array(alpha, red, green, blue)
 
         for(int y = 0; y < height; y++){
             for(int x = 0; x < width; x++){
-                int colour = buffimg.getRGB(x,y);
-                Color color = new Color(colour, true);
-                //Getting width, height and colours used in the BufferedImage
-                bmi.getRgb()[y][x][0] = color.getRed();
-                bmi.getRgb()[y][x][1] = color.getGreen();
-                bmi.getRgb()[y][x][2] = color.getBlue();
+                //including alpha to account for transparency (catering to default format ".png")
+                int argb = buffimg.getRGB(x, y);
+                int a = (argb >> 24) & 0xFF;
+                int r = (argb >> 16) & 0xFF;
+                int g = (argb >> 8) & 0xFF;
+                int b = argb & 0xFF;
+
+                //pixel locations and colours
+                bitMap[y][x][0] = r;
+                bitMap[y][x][1] = g;
+                bitMap[y][x][2] = b;
+                bitMap[y][x][3] = a;
+
+                BitMapImage bmi = new BitMapImage(bitMap);
             }
         }
-        return bmi;
+        return new BitMapImage(bitMap);
     }
 
     //save
