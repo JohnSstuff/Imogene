@@ -5,6 +5,7 @@ import com.utils.BitMapImage;
 
 import javax.swing.*;
 import java.awt.*;
+import java.awt.event.ActionEvent;
 import java.util.Stack;
 
 public class ImageScreen extends JPanel {
@@ -14,6 +15,11 @@ public class ImageScreen extends JPanel {
     // Make UPSCALE mutable so tests and runtime can toggle it
     public static boolean UPSCALE = true;
     public static int UPSCALE_FACTOR = 6;
+
+    //Undo/Redo Stack
+    private static final Stack<BitMapImage> undoStack = new Stack<>();
+    private static final Stack<BitMapImage> redoStack = new Stack<>();
+
 
     public static int currentImageHeight = 100;
     public static int currentImageWidth = 133;
@@ -40,6 +46,8 @@ public class ImageScreen extends JPanel {
 
         // Left sidebar
         JPanel leftPanel = LeftSidebar.getInstance();
+
+
 
         // Middle image panel
         drawingPanel = new DrawingPanel(currentImageHeight, currentImageWidth);
