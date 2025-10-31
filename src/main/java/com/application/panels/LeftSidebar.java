@@ -54,6 +54,9 @@ public class LeftSidebar extends JPanel {
     private JButton btnToSave;
     private JButton btnToLoad;
 
+    JButton btnUndo = new JButton("Undo");
+    JButton btnRedo = new JButton("Redo");
+
 
     public LeftSidebar() {
         super();
@@ -76,8 +79,6 @@ public class LeftSidebar extends JPanel {
             ImageScreen.redraw();
         });
 
-        //Save file button actions
-        JLabel labelSaveOrLoad = new JLabel("Save/Load");
         btnToSave = new JButton("Save");
         btnToSave.addActionListener(new ActionListener() {
             @Override
@@ -250,8 +251,6 @@ public class LeftSidebar extends JPanel {
         });
 
 
-        generateColour = new JButton("Generate Colour");
-        generateColour.addActionListener(new ActionListener() {
         //load file button actions
         btnToLoad = new JButton("Load");
         btnToLoad.addActionListener(new ActionListener() {
@@ -680,7 +679,7 @@ public class LeftSidebar extends JPanel {
                 ImageScreen.redo();
             }
         });
-
+    }
 
     public void setRemote(boolean remote) {
         if (remote) {
