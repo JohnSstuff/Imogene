@@ -14,6 +14,7 @@ import java.awt.event.ActionListener;
 // These will help with saving the image
 import java.awt.image.BufferedImage;
 import javax.imageio.ImageIO;
+import java.awt.image.BufferedImageFilter;
 import java.io.File;
 import java.io.IOException;
 //using fileChooser so we can filter file types to save as
@@ -81,39 +82,43 @@ public class LeftSidebar extends JPanel {
         btnToSave.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
-                //This will be how we select the file we want to save to.
-                JFileChooser chooseFiles = new JFileChooser();
-                //making it easier to identify more file types in one go so none of them appear twice
-                FileNameExtensionFilter fTypes = new FileNameExtensionFilter("png", "PNG Image","jpg", "jpeg", "gif");
-                //object representing the file we want to save("." meaning the directory we're saving to)
-                File fileIn = new File("." +  fTypes);
-                chooseFiles.setFileFilter(fTypes);
-                chooseFiles.showOpenDialog(null); // select directory to save to
 
                 //Condition for if there's nothing currently generated. Then we return a message instead of going to save
-                if(fileIn == null){
+                if(ImageScreen.currentImage == null){
                     JOptionPane.showMessageDialog(null, "No current image");
                     return;
                 }
+                //This will be how we select the file we want to save to.
+                JFileChooser chooseFiles = new JFileChooser();
+                //making it easier to identify more file types in one go so none of them appear twice
+                FileNameExtensionFilter fTypes = new FileNameExtensionFilter("png","jpg", "jpeg", "gif", "bmp");
+                ImageIcon icon = new ImageIcon("picture.bmp");
+                Image imag = icon.getImage();
 
-                if(fileIn != null){
-                    //copying image and saving it as a png/PNG Image/jpeg/jpg/gif
-                    if(chooseFiles.showSaveDialog(null) == JFileChooser.APPROVE_OPTION){
-                        File chosenFile = chooseFiles.getSelectedFile();
-                        if(!chosenFile.getName().toLowerCase().endsWith(String.valueOf(fTypes))) {
-                            chosenFile = new File(chosenFile.getAbsolutePath() + fTypes);
-                        }
-                        try{
-                            //using this to read the image and recognise its there
-                            BufferedImage saveImg = ImageIO.read(fileIn);
-                            //will take current image and copy that to a directory (I've called it a file that's quite confusing, might change this later)
-                            ImageIO.write(saveImg, String.valueOf(fTypes), chosenFile);
+                //convert to BufferedImage
+                BufferedImage bufferImg = toBufferedImage(ImageScreen.currentImage);
+                //setting the filter to the file chooser so  we can use these image saving options
+                chooseFiles.setFileFilter(fTypes);
 
-                            JOptionPane.showMessageDialog(null,  "image saved successfully");
-                        } catch(Exception e1){
-                            JOptionPane.showMessageDialog(null, "image save failed");
-                        }
-                        System.out.println(chooseFiles.showOpenDialog(null));
+                int saving = chooseFiles.showSaveDialog(null);
+                //copying image and saving it as a png/jpeg/jpg/gif
+                if(saving == JFileChooser.APPROVE_OPTION){
+                    File chosenFile = chooseFiles.getSelectedFile();
+                    //getting path of the directory we're saving the file to
+                    String fileName = chosenFile.getName().toLowerCase();
+                    //Making sure that we don't have 2 fileTypes at the end of a file when saving (e.g. ".png.png" etc)
+                    if(!fileName.matches(String.valueOf(fTypes))) {
+                        chosenFile = new File(chosenFile.getAbsolutePath() + ".png"); //defaulting to png
+                    }
+
+                    try{
+                        //create new file
+                        File savedFile = new File(chosenFile.getAbsolutePath() + ".png");
+                        //Reading the image and creating a new file
+                        ImageIO.write(bufferImg, "png" , savedFile);
+                        JOptionPane.showMessageDialog(null,  "image saved successfully" + savedFile.getAbsolutePath());
+                    } catch(Exception e1){
+                        JOptionPane.showMessageDialog(null, "image save failed");
                     }
                     /*
                     * This was used to debug and read an output. Returns integer
@@ -556,4 +561,32 @@ public class LeftSidebar extends JPanel {
     public boolean isRemote() {
         return this.remote;
     }
+    //Helper method to copy image onto new file
+    //will create a new buffered image ready to save or edit
+    public BufferedImage toBufferedImage(BitMapImage bmi){
+
+        //get dimensions of BitMapImage
+        int width = bmi.getWidth();
+        int height = bmi.getHeight();
+
+        //Creating a buffered image with the same dimensions as the original image and colouring(ARGB)
+        BufferedImage buffimg = new BufferedImage(width,height,BufferedImage.TYPE_INT_ARGB);
+
+
+        //Nested for loop to iterate through the bitmap and extract colour components
+        int [][][] bitmap = bmi.getRgb();
+        for (int y = 0; y < height; y++) {
+            for (int x = 0; x < width; x++) {
+                int r = bitmap[y][x][0];
+                int g = bitmap[y][x][1];
+                int b = bitmap[y][x][2];
+
+                int argb = (255 << 24) | (r << 16) | (g << 8) | b;
+                buffimg.setRGB(x,y,argb);
+            }
+        }
+
+        return buffimg;
+    }
+
 }
