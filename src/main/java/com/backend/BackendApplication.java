@@ -2,13 +2,23 @@ package com.backend;
 
 import com.GA.ImageGenerator;
 import com.GA.generation.RandomColorGeneration;
+import com.GA.GeneticAlgorithm;
+import com.GA.fitness.*;
+import com.GA.generation.*;
+import com.GA.selection.*;
+import com.GA.crossover.*;
+import com.GA.mutation.*;
+import com.GA.fitness.adjustment.*;
 import com.application.panels.ImageScreen;
+import com.application.GABuilder;
+import com.application.GAFactory;
 import com.sun.net.httpserver.HttpExchange;
 import com.sun.net.httpserver.HttpHandler;
 import com.sun.net.httpserver.HttpServer;
 import com.utils.BitMapImage;
 import com.utils.ImageUtils;
 import com.utils.Util;
+
 
 import javax.imageio.ImageIO;
 import java.awt.image.BufferedImage;
@@ -18,8 +28,12 @@ import java.io.OutputStream;
 import java.net.InetSocketAddress;
 import java.nio.charset.StandardCharsets;
 import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
+import java.util.UUID;
 
 public class BackendApplication {
+
+    private static final Map<String, GeneticAlgorithm> activeGASessions  = new ConcurrentHashMap<>();
 
     public static void main(String[] args) throws IOException {
         int portNumber = 8080;
@@ -29,6 +43,9 @@ public class BackendApplication {
         server.createContext("/", new RootHandler());
         server.createContext("/generate", new GenerationHandler());
         server.createContext("/filter", new FilterHandler());
+        server.createContext("/ga/start", new GAStartHandler());
+        server.createContext("/ga/next", new GANextHandler());
+        server.createContext("/ga/stop", new GAStopHandler());
 
         server.setExecutor(null);
         server.start();
@@ -92,6 +109,7 @@ public class BackendApplication {
 
             } catch (Exception e) {
                 e.printStackTrace();
+                exchange.sendResponseHeaders(500, -1);
             }
         }
     }
@@ -122,6 +140,42 @@ public class BackendApplication {
                 if(type.equalsIgnoreCase("invert"))
                     image = ImageUtils.invert(image);
 
+                if(type.equalsIgnoreCase("smoothSoft"))
+                    image = ImageUtils.smoothFilter(image, 0.8, 0.025);
+
+                if(type.equalsIgnoreCase("smoothMedium"))
+                    image = ImageUtils.smoothFilter(image, 0.5, 0.0625);
+
+                if(type.equalsIgnoreCase("smoothHard"))
+                    image = ImageUtils.smoothFilter(image, 0.2, 0.1);
+
+                if(type.equalsIgnoreCase("redRebalance"))
+                    image = ImageUtils.rgbBalancing(image, 0.6, 0.2, 0.2);
+
+                if(type.equalsIgnoreCase("greenRebalance"))
+                    image = ImageUtils.rgbBalancing(image, 0.2, 0.6, 0.2);
+
+                if(type.equalsIgnoreCase("blueRebalance"))
+                    image = ImageUtils.rgbBalancing(image, 0.2, 0.2, 0.6);
+
+                if(type.equalsIgnoreCase("redOntoGreen"))
+                    image = ImageUtils.spectralProjection(image, "Red", "Green");
+
+                if(type.equalsIgnoreCase("greenOntoBlue"))
+                    image = ImageUtils.spectralProjection(image, "Green", "Blue");
+
+                if(type.equalsIgnoreCase("blueOntoRed"))
+                    image = ImageUtils.spectralProjection(image, "Blue", "Red");
+
+                if(type.equalsIgnoreCase("hueOntoSaturation"))
+                    image = ImageUtils.spectralProjection(image, "Hue", "Saturation");
+
+                if(type.equalsIgnoreCase("saturationOntoLightness"))
+                    image = ImageUtils.spectralProjection(image, "Saturation", "Lightness" );
+
+                if(type.equalsIgnoreCase("lightnessOntoHue"))
+                    image = ImageUtils.spectralProjection(image, "Lightness", "Hue");
+
                 String json = Util.arrayToJson(image.getRgb());
                 exchange.getResponseHeaders().set("Content-Type", "application/json");
                 exchange.sendResponseHeaders(200, json.getBytes().length);
@@ -132,6 +186,145 @@ public class BackendApplication {
 
             } catch (Exception e) {
                 e.printStackTrace();
+                exchange.sendResponseHeaders(500, -1);
+            }
+        }
+    }
+
+    static class GAStartHandler implements HttpHandler {
+        @Override
+        public void handle(HttpExchange exchange) throws IOException {
+            try {
+                if (!"POST".equals(exchange.getRequestMethod())) {
+                    exchange.sendResponseHeaders(405, -1);
+                    return;
+                }
+
+                InputStream is = exchange.getRequestBody();
+                String body = new String(is.readAllBytes(), StandardCharsets.UTF_8);
+
+                int height = Integer.parseInt(extractJsonValue(body, "height"));
+                int width = Integer.parseInt(extractJsonValue(body, "width"));
+                int populationSize = Integer.parseInt(extractJsonValue(body, "populationSize"));
+                int elite = Integer.parseInt(extractJsonValue(body, "elite"));
+                int regeneration = Integer.parseInt(extractJsonValue(body, "regeneration"));
+                String generationFunctionOption = extractJsonValue(body, "generationFunction");
+                String fitnessFunctionOption = extractJsonValue(body, "fitnessFunction");
+                String fitnessFunctionImagePath = extractJsonValue(body, "fitnessFunctionImagePath");
+                String selectionFunctionOption = extractJsonValue(body, "selectionFunction");
+                String crossoverFunctionOption = extractJsonValue(body, "crossoverFunction");
+                String mutationFunctionOption = extractJsonValue(body, "mutationFunction");
+
+                GenerationFunction genFunc = GAFactory.createGenerationFunction(generationFunctionOption);
+                FitnessFunction fitFunc = GAFactory.createFitnessFunction(fitnessFunctionOption, fitnessFunctionImagePath, height, width);
+                SelectionFunction selFunc = GAFactory.createSelectionFunction(selectionFunctionOption);
+                CrossoverFunction crossFunc = GAFactory.createCrossoverFunction(crossoverFunctionOption, fitFunc);
+                MutationFunction mutFunc = GAFactory.createMutationFunction(mutationFunctionOption, fitFunc);
+
+
+                GABuilder builder = new GABuilder();
+                builder.setImageHeight(height);
+                builder.setImageWidth(width);
+                builder.setPopulationSize(populationSize);
+                builder.setElite(elite);
+                builder.setRegeneration(regeneration);
+
+                builder.setGenerationFunction(genFunc);
+                builder.setFitnessFunction(fitFunc);
+                builder.setSelectionFunction(selFunc);
+                builder.setCrossoverFunction(crossFunc);
+                builder.setMutationFunction(mutFunc);
+                builder.setFitnessAdjustment(new NormalisationAdjustment());
+
+                GeneticAlgorithm ga = builder.build();
+                String sessionID = UUID.randomUUID().toString();
+                activeGASessions.put(sessionID, ga);
+
+                String response = "{\"sessionID\": \"" + sessionID + "\"}";
+                exchange.getResponseHeaders().set("Content-Type", "application/json");
+                exchange.sendResponseHeaders(200, response.getBytes().length);
+                try (OutputStream os = exchange.getResponseBody()) {
+                    os.write(response.getBytes());
+                }
+            } catch (Exception e) {
+                e.printStackTrace();
+                exchange.sendResponseHeaders(500, -1);
+            }
+        }
+    }
+
+    static class GANextHandler implements HttpHandler {
+        @Override
+        public void handle(HttpExchange exchange) throws IOException {
+            try {
+                if (!"POST".equals(exchange.getRequestMethod())) {
+                    exchange.sendResponseHeaders(405, -1);
+                    return;
+                }
+
+                InputStream is = exchange.getRequestBody();
+                String body = new String(is.readAllBytes(), StandardCharsets.UTF_8);
+                String sessionID = extractJsonValue(body, "sessionID");
+                if (sessionID == null ) {
+                    exchange.sendResponseHeaders(400, -1);
+                    return;
+                }
+
+                GeneticAlgorithm ga = activeGASessions.get(sessionID);
+                if (ga == null) {
+                    exchange.sendResponseHeaders(404, -1);
+                    return;
+                }
+                ga.gaStep();
+                BitMapImage bestImage = ga.best.getLast().getImage();
+
+                String json = Util.arrayToJson(bestImage.getRgb());
+                exchange.getResponseHeaders().set("Content-Type", "application/json");
+                exchange.sendResponseHeaders(200, json.getBytes().length);
+                try (OutputStream os = exchange.getResponseBody()) {
+                    os.write(json.getBytes());
+                }
+
+            } catch (Exception e) {
+                e.printStackTrace();
+                exchange.sendResponseHeaders(500, -1);
+            }
+        }
+    }
+
+    static class GAStopHandler implements HttpHandler {
+        @Override
+        public void handle(HttpExchange exchange) throws IOException {
+            try {
+                if (!"POST".equals(exchange.getRequestMethod())) {
+                    exchange.sendResponseHeaders(405, -1);
+                    return;
+                }
+
+                InputStream is = exchange.getRequestBody();
+                String body = new String(is.readAllBytes(), StandardCharsets.UTF_8);
+                String sessionID = extractJsonValue(body, "sessionID");
+                if (sessionID == null) {
+                    exchange.sendResponseHeaders(400, -1);
+                    return;
+                }
+
+                GeneticAlgorithm removedGA = activeGASessions.remove(sessionID);
+                String response;
+                if (removedGA != null) {
+                    response = "{\"status\": \"stopped\"}";
+                } else {
+                    response = "{\"status\": \"not found\"}";
+                }
+
+                exchange.getResponseHeaders().set("Content-Type", "application/json");
+                exchange.sendResponseHeaders(200, response.getBytes().length);
+                try (OutputStream os = exchange.getResponseBody()) {
+                    os.write(response.getBytes());
+                }
+            } catch (Exception e) {
+                e.printStackTrace();
+                exchange.sendResponseHeaders(500, -1);
             }
         }
     }
@@ -141,9 +334,28 @@ public class BackendApplication {
         int start = json.indexOf(search);
         if (start == -1) return null;
         int colon = json.indexOf(':', start);
-        int firstQuote = json.indexOf('"', colon + 1);
-        int secondQuote = json.indexOf('"', firstQuote + 1);
-        return json.substring(firstQuote + 1, secondQuote);
-    }
+        if (colon == -1) return null;
 
+        int valueStart = colon + 1;
+        while (valueStart < json.length() && (json.charAt(valueStart) == ' ' || json.charAt(valueStart) == '\t')) {
+            valueStart++;
+        }
+
+        if (valueStart >= json.length()) return null;
+
+        if (json.charAt(valueStart) == '"') {
+            int firstQuote = valueStart;
+            int secondQuote = json.indexOf('"', firstQuote + 1);
+            if (secondQuote == -1) return null;
+            return json.substring(firstQuote + 1, secondQuote);
+        } else {
+            int valueEnd = valueStart;
+            while (valueEnd < json.length() && json.charAt(valueEnd) != ',' && json.charAt(valueEnd) != '}' && json.charAt(valueEnd) != '\n') {
+                valueEnd++;
+            }
+            return json.substring(valueStart, valueEnd).trim();
+        }
+    }
 }
+
+
