@@ -1,8 +1,8 @@
-image: gradle:alpine
-
 variables:
   GRADLE_USER_HOME: "$CI_PROJECT_DIR/.gradle"
   DOCKER_IMAGE: "$CI_REGISTRY_IMAGE:$CI_COMMIT_SHORT_SHA"
+  DOCKER_DRIVER: overlay2
+  DOCKER_TLS_CERTDIR: "/certs"
 
 stages:
   - build
@@ -21,25 +21,72 @@ cache:
     - .gradle
 
 build:
+  image: gradle:alpine
   stage: build
   script:
     - gradle --build-cache assemble
+  artifacts:
+    paths:
+      - build/libs/*.jar
+    expire_in: 1 hour
 
 test:
+  image: gradle:alpine
   stage: test
   script:
     - gradle check
-    
+  artifacts:
+    reports:
+      junit: build/test-results/test/TEST-*.xml
+
+docker-build:
+  stage: docker
+  image: docker:24-cli
+  services:
+    - docker:24-dind
+  dependencies:
+    - build
+  before_script:
+    - echo $CI_REGISTRY_PASSWORD | docker login -u $CI_REGISTRY_USER --password-stdin $CI_REGISTRY
+  script:
+    - docker build -t $DOCKER_IMAGE -t $CI_REGISTRY_IMAGE:latest .
+    - docker push $DOCKER_IMAGE
+    - docker push $CI_REGISTRY_IMAGE:latest
+  only:
+    - main
+    - develop
+  tags:
+    - docker
+
+docker-build-tag:
+  stage: docker
+  image: docker:24-cli
+  services:
+    - docker:24-dind
+  dependencies:
+    - build
+  before_script:
+    - echo $CI_REGISTRY_PASSWORD | docker login -u $CI_REGISTRY_USER --password-stdin $CI_REGISTRY
+  script:
+    - docker build -t $CI_REGISTRY_IMAGE:$CI_COMMIT_TAG -t $CI_REGISTRY_IMAGE:stable .
+    - docker push $CI_REGISTRY_IMAGE:$CI_COMMIT_TAG
+    - docker push $CI_REGISTRY_IMAGE:stable
+  only:
+    - tags
+  tags:
+    - docker
+
 release:
   stage: release
   image: registry.gitlab.com/gitlab-org/release-cli:latest
   rules:
     - if: '$CI_COMMIT_BRANCH == "main"'
   script:
-    - echo "Creating release for $CI_COMMIT_TAG"
+    - echo "Creating release for pipeline $CI_PIPELINE_ID"
   release:
     tag_name: "v$CI_PIPELINE_ID"
     description: |
       Automated release from pipeline $CI_PIPELINE_ID
       - Commit: $CI_COMMIT_SHORT_SHA
       - Docker Image: $DOCKER_IMAGE
+      - Registry: $CI_REGISTRY_IMAGE
