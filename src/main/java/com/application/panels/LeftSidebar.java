@@ -251,57 +251,6 @@ public class LeftSidebar extends JPanel {
         });
 
 
-        //load file button actions
-        btnToLoad = new JButton("Load");
-        btnToLoad.addActionListener(new ActionListener() {
-            @Override
-            public void actionPerformed(ActionEvent e) {
-                JFileChooser chooseFiles = new JFileChooser();
-
-                FileNameExtensionFilter loadTypes = new FileNameExtensionFilter(
-                        "Image files", "png", "jpg", "jpeg", "gif", "bmp"
-                );
-                chooseFiles.setFileFilter(loadTypes);
-
-                //Same logic as the save button. If the user clicks load then it will allow them to load a file
-                int loading = chooseFiles.showOpenDialog(null);
-                if (loading == JFileChooser.APPROVE_OPTION) {
-                    File selFile = chooseFiles.getSelectedFile();
-
-                    try {
-                        // Reading the selected file and loading the image (hence the name)
-                        BufferedImage loadingImage = ImageIO.read(selFile);
-
-                        //if theres no file/image to load it'll send an error message
-                        //Also won't allow  file types other than the ones specified
-                        if (loadingImage == null) {
-                            JOptionPane.showMessageDialog(null, "Invalid file type selected");
-                            return;
-                        }
-
-                        // Converting BufferedImage back to a bitmap image
-                        BitMapImage loadedFile = toBitMapImage(loadingImage);
-
-                        // Storing the image so ImageScreen knows what to draw/upload
-                        ImageScreen.currentImage = loadedFile;
-                        //Getting image dimensions
-                        ImageScreen.currentImageHeight = loadedFile.getHeight();
-                        ImageScreen.currentImageWidth = loadedFile.getWidth();
-
-                        //Uploads image to the DrawingPanel
-                        ImageScreen.redraw();
-
-                        JOptionPane.showMessageDialog(null,
-                                "Image loaded successfully");
-
-                    } catch (Exception x){
-                        JOptionPane.showMessageDialog(null, "image load failed");
-                    }
-
-                }
-            }
-        });
-
         generateColour = new JButton("Generate Colour");
         generateColour.addActionListener(_ -> {
             if (remote) {
@@ -750,7 +699,6 @@ public class LeftSidebar extends JPanel {
                 bitMap[y][x][2] = b;
                 bitMap[y][x][3] = a;
 
-                BitMapImage bmi = new BitMapImage(bitMap);
             }
         }
         return new BitMapImage(bitMap);

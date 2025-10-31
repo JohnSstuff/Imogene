@@ -195,13 +195,33 @@ public class ImageScreen extends JPanel {
     private static void paintImage(BitMapImage image) {
         if (image == null) return;
         int[][][] bitmap = image.getRgb();
-        int maxY = Math.min(ImageScreen.currentImageHeight, bitmap.length);
-        int maxX = Math.min(ImageScreen.currentImageWidth, (bitmap.length > 0 ? bitmap[0].length : 0));
-        for (int y = 0; y < maxY; y++) {
-            for (int x = 0; x < maxX; x++) {
+
+        int height = bitmap.length;
+        int width = (height > 0 ? bitmap[0].length : 0);
+
+        // Update the stored dimensions to match the actual image
+        currentImageHeight = height;
+        currentImageWidth = width;
+
+        // Create a new DrawingPanel with the correct size
+        DrawingPanel newPanel = new DrawingPanel(height, width);
+        newPanel.setLayout(new GridBagLayout());
+
+        // Replace the old panel
+        ImageScreen instance = ImageScreen.getInstance();
+        if (instance.splitLeftCenter != null) {
+            instance.splitLeftCenter.setRightComponent(newPanel);
+        }
+        drawingPanel = newPanel;
+
+        for (int y = 0; y < height; y++) {
+            for (int x = 0; x < width; x++) {
                 drawPixel(x, y, new Color(bitmap[y][x][0], bitmap[y][x][1], bitmap[y][x][2]));
             }
         }
+
+        instance.revalidate();
+        instance.repaint();
     }
 
     public static void saveState() {
