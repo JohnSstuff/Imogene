@@ -10,6 +10,8 @@ import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.util.function.Function;
 
+import static com.application.panels.ImageScreen.saveState;
+
 public class GAGenerationsPanel extends JPanel {
 
     public static int generationsRunning;
@@ -50,6 +52,7 @@ public class GAGenerationsPanel extends JPanel {
                 btnReset.setEnabled(false);
                 btnApplySmoothing.setEnabled(false);
                 generationsRunning = generations;
+
                 new Thread(() -> {
                     status = "Running";
                     updateStatusString();
@@ -57,6 +60,7 @@ public class GAGenerationsPanel extends JPanel {
                         if(ImageScreen.halt) break;
                         currentGenerationNumber = i + 1;
                         updateStatusString();
+                        SwingUtilities.invokeLater(ImageScreen::saveState);
                         ImageScreen.currentGA.gaStep();
                         if(ImageScreen.halt) break;
                         //System.out.println("Step");
@@ -100,6 +104,7 @@ public class GAGenerationsPanel extends JPanel {
         btnApplySmoothing.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
+                saveState(); // snapshot before smoothing
                 Function<BitMapImage, BitMapImage> function = new Function<BitMapImage, BitMapImage>() {
                     @Override
                     public BitMapImage apply(BitMapImage image) {
@@ -120,7 +125,6 @@ public class GAGenerationsPanel extends JPanel {
                 Application.saveGAAsGIF();
             }
         });
-
         statusLabel = new JLabel("GA has been initialised");
 
         add(lblGenerations);
