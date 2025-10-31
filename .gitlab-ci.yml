@@ -1,0 +1,57 @@
+# .gitlab-ci.yml
+
+variables:
+  GRADLE_USER_HOME: "$CI_PROJECT_DIR/.gradle"
+  DOCKER_IMAGE: "$CI_REGISTRY_IMAGE:$CI_COMMIT_SHORT_SHA"
+  DOCKER_DRIVER: overlay2
+  DOCKER_TLS_CERTDIR: "/certs"
+
+stages:
+  - build
+  - test
+  - release
+
+before_script:
+  - export GRADLE_USER_HOME
+  - echo "Using Gradle cache at $GRADLE_USER_HOME"
+
+cache:
+  key: "$CI_COMMIT_REF_NAME"
+  paths:
+    - build
+    - .gradle
+
+build:
+  image: gradle:alpine
+  stage: build
+  script:
+    - gradle --build-cache assemble
+  artifacts:
+    paths:
+      - build/libs/*.jar
+    expire_in: 1 hour
+
+test:
+  image: gradle:alpine
+  stage: test
+  script:
+    - gradle check
+  artifacts:
+    reports:
+      junit: build/test-results/test/TEST-*.xml
+
+
+release:
+  stage: release
+  image: registry.gitlab.com/gitlab-org/release-cli:latest
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "main"'
+  script:
+    - echo "Creating release for pipeline $CI_PIPELINE_ID"
+  release:
+    tag_name: "v$CI_PIPELINE_ID"
+    description: |
+      Automated release from pipeline $CI_PIPELINE_ID
+      - Commit: $CI_COMMIT_SHORT_SHA
+      - Docker Image: $DOCKER_IMAGE
+      - Registry: $CI_REGISTRY_IMAGE
