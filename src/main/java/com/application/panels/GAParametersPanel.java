@@ -82,6 +82,16 @@ public class GAParametersPanel extends JPanel {
         return instance;
     }
 
+    private JTextField txtPopulationSize;
+    private JTextField txtElite;
+    private JTextField txtReGeneration;
+    private JComboBox<String> cmbGenerationFunction;
+    private JComboBox<String> cmbFitnessFunction;
+    private JTextField txtFitnessFunctionImagePath;
+    private JComboBox<String> cmbSelectionFunction;
+    private JComboBox<String> cmbCrossoverFunction;
+    private JComboBox<String> cmbMutationFunction;
+
     public GAParametersPanel() {
         setLayout(new BoxLayout(this, BoxLayout.Y_AXIS));
 
@@ -94,20 +104,20 @@ public class GAParametersPanel extends JPanel {
         JLabel lblCrossoverFunction = new JLabel("Crossover Function");
         JLabel lblMutationFunction = new JLabel("Mutation Function");
 
-        JTextField txtPopulationSize = new JTextField("1000");
-        JTextField txtElite = new JTextField("30");
-        JTextField txtReGeneration = new JTextField("50");
-        JComboBox<String> cmbGenerationFunction = new JComboBox<String>(GENERATION_FUNCTIONS);
-        JComboBox<String> cmbFitnessFunction = new JComboBox<String>(FITNESS_FUNCTIONS);
-        JComboBox<String> cmbSelectionFunction = new JComboBox<String>(SELECTION_FUNCTIONS);
-        JComboBox<String> cmbCrossoverFunction = new JComboBox<String>(CROSSOVER_FUNCTIONS);
-        JComboBox<String> cmbMutationFunction = new JComboBox<String>(MUTATION_FUNCTIONS);
+        txtPopulationSize = new JTextField("1000");
+        txtElite = new JTextField("30");
+        txtReGeneration = new JTextField("50");
+        cmbGenerationFunction = new JComboBox<String>(GENERATION_FUNCTIONS);
+        cmbFitnessFunction = new JComboBox<String>(FITNESS_FUNCTIONS);
+        cmbSelectionFunction = new JComboBox<String>(SELECTION_FUNCTIONS);
+        cmbCrossoverFunction = new JComboBox<String>(CROSSOVER_FUNCTIONS);
+        cmbMutationFunction = new JComboBox<String>(MUTATION_FUNCTIONS);
 
         // Panel for selecting image path for fitness functions that take an image as a parameter
         JPanel pnlFitnessFunctionImagePath = new JPanel();
         pnlFitnessFunctionImagePath.setLayout(new BoxLayout(pnlFitnessFunctionImagePath, BoxLayout.X_AXIS));
         JLabel lblFitnessFunctionImagePath = new JLabel("Target image path: ");
-        JTextField txtFitnessFunctionImagePath = new JTextField("benchmarkingImages/cans1.png");
+        txtFitnessFunctionImagePath = new JTextField("benchmarkingImages/cans1.png");
         pnlFitnessFunctionImagePath.add(lblFitnessFunctionImagePath);
         pnlFitnessFunctionImagePath.add(txtFitnessFunctionImagePath);
 
@@ -118,7 +128,7 @@ public class GAParametersPanel extends JPanel {
         txtFitnessFunctionImagePath.setMaximumSize(new Dimension(Integer.MAX_VALUE, txtFitnessFunctionImagePath.getPreferredSize().height));
 
         JPanel[] optionalFitnessFunctionPanels = new JPanel[] {
-          pnlFitnessFunctionImagePath
+                pnlFitnessFunctionImagePath
         };
 
         // Make changes to the visibility of additional fitness function parameter fields depending on which function is selected
@@ -134,6 +144,36 @@ public class GAParametersPanel extends JPanel {
                 }
 
                 // Simple image likeness fitness requires target image path
+                else if(cmbFitnessFunction.getSelectedItem().toString().equals("Simple image likeness")) {
+                    for(JPanel optionalFitnessFunctionPanel : optionalFitnessFunctionPanels) {
+                        optionalFitnessFunctionPanel.setVisible(false);
+                    }
+                    pnlFitnessFunctionImagePath.setVisible(true);
+                }
+
+                // Strong image likeness fitness requires target image path
+                else if(cmbFitnessFunction.getSelectedItem().toString().equals("Strong image likeness")) {
+                    for(JPanel optionalFitnessFunctionPanel : optionalFitnessFunctionPanels) {
+                        optionalFitnessFunctionPanel.setVisible(false);
+                    }
+                    pnlFitnessFunctionImagePath.setVisible(true);
+                }
+
+                // Hue-based image likeness fitness requires target image path
+                else if(cmbFitnessFunction.getSelectedItem().toString().equals("Hue-only image likeness")) {
+                    for(JPanel optionalFitnessFunctionPanel : optionalFitnessFunctionPanels) {
+                        optionalFitnessFunctionPanel.setVisible(false);
+                    }
+                    pnlFitnessFunctionImagePath.setVisible(true);
+                }
+
+                // Lightness-based image likeness fitness requires target image path
+                else if(cmbFitnessFunction.getSelectedItem().toString().equals("Lightness-only image likeness")) {
+                    for(JPanel optionalFitnessFunctionPanel : optionalFitnessFunctionPanels) {
+                        optionalFitnessFunctionPanel.setVisible(false);
+                    }
+                    pnlFitnessFunctionImagePath.setVisible(true);
+                }
                 else if(cmbFitnessFunction.getSelectedItem().toString().equals(FITNESS_FUNCTION_IMAGE_LIKENESS_SIMPLE)) {
                     for(JPanel optionalFitnessFunctionPanel : optionalFitnessFunctionPanels) {
                         optionalFitnessFunctionPanel.setVisible(false);
@@ -430,4 +470,30 @@ public class GAParametersPanel extends JPanel {
         return null;
     }
 
+    public String getParametersAsJson() {
+        int populationSize = Integer.parseInt(txtPopulationSize.getText());
+        int elite = Integer.parseInt(txtElite.getText());
+        int regeneration = Integer.parseInt(txtReGeneration.getText());
+        String generationFunction = cmbGenerationFunction.getSelectedItem().toString();
+        String fitnessFunction = cmbFitnessFunction.getSelectedItem().toString();
+        String fitnessFunctionImagePath = txtFitnessFunctionImagePath.getText();
+        String selectionFunction = cmbSelectionFunction.getSelectedItem().toString();
+        String crossoverFunction = cmbCrossoverFunction.getSelectedItem().toString();
+        String mutationFunction = cmbMutationFunction.getSelectedItem().toString();
+
+        return String.format(
+                "{\"height\":%d,\"width\":%d,\"populationSize\":%d,\"elite\":%d,\"regeneration\":%d,\"generationFunction\":\"%s\",\"fitnessFunction\":\"%s\",\"fitnessFunctionImagePath\":\"%s\",\"selectionFunction\":\"%s\",\"crossoverFunction\":\"%s\",\"mutationFunction\":\"%s\"}",
+                ImageScreen.currentImageHeight,
+                ImageScreen.currentImageWidth,
+                populationSize,
+                elite,
+                regeneration,
+                generationFunction,
+                fitnessFunction,
+                fitnessFunctionImagePath,
+                selectionFunction,
+                crossoverFunction,
+                mutationFunction
+        );
+    }
 }

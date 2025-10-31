@@ -44,7 +44,7 @@ public class IndividualImage {
             for(int x = 0; x < rgb[0].length; x++)
                 for(int c = 0; c < 3; c++)
                     rgbCopy[y][x][c] =  rgb[y][x][c];
-        IndividualImage copy = new IndividualImage(image);
+        IndividualImage copy = new IndividualImage(new BitMapImage(rgbCopy));
         if(fitnessAssigned)
             copy.assignFitness(fitness);
         return copy;
