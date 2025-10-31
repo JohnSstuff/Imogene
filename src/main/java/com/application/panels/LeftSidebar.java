@@ -137,6 +137,120 @@ public class LeftSidebar extends JPanel {
             }
         });
 
+        //Save file button actions
+        JLabel labelSaveOrLoad = new JLabel("Save/Load");
+        btnToSave = new JButton("Save");
+        btnToSave.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+
+                //If there's no present image then we dont save one
+                if (ImageScreen.currentImage == null) {
+                    JOptionPane.showMessageDialog(null, "No current image");
+                    return;
+                }
+
+                //Creating a file chooser so we can select where to put the file we want to save
+                JFileChooser chooseFiles = new JFileChooser();
+                //extensions to different file types so it can be saved as more than a PNG
+                FileNameExtensionFilter fTypes = new FileNameExtensionFilter("Image files", "png", "jpg", "jpeg", "gif");
+                chooseFiles.setFileFilter(fTypes);
+
+                /*
+                 *int value used as System.out.println(chooseFiles.showOpenDialog(null)); uses integers to show you whether or not you've saved a file
+                 * 1 = failed/cancelled save
+                 * 0 = Saved correctly
+                 */
+                int saving = chooseFiles.showSaveDialog(null);
+                if (saving == JFileChooser.APPROVE_OPTION) {
+                    File chosenFile = chooseFiles.getSelectedFile();
+                    String path = chosenFile.getAbsolutePath();
+
+                    // Only add png if user doesnt specify extension
+                    if (!path.toLowerCase().matches(".*\\.(png|jpg|jpeg|gif)$")) {
+                        chosenFile = new File(path + ".png");
+                    }
+
+                    try {
+                        //Convert BitMapImage to BufferedImage so it can be written to a file
+                        BufferedImage bufferImg = toBufferedImage(ImageScreen.currentImage);
+
+                        //Defaults to png but user can use any of the file extensions attached
+                        //added gif here because genetic algorithm also offers to save it as a gif
+                        String format = "png";
+                        String name = chosenFile.getName().toLowerCase();
+                        if (name.endsWith(".jpg") || name.endsWith(".jpeg")) format = "jpg";
+                        else if (name.endsWith(".gif")) format = "gif";
+
+                        //Writes the new file which can now be saved
+                        ImageIO.write(bufferImg, format, chosenFile);
+                        JOptionPane.showMessageDialog(null,
+                                "Image saved!");
+                    } catch(Exception e1){
+                        //Tells the user if the image fails to save
+                        JOptionPane.showMessageDialog(null, "image save failed");
+                    }
+                    /*
+                    * This was used to debug and read an output. Returns integer
+                    *System.out.println(chooseFiles.showOpenDialog(null));
+                     */
+                }
+            }
+        });
+
+        //load file button actions
+        btnToLoad = new JButton("Load");
+        btnToLoad.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                JFileChooser chooseFiles = new JFileChooser();
+
+                FileNameExtensionFilter loadTypes = new FileNameExtensionFilter(
+                        "Image files", "png", "jpg", "jpeg", "gif", "bmp"
+                );
+                chooseFiles.setFileFilter(loadTypes);
+
+                //Same logic as the save button. If the user clicks load then it will allow them to load a file
+                int loading = chooseFiles.showOpenDialog(null);
+                if (loading == JFileChooser.APPROVE_OPTION) {
+                    File selFile = chooseFiles.getSelectedFile();
+
+                    try {
+                        // Reading the selected file and loading the image (hence the name)
+                        BufferedImage loadingImage = ImageIO.read(selFile);
+
+                        //if theres no file/image to load it'll send an error message
+                        //Also won't allow  file types other than the ones specified
+                        if (loadingImage == null) {
+                            JOptionPane.showMessageDialog(null, "Invalid file type selected");
+                            return;
+                        }
+
+                        // Converting BufferedImage back to a bitmap image
+                        BitMapImage loadedFile = toBitMapImage(loadingImage);
+
+                        // Storing the image so ImageScreen knows what to draw/upload
+                        ImageScreen.currentImage = loadedFile;
+                        //Getting image dimensions
+                        ImageScreen.currentImageHeight = loadedFile.getHeight();
+                        ImageScreen.currentImageWidth = loadedFile.getWidth();
+
+                        //Uploads image to the DrawingPanel
+                        ImageScreen.redraw();
+
+                        JOptionPane.showMessageDialog(null,
+                                "Image loaded successfully");
+
+                    } catch (Exception x){
+                        JOptionPane.showMessageDialog(null, "image load failed");
+                    }
+
+                }
+            }
+        });
+
+        generateColour = new JButton("Generate Colour");
+        generateColour.addActionListener(new ActionListener() {
         //load file button actions
         btnToLoad = new JButton("Load");
         btnToLoad.addActionListener(new ActionListener() {

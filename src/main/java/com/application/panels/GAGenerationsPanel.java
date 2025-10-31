@@ -11,6 +11,8 @@ import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.util.function.Function;
 
+import static com.application.panels.ImageScreen.saveState;
+
 public class GAGenerationsPanel extends JPanel {
 
     public static int generationsRunning;
