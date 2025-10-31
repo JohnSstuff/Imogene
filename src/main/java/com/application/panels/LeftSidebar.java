@@ -52,324 +52,276 @@ public class LeftSidebar extends JPanel {
 
         JLabel lblGeneration = new JLabel("Generation");
         generateRandom = new JButton("Generate Random");
-        generateRandom.addActionListener(new ActionListener() {
-            @Override
-            public void actionPerformed(ActionEvent e) {
-                if (remote) {
-                    try {
-                        saveState();
-                        ImageScreen.currentImage = GenerationConnector.requestGeneration(GenerationConnector.RANDOM_BITMAP, ImageScreen.currentImageHeight, ImageScreen.currentImageWidth);
-                    } catch (Exception ex) {
-                        ex.printStackTrace();
-                    }
-                } else {
+        generateRandom.addActionListener(_ -> {
+            if (remote) {
+                try {
                     saveState();
-                    ImageScreen.currentImage = ImageGenerator.randomPixels(ImageScreen.currentImageHeight, ImageScreen.currentImageWidth);
+                    ImageScreen.currentImage = GenerationConnector.requestGeneration(GenerationConnector.RANDOM_BITMAP, ImageScreen.currentImageHeight, ImageScreen.currentImageWidth);
+                } catch (Exception ex) {
+                    ex.printStackTrace();
                 }
-                ImageScreen.redraw();
+            } else {
+                saveState();
+                ImageScreen.currentImage = ImageGenerator.randomPixels(ImageScreen.currentImageHeight, ImageScreen.currentImageWidth);
             }
+            ImageScreen.redraw();
         });
 
         generateColour = new JButton("Generate Colour");
-        generateColour.addActionListener(new ActionListener() {
-            @Override
-            public void actionPerformed(ActionEvent e) {
-                if (remote) {
-                    try {
-                        saveState();
-                        ImageScreen.currentImage = GenerationConnector.requestGeneration(GenerationConnector.RANDOM_COLOUR, ImageScreen.currentImageHeight, ImageScreen.currentImageWidth);
-                    } catch (Exception ex) {
-                        ex.printStackTrace();
-                    }
-                } else {
+        generateColour.addActionListener(_ -> {
+            if (remote) {
+                try {
                     saveState();
-                    ImageScreen.currentImage = (new RandomColorGeneration()).generate(ImageScreen.currentImageHeight, ImageScreen.currentImageWidth).getImage();
+                    ImageScreen.currentImage = GenerationConnector.requestGeneration(GenerationConnector.RANDOM_COLOUR, ImageScreen.currentImageHeight, ImageScreen.currentImageWidth);
+                } catch (Exception ex) {
+                    ex.printStackTrace();
                 }
-                ImageScreen.redraw();
+            } else {
+                saveState();
+                ImageScreen.currentImage = (new RandomColorGeneration()).generate(ImageScreen.currentImageHeight, ImageScreen.currentImageWidth).getImage();
             }
+            ImageScreen.redraw();
         });
 
 
         JLabel lblFilters = new JLabel("Filters");
 
         filterGrayscale = new JButton("Grayscale");
-        filterGrayscale.addActionListener(new ActionListener() {
-            @Override
-            public void actionPerformed(ActionEvent e) {
-                if (remote) {
-                    try {
-                        saveState();
-                        ImageScreen.currentImage = FilterConnector.requestFilter(FilterConnector.FILTER_GRAYSCALE, ImageScreen.currentImage);
-                    } catch (Exception ex) {
-                        ex.printStackTrace();
-                    }
-                } else {
+        filterGrayscale.addActionListener(_ -> {
+            if (remote) {
+                try {
                     saveState();
-                    ImageScreen.currentImage = ImageUtils.grayscale(ImageScreen.currentImage);
+                    ImageScreen.currentImage = FilterConnector.requestFilter(FilterConnector.FILTER_GRAYSCALE, ImageScreen.currentImage);
+                } catch (Exception ex) {
+                    ex.printStackTrace();
                 }
-                ImageScreen.redraw();
+            } else {
+                saveState();
+                ImageScreen.currentImage = ImageUtils.grayscale(ImageScreen.currentImage);
             }
+            ImageScreen.redraw();
         });
 
         filterSmoothSoft = new JButton("Smooth (soft)");
-        filterSmoothSoft.addActionListener(new ActionListener() {
-            @Override
-            public void actionPerformed(ActionEvent e) {
-                if (remote) {
-                    try {
-                        ImageScreen.currentImage = FilterConnector.requestFilter(FilterConnector.FILTER_SMOOTH_SOFT, ImageScreen.currentImage);
-                        saveState();
-                    } catch (Exception ex) {
-                        ex.printStackTrace();
-                    }
-                } else {
-                    ImageScreen.currentImage = ImageUtils.smoothFilter(ImageScreen.currentImage, 0.8, 0.025);
+        filterSmoothSoft.addActionListener(_ -> {
+            if (remote) {
+                try {
+                    ImageScreen.currentImage = FilterConnector.requestFilter(FilterConnector.FILTER_SMOOTH_SOFT, ImageScreen.currentImage);
                     saveState();
+                } catch (Exception ex) {
+                    ex.printStackTrace();
                 }
-                ImageScreen.redraw();
+            } else {
+                ImageScreen.currentImage = ImageUtils.smoothFilter(ImageScreen.currentImage, 0.8, 0.025);
+                saveState();
             }
+            ImageScreen.redraw();
         });
 
         filterSmoothMedium = new JButton("Smooth (medium)");
-        filterSmoothMedium.addActionListener(new ActionListener() {
-            @Override
-            public void actionPerformed(ActionEvent e) {
-                if (remote) {
-                    try {
-                        ImageScreen.currentImage = FilterConnector.requestFilter(FilterConnector.FILTER_SMOOTH_MEDIUM, ImageScreen.currentImage);
-                        saveState();
-                    } catch (Exception ex) {
-                        ex.printStackTrace();
-                    }
-                } else {
-                    ImageScreen.currentImage = ImageUtils.smoothFilter(ImageScreen.currentImage, 0.5, 0.0625);
+        filterSmoothMedium.addActionListener(_ -> {
+            if (remote) {
+                try {
+                    ImageScreen.currentImage = FilterConnector.requestFilter(FilterConnector.FILTER_SMOOTH_MEDIUM, ImageScreen.currentImage);
                     saveState();
+                } catch (Exception ex) {
+                    ex.printStackTrace();
                 }
-                ImageScreen.redraw();
+            } else {
+                ImageScreen.currentImage = ImageUtils.smoothFilter(ImageScreen.currentImage, 0.5, 0.0625);
+                saveState();
             }
+            ImageScreen.redraw();
         });
 
         filterSmoothHard = new JButton("Smooth (hard)");
-        filterSmoothHard.addActionListener(new ActionListener() {
-            @Override
-            public void actionPerformed(ActionEvent e) {
+        filterSmoothHard.addActionListener(_ -> {
 
-                if (remote) {
-                    try {
-                        ImageScreen.currentImage = FilterConnector.requestFilter(FilterConnector.FILTER_SMOOTH_HARD, ImageScreen.currentImage);
-                        saveState();
-                    } catch (Exception ex) {
-                        ex.printStackTrace();
-                    }
-                } else {
-                    ImageScreen.currentImage = ImageUtils.smoothFilter(ImageScreen.currentImage, 0.2, 0.1);
+            if (remote) {
+                try {
+                    ImageScreen.currentImage = FilterConnector.requestFilter(FilterConnector.FILTER_SMOOTH_HARD, ImageScreen.currentImage);
                     saveState();
+                } catch (Exception ex) {
+                    ex.printStackTrace();
                 }
-
-                ImageScreen.redraw();
+            } else {
+                ImageScreen.currentImage = ImageUtils.smoothFilter(ImageScreen.currentImage, 0.2, 0.1);
+                saveState();
             }
+
+            ImageScreen.redraw();
         });
 
         filterInvert = new JButton("Invert");
-        filterInvert.addActionListener(new ActionListener() {
-            @Override
-            public void actionPerformed(ActionEvent e) {
-                if (remote) {
-                    try {
-                        saveState();
-                        ImageScreen.currentImage = FilterConnector.requestFilter(FilterConnector.FILTER_INVERT, ImageScreen.currentImage);
-                    } catch (Exception ex) {
-                        ex.printStackTrace();
-                    }
-                } else {
+        filterInvert.addActionListener(_ -> {
+            if (remote) {
+                try {
                     saveState();
-                    ImageScreen.currentImage = ImageUtils.invert(ImageScreen.currentImage);
+                    ImageScreen.currentImage = FilterConnector.requestFilter(FilterConnector.FILTER_INVERT, ImageScreen.currentImage);
+                } catch (Exception ex) {
+                    ex.printStackTrace();
                 }
-                ImageScreen.redraw();
+            } else {
+                saveState();
+                ImageScreen.currentImage = ImageUtils.invert(ImageScreen.currentImage);
             }
+            ImageScreen.redraw();
         });
 
         redRebalance = new JButton("Rebalance Red");
-        redRebalance.addActionListener(new ActionListener() {
-            @Override
-            public void actionPerformed(ActionEvent e) {
-                if (remote) {
-                    try {
-                        ImageScreen.currentImage = FilterConnector.requestFilter(FilterConnector.FILTER_RED_REBALANCE, ImageScreen.currentImage);
-                        saveState();
-                    } catch (Exception ex) {
-                        ex.printStackTrace();
-                    }
-                } else {
-                    ImageScreen.currentImage = ImageUtils.rgbBalancing(ImageScreen.currentImage, 0.6, 0.2, 0.2);
+        redRebalance.addActionListener(_ -> {
+            if (remote) {
+                try {
+                    ImageScreen.currentImage = FilterConnector.requestFilter(FilterConnector.FILTER_RED_REBALANCE, ImageScreen.currentImage);
                     saveState();
+                } catch (Exception ex) {
+                    ex.printStackTrace();
                 }
-                ImageScreen.redraw();
+            } else {
+                ImageScreen.currentImage = ImageUtils.rgbBalancing(ImageScreen.currentImage, 0.6, 0.2, 0.2);
+                saveState();
             }
+            ImageScreen.redraw();
         });
 
         greenRebalance = new JButton("Rebalance Green");
-        greenRebalance.addActionListener(new ActionListener() {
-            @Override
-            public void actionPerformed(ActionEvent e) {
+        greenRebalance.addActionListener(_ -> {
 
-                if (remote) {
-                    try {
-                        ImageScreen.currentImage = FilterConnector.requestFilter(FilterConnector.FILTER_GREEN_REBALANCE, ImageScreen.currentImage);
-                        saveState();
-                    } catch (Exception ex) {
-                        ex.printStackTrace();
-                    }
-                } else {
-                    ImageScreen.currentImage = ImageUtils.rgbBalancing(ImageScreen.currentImage, 0.2, 0.6, 0.2);
+            if (remote) {
+                try {
+                    ImageScreen.currentImage = FilterConnector.requestFilter(FilterConnector.FILTER_GREEN_REBALANCE, ImageScreen.currentImage);
                     saveState();
+                } catch (Exception ex) {
+                    ex.printStackTrace();
                 }
-                ImageScreen.redraw();
+            } else {
+                ImageScreen.currentImage = ImageUtils.rgbBalancing(ImageScreen.currentImage, 0.2, 0.6, 0.2);
+                saveState();
             }
+            ImageScreen.redraw();
         });
 
         blueRebalance = new JButton("Rebalance Blue");
-        blueRebalance.addActionListener(new ActionListener() {
-            @Override
-            public void actionPerformed(ActionEvent e) {
+        blueRebalance.addActionListener(_ -> {
 
-                if (remote) {
-                    try {
-                        ImageScreen.currentImage = FilterConnector.requestFilter(FilterConnector.FILTER_BLUE_REBALANCE, ImageScreen.currentImage);
-                        saveState();
-                    } catch (Exception ex) {
-                        ex.printStackTrace();
-                    }
-                } else {
-                    ImageScreen.currentImage = ImageUtils.rgbBalancing(ImageScreen.currentImage, 0.2, 0.2, 0.6);
+            if (remote) {
+                try {
+                    ImageScreen.currentImage = FilterConnector.requestFilter(FilterConnector.FILTER_BLUE_REBALANCE, ImageScreen.currentImage);
                     saveState();
+                } catch (Exception ex) {
+                    ex.printStackTrace();
                 }
-                ImageScreen.redraw();
+            } else {
+                ImageScreen.currentImage = ImageUtils.rgbBalancing(ImageScreen.currentImage, 0.2, 0.2, 0.6);
+                saveState();
             }
+            ImageScreen.redraw();
         });
 
         JLabel lblProjections = new JLabel("Spectrum Projections");
 
         btnRedOntoGreen = new JButton("Red -> Green");
-        btnRedOntoGreen.addActionListener(new ActionListener() {
-            @Override
-            public void actionPerformed(ActionEvent e) {
+        btnRedOntoGreen.addActionListener(_ -> {
 
-                if (remote) {
-                    try {
-                        ImageScreen.currentImage = FilterConnector.requestFilter(FilterConnector.FILTER_RED_ONTO_GREEN, ImageScreen.currentImage);
-                        saveState();
-                    } catch (Exception ex) {
-                        ex.printStackTrace();
-                    }
-                } else {
-                    ImageScreen.currentImage = ImageUtils.spectralProjection(ImageScreen.currentImage, "Red", "Green");
+            if (remote) {
+                try {
+                    ImageScreen.currentImage = FilterConnector.requestFilter(FilterConnector.FILTER_RED_ONTO_GREEN, ImageScreen.currentImage);
                     saveState();
+                } catch (Exception ex) {
+                    ex.printStackTrace();
                 }
-                ImageScreen.redraw();
+            } else {
+                ImageScreen.currentImage = ImageUtils.spectralProjection(ImageScreen.currentImage, "Red", "Green");
+                saveState();
             }
+            ImageScreen.redraw();
         });
 
         btnGreenOntoBlue = new JButton("Green -> Blue");
-        btnGreenOntoBlue.addActionListener(new ActionListener() {
-            @Override
-            public void actionPerformed(ActionEvent e) {
-                if (remote) {
-                    try {
-                        ImageScreen.currentImage = FilterConnector.requestFilter(FilterConnector.FILTER_GREEN_ONTO_BLUE, ImageScreen.currentImage);
-                        saveState();
-                    } catch (Exception ex) {
-                        ex.printStackTrace();
-                    }
-                } else {
-                    ImageScreen.currentImage = ImageUtils.spectralProjection(ImageScreen.currentImage, "Green", "Blue");
+        btnGreenOntoBlue.addActionListener(_ -> {
+            if (remote) {
+                try {
+                    ImageScreen.currentImage = FilterConnector.requestFilter(FilterConnector.FILTER_GREEN_ONTO_BLUE, ImageScreen.currentImage);
                     saveState();
+                } catch (Exception ex) {
+                    ex.printStackTrace();
                 }
-                ImageScreen.redraw();
+            } else {
+                ImageScreen.currentImage = ImageUtils.spectralProjection(ImageScreen.currentImage, "Green", "Blue");
+                saveState();
             }
+            ImageScreen.redraw();
         });
 
         btnBlueOntoRed = new JButton("Blue -> Red");
-        btnBlueOntoRed.addActionListener(new ActionListener() {
-            @Override
-            public void actionPerformed(ActionEvent e) {
+        btnBlueOntoRed.addActionListener(_ -> {
 
-                if (remote) {
-                    try {
-                        ImageScreen.currentImage = FilterConnector.requestFilter(FilterConnector.FILTER_BLUE_ONTO_RED, ImageScreen.currentImage);
-                        saveState();
-                    } catch (Exception ex) {
-                        ex.printStackTrace();
-                    }
-                } else {
-                    ImageScreen.currentImage = ImageUtils.spectralProjection(ImageScreen.currentImage, "Blue", "Red");
+            if (remote) {
+                try {
+                    ImageScreen.currentImage = FilterConnector.requestFilter(FilterConnector.FILTER_BLUE_ONTO_RED, ImageScreen.currentImage);
                     saveState();
+                } catch (Exception ex) {
+                    ex.printStackTrace();
                 }
-                ImageScreen.redraw();
+            } else {
+                ImageScreen.currentImage = ImageUtils.spectralProjection(ImageScreen.currentImage, "Blue", "Red");
+                saveState();
             }
+            ImageScreen.redraw();
         });
 
         btnHueOntoSaturation = new JButton("Hue -> Saturation (red)");
-        btnHueOntoSaturation.addActionListener(new ActionListener() {
-            @Override
-            public void actionPerformed(ActionEvent e) {
+        btnHueOntoSaturation.addActionListener(_ -> {
 
-                if (remote) {
-                    try {
-                        ImageScreen.currentImage = FilterConnector.requestFilter(FilterConnector.FILTER_HUE_ONTO_SATURATION, ImageScreen.currentImage);
-                        saveState();
-                    } catch (Exception ex) {
-                        ex.printStackTrace();
-                    }
-                } else {
-                    ImageScreen.currentImage = ImageUtils.spectralProjection(ImageScreen.currentImage, "Hue", "Saturation");
+            if (remote) {
+                try {
+                    ImageScreen.currentImage = FilterConnector.requestFilter(FilterConnector.FILTER_HUE_ONTO_SATURATION, ImageScreen.currentImage);
                     saveState();
+                } catch (Exception ex) {
+                    ex.printStackTrace();
                 }
-
-
-                ImageScreen.redraw();
+            } else {
+                ImageScreen.currentImage = ImageUtils.spectralProjection(ImageScreen.currentImage, "Hue", "Saturation");
+                saveState();
             }
+
+
+            ImageScreen.redraw();
         });
 
         btnSaturationOntoLightness = new JButton("Saturation -> Lightness");
-        btnSaturationOntoLightness.addActionListener(new ActionListener() {
-            @Override
-            public void actionPerformed(ActionEvent e) {
+        btnSaturationOntoLightness.addActionListener(_ -> {
 
-                if (remote) {
-                    try {
-                        ImageScreen.currentImage = FilterConnector.requestFilter(FilterConnector.FILTER_SATURATION_ONTO_LIGHTNESS, ImageScreen.currentImage);
-                        saveState();
-                    } catch (Exception ex) {
-                        ex.printStackTrace();
-                    }
-                } else {
-                    ImageScreen.currentImage = ImageUtils.spectralProjection(ImageScreen.currentImage, "Saturation", "Lightness");
+            if (remote) {
+                try {
+                    ImageScreen.currentImage = FilterConnector.requestFilter(FilterConnector.FILTER_SATURATION_ONTO_LIGHTNESS, ImageScreen.currentImage);
                     saveState();
+                } catch (Exception ex) {
+                    ex.printStackTrace();
                 }
-                ImageScreen.redraw();
+            } else {
+                ImageScreen.currentImage = ImageUtils.spectralProjection(ImageScreen.currentImage, "Saturation", "Lightness");
+                saveState();
             }
+            ImageScreen.redraw();
         });
 
         btnLightnessOntoHue = new JButton("Lightness -> Hue");
-        btnLightnessOntoHue.addActionListener(new ActionListener() {
-            @Override
-            public void actionPerformed(ActionEvent e) {
-                if (remote) {
-                    try {
-                        ImageScreen.currentImage = FilterConnector.requestFilter(FilterConnector.FILTER_LIGHTNESS_ONTO_HUE, ImageScreen.currentImage);
-                        saveState();
-                    } catch (Exception ex) {
-                        ex.printStackTrace();
-                    }
-                } else {
-                    ImageScreen.currentImage = ImageUtils.spectralProjection(ImageScreen.currentImage, "Lightness", "Hue");
+        btnLightnessOntoHue.addActionListener(_ -> {
+            if (remote) {
+                try {
+                    ImageScreen.currentImage = FilterConnector.requestFilter(FilterConnector.FILTER_LIGHTNESS_ONTO_HUE, ImageScreen.currentImage);
                     saveState();
+                } catch (Exception ex) {
+                    ex.printStackTrace();
                 }
-
-
-                ImageScreen.redraw();
+            } else {
+                ImageScreen.currentImage = ImageUtils.spectralProjection(ImageScreen.currentImage, "Lightness", "Hue");
+                saveState();
             }
+
+
+            ImageScreen.redraw();
         });
         //Undo&Redo
         btnUndo.addActionListener(e -> ImageScreen.undo());
