@@ -249,6 +249,7 @@ public class LeftSidebar extends JPanel {
             }
         });
 
+
         generateColour = new JButton("Generate Colour");
         generateColour.addActionListener(new ActionListener() {
         //load file button actions
@@ -679,7 +680,7 @@ public class LeftSidebar extends JPanel {
                 ImageScreen.redo();
             }
         });
-    }
+
 
     public void setRemote(boolean remote) {
         if (remote) {
