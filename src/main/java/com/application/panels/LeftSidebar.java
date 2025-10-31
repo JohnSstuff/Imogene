@@ -25,22 +25,22 @@ public class LeftSidebar extends JPanel {
     private boolean remote = false;
 
     // Buttons moved out for visibility customisation
-    private JButton generateRandom;
-    private JButton generateColour;
-    private JButton filterGrayscale;
-    private JButton filterSmoothSoft;
-    private JButton filterSmoothMedium;
-    private JButton filterSmoothHard;
-    private JButton filterInvert;
-    private JButton redRebalance;
-    private JButton greenRebalance;
-    private JButton blueRebalance;
-    private JButton btnRedOntoGreen;
-    private JButton btnGreenOntoBlue;
-    private JButton btnBlueOntoRed;
-    private JButton btnHueOntoSaturation;
-    private JButton btnSaturationOntoLightness;
-    private JButton btnLightnessOntoHue;
+    private final JButton generateRandom;
+    private final JButton generateColour;
+    private final JButton filterGrayscale;
+    private final JButton filterSmoothSoft;
+    private final JButton filterSmoothMedium;
+    private final JButton filterSmoothHard;
+    private final JButton filterInvert;
+    private final JButton redRebalance;
+    private final JButton greenRebalance;
+    private final JButton blueRebalance;
+    private final JButton btnRedOntoGreen;
+    private final JButton btnGreenOntoBlue;
+    private final JButton btnBlueOntoRed;
+    private final JButton btnHueOntoSaturation;
+    private final JButton btnSaturationOntoLightness;
+    private final JButton btnLightnessOntoHue;
 
     JButton btnUndo = new JButton("Undo");
     JButton btnRedo = new JButton("Redo");
