@@ -7,12 +7,7 @@ import uk.ac.kent.GA.fitness.adjustment.NormalisationAdjustment;
 import uk.ac.kent.GA.generation.GenerationFunction;
 import uk.ac.kent.GA.generation.RandomColorGeneration;
 import uk.ac.kent.GA.GeneticAlgorithm;
-import com.GA.fitness.*;
-import com.GA.generation.*;
-import com.GA.selection.*;
-import com.GA.crossover.*;
-import com.GA.mutation.*;
-import com.GA.fitness.adjustment.*;
+
 import uk.ac.kent.GA.mutation.MutationFunction;
 import uk.ac.kent.GA.selection.SelectionFunction;
 import uk.ac.kent.application.GABuilder;

@@ -1,9 +1,10 @@
-import com.application.FontManager;
-import com.application.panels.ImageScreen;
-import com.utils.BitMapImage;
+
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import uk.ac.kent.application.FontManager;
+import uk.ac.kent.application.panels.ImageScreen;
+import uk.ac.kent.utils.BitMapImage;
 
 import java.util.Random;
 

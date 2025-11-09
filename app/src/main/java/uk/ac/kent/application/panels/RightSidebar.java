@@ -1,8 +1,5 @@
 package uk.ac.kent.application.panels;
 
-import com.GA.fitness.*;
-import com.GA.mutation.*;
-
 import javax.swing.*;
 import java.awt.*;
 

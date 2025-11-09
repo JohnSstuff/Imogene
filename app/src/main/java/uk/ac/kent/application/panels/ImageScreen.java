@@ -1,8 +1,7 @@
 package uk.ac.kent.application.panels;
 
 import uk.ac.kent.GA.GeneticAlgorithm;
-import com.GA.fitness.*;
-import com.GA.mutation.*;
+
 import uk.ac.kent.utils.BitMapImage;
 
 import javax.swing.*;

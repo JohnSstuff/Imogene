@@ -1,19 +1,15 @@
 package uk.ac.kent.application;
 
-import com.GA.crossover.*;
-import com.GA.fitness.*;
-import com.GA.generation.*;
-import com.GA.mutation.*;
-import com.GA.selection.*;
+
 import uk.ac.kent.GA.crossover.*;
 import uk.ac.kent.GA.fitness.*;
 import uk.ac.kent.GA.mutation.*;
-import uk.ac.kent.com.GA.crossover.*;
-import uk.ac.kent.com.GA.fitness.*;
+import uk.ac.kent.GA.crossover.*;
+import uk.ac.kent.GA.fitness.*;
 import uk.ac.kent.GA.generation.GenerationFunction;
 import uk.ac.kent.GA.generation.RandomBitmapGeneration;
 import uk.ac.kent.GA.generation.RandomColorGeneration;
-import uk.ac.kent.com.GA.mutation.*;
+import uk.ac.kent.GA.mutation.*;
 import uk.ac.kent.GA.selection.RouletteWheelSelection;
 import uk.ac.kent.GA.selection.SelectionFunction;
 import uk.ac.kent.GA.selection.TournamentSelection;
