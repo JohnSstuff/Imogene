@@ -1,6 +1,6 @@
 package uk.ac.kent.backend;
 
-import uk.ac.kent.GA.ImageGenerator;
+import uk.ac.kent.gen.ImageGenerator;
 import uk.ac.kent.GA.crossover.CrossoverFunction;
 import uk.ac.kent.GA.fitness.FitnessFunction;
 import uk.ac.kent.GA.fitness.adjustment.NormalisationAdjustment;
@@ -10,14 +10,15 @@ import uk.ac.kent.GA.GeneticAlgorithm;
 
 import uk.ac.kent.GA.mutation.MutationFunction;
 import uk.ac.kent.GA.selection.SelectionFunction;
+import uk.ac.kent.gen.BitMapImage;
+import uk.ac.kent.GA.utils.Util;
+import uk.ac.kent.gen.ImageUtils;
 import uk.ac.kent.application.GABuilder;
 import uk.ac.kent.application.GAFactory;
 import com.sun.net.httpserver.HttpExchange;
 import com.sun.net.httpserver.HttpHandler;
 import com.sun.net.httpserver.HttpServer;
-import uk.ac.kent.utils.BitMapImage;
-import uk.ac.kent.utils.ImageUtils;
-import uk.ac.kent.utils.Util;
+
 
 
 import java.io.IOException;

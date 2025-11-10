@@ -3,8 +3,9 @@ import org.junit.jupiter.api.*;
 import uk.ac.kent.API.FilterConnector;
 import uk.ac.kent.API.GAConnector;
 import uk.ac.kent.API.GenerationConnector;
+import uk.ac.kent.gen.BitMapImage;
 import uk.ac.kent.backend.BackendApplication;
-import uk.ac.kent.utils.BitMapImage;
+
 
 import java.io.IOException;
 import java.util.Arrays;

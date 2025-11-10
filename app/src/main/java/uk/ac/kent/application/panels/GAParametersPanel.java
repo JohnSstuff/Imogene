@@ -14,8 +14,9 @@ import uk.ac.kent.GA.generation.RandomColorGeneration;
 import uk.ac.kent.GA.selection.RouletteWheelSelection;
 import uk.ac.kent.GA.selection.SelectionFunction;
 import uk.ac.kent.GA.selection.TournamentSelection;
-import uk.ac.kent.utils.BitMapImage;
+import uk.ac.kent.gen.BitMapImage;
 import uk.ac.kent.utils.ImageRW;
+
 
 import javax.swing.*;
 import java.awt.*;

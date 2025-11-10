@@ -4,17 +4,15 @@ package uk.ac.kent.application;
 import uk.ac.kent.GA.crossover.*;
 import uk.ac.kent.GA.fitness.*;
 import uk.ac.kent.GA.mutation.*;
-import uk.ac.kent.GA.crossover.*;
-import uk.ac.kent.GA.fitness.*;
 import uk.ac.kent.GA.generation.GenerationFunction;
 import uk.ac.kent.GA.generation.RandomBitmapGeneration;
 import uk.ac.kent.GA.generation.RandomColorGeneration;
-import uk.ac.kent.GA.mutation.*;
 import uk.ac.kent.GA.selection.RouletteWheelSelection;
 import uk.ac.kent.GA.selection.SelectionFunction;
 import uk.ac.kent.GA.selection.TournamentSelection;
-import uk.ac.kent.utils.BitMapImage;
+import uk.ac.kent.gen.BitMapImage;
 import uk.ac.kent.utils.ImageRW;
+
 import java.io.IOException;
 
 public class GAFactory {

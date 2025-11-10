@@ -1,8 +1,8 @@
 package uk.ac.kent.application.panels;
 
 import uk.ac.kent.GA.GeneticAlgorithm;
+import uk.ac.kent.gen.BitMapImage;
 
-import uk.ac.kent.utils.BitMapImage;
 
 import javax.swing.*;
 import java.awt.*;

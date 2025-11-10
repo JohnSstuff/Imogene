@@ -1,8 +1,9 @@
 package uk.ac.kent.application.panels;
 
+import uk.ac.kent.gen.BitMapImage;
+
 import uk.ac.kent.application.Application;
-import uk.ac.kent.utils.BitMapImage;
-import uk.ac.kent.utils.ImageUtils;
+import uk.ac.kent.gen.ImageUtils;
 import uk.ac.kent.API.GAConnector;
 import java.io.IOException;
 import javax.swing.*;

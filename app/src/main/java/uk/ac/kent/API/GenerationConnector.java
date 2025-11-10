@@ -1,18 +1,15 @@
 package uk.ac.kent.API;
 
+import uk.ac.kent.gen.BitMapImage;
+import uk.ac.kent.GA.utils.Util;
 import uk.ac.kent.application.panels.ConnectionScreen;
-import uk.ac.kent.utils.BitMapImage;
-import uk.ac.kent.utils.Util;
+
 
 import java.io.IOException;
-import java.io.InputStream;
-import java.net.HttpURLConnection;
 import java.net.URI;
-import java.net.URL;
 import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
-import java.util.Scanner;
 
 public class GenerationConnector {
 

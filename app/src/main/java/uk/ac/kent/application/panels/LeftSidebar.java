@@ -2,10 +2,11 @@ package uk.ac.kent.application.panels;
 
 import uk.ac.kent.API.FilterConnector;
 import uk.ac.kent.API.GenerationConnector;
-import uk.ac.kent.GA.ImageGenerator;
+import uk.ac.kent.gen.ImageGenerator;
 import uk.ac.kent.GA.generation.RandomColorGeneration;
-import uk.ac.kent.utils.BitMapImage;
-import uk.ac.kent.utils.ImageUtils;
+import uk.ac.kent.gen.BitMapImage;
+import uk.ac.kent.gen.ImageUtils;
+
 
 import javax.swing.*;
 import java.awt.*;

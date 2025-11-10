@@ -1,5 +1,6 @@
 package uk.ac.kent.utils;
 
+import uk.ac.kent.gen.BitMapImage;
 import uk.ac.kent.application.panels.ImageScreen;
 
 import javax.imageio.ImageIO;

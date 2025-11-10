@@ -1,8 +1,8 @@
 package uk.ac.kent.API;
 
+import uk.ac.kent.gen.BitMapImage;
+import uk.ac.kent.GA.utils.Util;
 import uk.ac.kent.application.panels.ConnectionScreen;
-import uk.ac.kent.utils.BitMapImage;
-import uk.ac.kent.utils.Util;
 
 import java.io.IOException;
 import java.net.URI;
