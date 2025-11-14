@@ -24,6 +24,7 @@ val snippetsDir = layout.buildDirectory.dir("generated-snippets")
 dependencies {
     implementation("org.springframework.boot:spring-boot-starter-web")
     implementation(project(":Imogene-Gen"))
+    implementation("org.springframework.boot:spring-boot-starter-actuator")
     developmentOnly("org.springframework.boot:spring-boot-devtools")
     testImplementation("org.springframework.boot:spring-boot-starter-test")
     testImplementation("org.springframework.restdocs:spring-restdocs-mockmvc")
