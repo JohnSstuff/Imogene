@@ -12,7 +12,8 @@ public class ImageScreen extends JPanel {
     public static DrawingPanel drawingPanel;
 
     public static final boolean UPSCALE = true;
-    public static final int UPSCALE_FACTOR = 6;
+    public static int UPSCALE_FACTOR = 6;
+
 
     public static int currentImageHeight = 100;
     public static int currentImageWidth = 133;
