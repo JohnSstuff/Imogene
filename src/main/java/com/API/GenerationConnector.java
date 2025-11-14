@@ -31,5 +31,4 @@ public class GenerationConnector {
 
         return new BitMapImage(rgb);
     }
-
 }

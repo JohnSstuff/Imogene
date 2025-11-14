@@ -37,3 +37,7 @@ bin/
 /build/
 /.gradle/
 /gradle/
+
+### Gradle build and cache ###
+.gradle/
+build/

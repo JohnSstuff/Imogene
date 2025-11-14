@@ -186,7 +186,7 @@ public class GeneticAlgorithm {
         }
 
         // Save the best individual in this generation
-        best.add(population[0]);
+        best.add(population[0].copy());
 
         // Initialise population for the next generation
         IndividualImage[] nextPopulation = new IndividualImage[populationSize];
