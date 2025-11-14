@@ -40,7 +40,8 @@ public class ImageScalingTest {
 
                 currentImageWidth = newW;
                 currentImageHeight = newH;
-                UPSCALE_FACTOR = newScale;
+//              UPSCALE_FACTOR = newScale;
+                ImageScreen.setUpscaleFactor(newScale);
 
                 DrawingPanel newPanel = new DrawingPanel(currentImageHeight, currentImageWidth);
                 newPanel.setLayout(new GridBagLayout());
@@ -60,7 +61,8 @@ public class ImageScalingTest {
     public void setup() throws Exception {
         ImageScreen.currentImageWidth = 133;
         ImageScreen.currentImageHeight = 100;
-        ImageScreen.UPSCALE_FACTOR = 6;
+//      ImageScreen.UPSCALE_FACTOR = 6;
+        ImageScreen.setUpscaleFactor(6);
         ImageScreen.drawingPanel = null;
 
         final Throwable[] error = new Throwable[1];
