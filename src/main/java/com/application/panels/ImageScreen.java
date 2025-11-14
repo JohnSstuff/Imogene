@@ -11,36 +11,8 @@ public class ImageScreen extends JPanel {
 
     public static DrawingPanel drawingPanel;
 
-
-    // Readable-from-system-properties final values so tests can set them before class load
-    private static boolean readUpscale() {
-        String prop = System.getProperty("imagescreen.upscale");
-        return prop == null || Boolean.parseBoolean(prop);
-    }
-
-    private static int readUpscaleFactor() {
-        String prop = System.getProperty("imagescreen.upscale.factor");
-        if (prop == null) return 6;
-        try {
-            return Integer.parseInt(prop);
-        } catch (NumberFormatException e) {
-            return 6;
-        }
-    }
-
-
-    public static final boolean UPSCALE = readUpscale();
-    public static final int UPSCALE_FACTOR = readUpscaleFactor();
-
-    // Mutable runtime value used by drawing code. Initialized from the final default.
-    public static int CURRENT_UPSCALE_FACTOR = UPSCALE_FACTOR;
-
-    public static void setUpscaleFactor(int factor) {
-        CURRENT_UPSCALE_FACTOR = factor;
-    }
-
-//    public static final boolean UPSCALE = true;
-//    public static final int UPSCALE_FACTOR = 6;
+    public static final boolean UPSCALE = true;
+    public static int UPSCALE_FACTOR = 6;
 
 
     public static int currentImageHeight = 100;
