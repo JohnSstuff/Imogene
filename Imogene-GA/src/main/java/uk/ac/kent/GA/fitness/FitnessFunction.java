@@ -1,6 +1,6 @@
 package uk.ac.kent.GA.fitness;
 
-import uk.ac.kent.GA.IndividualImage;
+import uk.ac.kent.gen.IndividualImage;
 
 public abstract class FitnessFunction {
 

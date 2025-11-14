@@ -1,6 +1,5 @@
-package uk.ac.kent.GA.generation;
+package uk.ac.kent.gen;
 
-import uk.ac.kent.GA.IndividualImage;
 
 /**
  * Generation functions are used to generate new images. These

@@ -6,7 +6,7 @@ import java.util.Random;
 
 public class ImageGenerator {
 
-    private static Random rng = new Random(System.currentTimeMillis());
+    static Random rng = new Random(System.currentTimeMillis());
 
     public static BitMapImage randomPixels(int height, int width) {
         int[][][] rgb = new int[height][width][3];

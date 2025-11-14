@@ -1,6 +1,6 @@
 package uk.ac.kent.GA.crossover;
 
-import uk.ac.kent.GA.IndividualImage;
+import uk.ac.kent.gen.IndividualImage;
 import uk.ac.kent.GA.fitness.FitnessFunction;
 
 /**

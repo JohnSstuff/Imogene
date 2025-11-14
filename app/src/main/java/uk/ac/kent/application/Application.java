@@ -1,7 +1,7 @@
 package uk.ac.kent.application;
 
 import uk.ac.kent.GA.GeneticAlgorithm;
-import uk.ac.kent.GA.IndividualImage;
+import uk.ac.kent.gen.IndividualImage;
 import uk.ac.kent.application.panels.ApplicationWindow;
 import uk.ac.kent.application.panels.ImageScreen;
 import uk.ac.kent.utils.ImageRW;

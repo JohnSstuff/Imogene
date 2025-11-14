@@ -1,6 +1,6 @@
 package uk.ac.kent.GA.fitness;
 
-import uk.ac.kent.GA.IndividualImage;
+import uk.ac.kent.gen.IndividualImage;
 import uk.ac.kent.gen.BitMapImage;
 import uk.ac.kent.gen.ImageUtils;
 

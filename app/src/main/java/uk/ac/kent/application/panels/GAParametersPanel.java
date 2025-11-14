@@ -8,9 +8,9 @@ import uk.ac.kent.GA.mutation.*;
 
 import uk.ac.kent.GA.fitness.adjustment.FitnessAdjustment;
 import uk.ac.kent.GA.fitness.adjustment.NormalisationAdjustment;
-import uk.ac.kent.GA.generation.GenerationFunction;
-import uk.ac.kent.GA.generation.RandomBitmapGeneration;
-import uk.ac.kent.GA.generation.RandomColorGeneration;
+import uk.ac.kent.gen.GenerationFunction;
+import uk.ac.kent.gen.RandomBitmapGeneration;
+import uk.ac.kent.gen.RandomColorGeneration;
 import uk.ac.kent.GA.selection.RouletteWheelSelection;
 import uk.ac.kent.GA.selection.SelectionFunction;
 import uk.ac.kent.GA.selection.TournamentSelection;

@@ -1,7 +1,5 @@
-package uk.ac.kent.GA;
+package uk.ac.kent.gen;
 
-
-import uk.ac.kent.gen.BitMapImage;
 
 public class IndividualImage {
 
@@ -43,8 +41,7 @@ public class IndividualImage {
         int[][][] rgbCopy = new int[rgb.length][rgb[0].length][3];
         for(int y = 0; y < rgb.length; y++)
             for(int x = 0; x < rgb[0].length; x++)
-                for(int c = 0; c < 3; c++)
-                    rgbCopy[y][x][c] =  rgb[y][x][c];
+                System.arraycopy(rgb[y][x], 0, rgbCopy[y][x], 0, 3);
         IndividualImage copy = new IndividualImage(new BitMapImage(rgbCopy));
         if(fitnessAssigned)
             copy.assignFitness(fitness);

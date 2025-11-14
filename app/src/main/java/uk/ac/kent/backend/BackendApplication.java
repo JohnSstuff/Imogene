@@ -4,8 +4,8 @@ import uk.ac.kent.gen.ImageGenerator;
 import uk.ac.kent.GA.crossover.CrossoverFunction;
 import uk.ac.kent.GA.fitness.FitnessFunction;
 import uk.ac.kent.GA.fitness.adjustment.NormalisationAdjustment;
-import uk.ac.kent.GA.generation.GenerationFunction;
-import uk.ac.kent.GA.generation.RandomColorGeneration;
+import uk.ac.kent.gen.GenerationFunction;
+import uk.ac.kent.gen.RandomColorGeneration;
 import uk.ac.kent.GA.GeneticAlgorithm;
 
 import uk.ac.kent.GA.mutation.MutationFunction;

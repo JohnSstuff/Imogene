@@ -3,7 +3,6 @@ plugins {
     id("org.springframework.boot") version "3.5.7"
     id("io.spring.dependency-management") version "1.1.7"
     id("org.graalvm.buildtools.native") version "0.10.6"
-    id("org.asciidoctor.jvm.convert") version "4.0.5"
 }
 
 group = "uk.ac.kent"
@@ -20,7 +19,7 @@ repositories {
     mavenCentral()
 }
 
-extra["snippetsDir"] = file("build/generated-snippets")
+val snippetsDir = layout.buildDirectory.dir("generated-snippets")
 
 dependencies {
     implementation("org.springframework.boot:spring-boot-starter-web")
@@ -36,10 +35,6 @@ tasks.withType<Test> {
 }
 
 tasks.test {
-    outputs.dir(project.extra["snippetsDir"]!!)
-}
-
-tasks.asciidoctor {
-    inputs.dir(project.extra["snippetsDir"]!!)
-    dependsOn(tasks.test)
+    useJUnitPlatform()
+    outputs.dir(snippetsDir)
 }

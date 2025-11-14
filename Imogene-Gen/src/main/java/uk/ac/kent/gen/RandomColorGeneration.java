@@ -1,8 +1,7 @@
-package uk.ac.kent.GA.generation;
+package uk.ac.kent.gen;
 
-import uk.ac.kent.GA.IndividualImage;
-import uk.ac.kent.gen.BitMapImage;
-import uk.ac.kent.GA.utils.Util;
+
+import static uk.ac.kent.gen.ImageGenerator.rng;
 
 /**
  * A simple generation function that generates an image where
@@ -12,9 +11,9 @@ public class RandomColorGeneration extends GenerationFunction {
 
     public IndividualImage generate(int height, int width) {
         int[][][] rgb = new int[height][width][3];
-        int r = Util.rng.nextInt(256);
-        int g = Util.rng.nextInt(256);
-        int b = Util.rng.nextInt(256);
+        int r = rng.nextInt(256);
+        int g = rng.nextInt(256);
+        int b = rng.nextInt(256);
         for(int y =  0; y < height; y++)
             for(int x =  0; x < width; x++) {
                 rgb[y][x][0] = r;

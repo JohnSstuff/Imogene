@@ -1,6 +1,6 @@
 package uk.ac.kent.GA.selection;
 
-import uk.ac.kent.GA.IndividualImage;
+import uk.ac.kent.gen.IndividualImage;
 
 /**
  * Selection functions are used to select parents from a population.

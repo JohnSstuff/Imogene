@@ -3,11 +3,12 @@ package uk.ac.kent.GA;
 import uk.ac.kent.GA.crossover.CrossoverFunction;
 import uk.ac.kent.GA.fitness.FitnessFunction;
 import uk.ac.kent.GA.fitness.adjustment.FitnessAdjustment;
-import uk.ac.kent.GA.generation.GenerationFunction;
+import uk.ac.kent.gen.GenerationFunction;
 import uk.ac.kent.GA.mutation.MutationFunction;
 import uk.ac.kent.GA.selection.SelectionFunction;
 import uk.ac.kent.gen.BitMapImage;
 import uk.ac.kent.GA.utils.Util;
+import uk.ac.kent.gen.IndividualImage;
 
 
 import java.util.ArrayList;

@@ -1,10 +1,10 @@
-package uk.ac.kent.GA.generation;
+package uk.ac.kent.gen;
 
-import uk.ac.kent.GA.IndividualImage;
-import uk.ac.kent.GA.utils.Util;
 
 
 import java.util.ArrayList;
+
+import static uk.ac.kent.gen.ImageGenerator.rng;
 
 public class EnsembleGenerationFunction extends GenerationFunction {
 
@@ -25,7 +25,7 @@ public class EnsembleGenerationFunction extends GenerationFunction {
 
     @Override
     public IndividualImage generate(int height, int width) {
-        double selection = Util.rng.nextDouble();
+        double selection = rng.nextDouble();
         int functionIndex = 0;
         selection -= weights.get(functionIndex);
         while(selection > 0) {
@@ -33,7 +33,6 @@ public class EnsembleGenerationFunction extends GenerationFunction {
             selection -= weights.get(functionIndex);
         }
         GenerationFunction selectedFunction = functions.get(functionIndex);
-        IndividualImage image = selectedFunction.generate(height, width);
-        return image;
+        return selectedFunction.generate(height, width);
     }
 }

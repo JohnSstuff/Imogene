@@ -1,6 +1,6 @@
 package uk.ac.kent.GA.fitness.adjustment;
 
-import uk.ac.kent.GA.IndividualImage;
+import uk.ac.kent.gen.IndividualImage;
 
 /**
  * An abstract class for population-level fitness adjustments.

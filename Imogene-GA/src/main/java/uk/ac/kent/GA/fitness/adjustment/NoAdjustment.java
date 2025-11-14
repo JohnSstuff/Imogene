@@ -1,6 +1,6 @@
 package uk.ac.kent.GA.fitness.adjustment;
 
-import uk.ac.kent.GA.IndividualImage;
+import uk.ac.kent.gen.IndividualImage;
 
 /**
  * A placeholder class that can be used when no fitness adjustments are required.
