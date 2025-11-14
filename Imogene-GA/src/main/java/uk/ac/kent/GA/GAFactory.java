@@ -1,9 +1,10 @@
-package uk.ac.kent.application;
+package uk.ac.kent.GA;
 
 
 import uk.ac.kent.GA.crossover.*;
 import uk.ac.kent.GA.fitness.*;
 import uk.ac.kent.GA.mutation.*;
+import uk.ac.kent.GA.utils.ImageRW;
 import uk.ac.kent.gen.GenerationFunction;
 import uk.ac.kent.gen.RandomBitmapGeneration;
 import uk.ac.kent.gen.RandomColorGeneration;
@@ -11,7 +12,7 @@ import uk.ac.kent.GA.selection.RouletteWheelSelection;
 import uk.ac.kent.GA.selection.SelectionFunction;
 import uk.ac.kent.GA.selection.TournamentSelection;
 import uk.ac.kent.gen.BitMapImage;
-import uk.ac.kent.utils.ImageRW;
+
 
 import java.io.IOException;
 
@@ -125,27 +126,29 @@ public class GAFactory {
     }
 
     public static MutationFunction createMutationFunction(String functionName, FitnessFunction fitnessFunction) {
-        if(functionName.equals(MUTATION_FUNCTION_RANDOM_PIXELS_RANDOMIZATION)) {
-            return new RandomPixelsMutation(1.0, 0.1);
-        }
-        if(functionName.equals(MUTATION_FUNCTION_RANDOM_PIXELS_ADJUSTMENT)) {
-            return new RandomPixelAdjustmentsMutation(0.3, 0.1, 5);
-        }
-        if(functionName.equals(MUTATION_FUNCTION_STRONG)) {
-            EnsembleMutation mutationFunction = new EnsembleMutation(1.0);
-            MutationFunction mutationFunction1 = new RandomPixelAdjustmentsMutation(1.0, 0.1, 3);
-            MutationFunction mutationFunction2 = new SmoothMutation(1.0);
-            MutationFunction mutationFunction3 = new RandomPixelsMutation(1.0, 0.1);
-            mutationFunction1.makeGreedy(5, fitnessFunction);
-            mutationFunction1.makeNoHarm(fitnessFunction);
-            mutationFunction2.makeNoHarm(fitnessFunction);
-            mutationFunction3.makeGreedy(5, fitnessFunction);
-            mutationFunction3.makeNoHarm(fitnessFunction);
-            mutationFunction.addFunction(mutationFunction1, 1.0);
-            mutationFunction.addFunction(mutationFunction2, 1.0);
-            mutationFunction.addFunction(mutationFunction3, 1.0);
-            mutationFunction.makeNoHarm(fitnessFunction);
-            return mutationFunction;
+        switch (functionName) {
+            case MUTATION_FUNCTION_RANDOM_PIXELS_RANDOMIZATION -> {
+                return new RandomPixelsMutation(1.0, 0.1);
+            }
+            case MUTATION_FUNCTION_RANDOM_PIXELS_ADJUSTMENT -> {
+                return new RandomPixelAdjustmentsMutation(0.3, 0.1, 5);
+            }
+            case MUTATION_FUNCTION_STRONG -> {
+                EnsembleMutation mutationFunction = new EnsembleMutation(1.0);
+                MutationFunction mutationFunction1 = new RandomPixelAdjustmentsMutation(1.0, 0.1, 3);
+                MutationFunction mutationFunction2 = new SmoothMutation(1.0);
+                MutationFunction mutationFunction3 = new RandomPixelsMutation(1.0, 0.1);
+                mutationFunction1.makeGreedy(5, fitnessFunction);
+                mutationFunction1.makeNoHarm(fitnessFunction);
+                mutationFunction2.makeNoHarm(fitnessFunction);
+                mutationFunction3.makeGreedy(5, fitnessFunction);
+                mutationFunction3.makeNoHarm(fitnessFunction);
+                mutationFunction.addFunction(mutationFunction1, 1.0);
+                mutationFunction.addFunction(mutationFunction2, 1.0);
+                mutationFunction.addFunction(mutationFunction3, 1.0);
+                mutationFunction.makeNoHarm(fitnessFunction);
+                return mutationFunction;
+            }
         }
         throw new IllegalArgumentException("Unknown Mutation Function: " + functionName);
     }

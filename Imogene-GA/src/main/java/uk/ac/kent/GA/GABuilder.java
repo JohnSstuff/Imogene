@@ -1,6 +1,5 @@
-package uk.ac.kent.application;
+package uk.ac.kent.GA;
 
-import uk.ac.kent.GA.GeneticAlgorithm;
 import uk.ac.kent.GA.crossover.CrossoverFunction;
 import uk.ac.kent.GA.crossover.PixelwiseRGBCrossover;
 import uk.ac.kent.GA.fitness.CheckerboardFitness;
@@ -13,7 +12,7 @@ import uk.ac.kent.GA.mutation.MutationFunction;
 import uk.ac.kent.GA.mutation.RandomPixelsMutation;
 import uk.ac.kent.GA.selection.RouletteWheelSelection;
 import uk.ac.kent.GA.selection.SelectionFunction;
-import uk.ac.kent.application.panels.ImageScreen;
+
 
 /**
  * A relatively simple factory class for genetic algorithm objects
@@ -85,15 +84,15 @@ public class GABuilder {
     public GeneticAlgorithm build() {
 
         // Correct invalid GA parameters if needed
-        if(imageWidth <= 0) {
-            System.out.println("Image width must be greater than 0, defaulting to " + ImageScreen.currentImageWidth);
-            imageWidth = ImageScreen.currentImageWidth;
-        }
-
-        if(imageHeight <= 0) {
-            System.out.println("Image height must be greater than 0, defaulting to " + ImageScreen.currentImageHeight);
-            imageHeight = ImageScreen.currentImageHeight;
-        }
+//        if(imageWidth <= 0) {
+//            System.out.println("Image width must be greater than 0, defaulting to " + ImageScreen.currentImageWidth);
+//            imageWidth = ImageScreen.currentImageWidth;
+//        }
+//
+//        if(imageHeight <= 0) {
+//            System.out.println("Image height must be greater than 0, defaulting to " + ImageScreen.currentImageHeight);
+//            imageHeight = ImageScreen.currentImageHeight;
+//        }
 
         if(populationSize <= 0) {
             System.out.println("Can not build a genetic algorithm with population size <= 0, defaulting to 1000");
