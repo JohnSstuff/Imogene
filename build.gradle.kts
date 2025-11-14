@@ -1,6 +1,7 @@
 
 plugins {
     java
+    id("org.graalvm.buildtools.native") version "0.11.3" apply false
 }
 
 group = "uk.ac.kent"
