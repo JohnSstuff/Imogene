@@ -49,44 +49,46 @@ public class GAFactory {
     }
 
     public static FitnessFunction createFitnessFunction(String functionName, String imagePath, int height, int width) {
-        if(functionName.equals(FITNESS_FUNCTION_CHECKERBOARD)) {
-            return new CheckerboardFitness();
-        }
-        if(functionName.equals(FITNESS_FUNCTION_IMAGE_LIKENESS_SIMPLE)) {
-            try {
-                BitMapImage image = ImageRW.readImage(imagePath);
-                return new ImageLikenessFitness(image, height, width, false);
-            } catch (IOException e) {
-                throw new RuntimeException("Failed to read target image: " + imagePath, e);
+        switch (functionName) {
+            case FITNESS_FUNCTION_CHECKERBOARD -> {
+                return new CheckerboardFitness();
             }
-        }
-        if(functionName.equals(FITNESS_FUNCTION_IMAGE_LIKENESS_STRONG)) {
-            try {
-                BitMapImage image = ImageRW.readImage(imagePath);
-                EnsembleFitnessFunction fitnessFunction = new EnsembleFitnessFunction();
-                fitnessFunction.addFunction(new HueLikenessFitness(image, height, width), 0.5);
-                fitnessFunction.addFunction(new LightnessLikenessFitness(image, height, width), 0.5);
-                fitnessFunction.addFunction(new ImageLikenessFitness(image, height, width, true), 1.5);
-                fitnessFunction.addFunction(new ImageLikenessFitness(image, height, width, false), 1.5);
-                return fitnessFunction;
-            } catch (IOException e) {
-                throw new RuntimeException("Failed to read target image: " + imagePath, e);
+            case FITNESS_FUNCTION_IMAGE_LIKENESS_SIMPLE -> {
+                try {
+                    BitMapImage image = ImageRW.readImage(imagePath);
+                    return new ImageLikenessFitness(image, height, width, false);
+                } catch (IOException e) {
+                    throw new RuntimeException("Failed to read target image: " + imagePath, e);
+                }
             }
-        }
-        if(functionName.equals(FITNESS_FUNCTION_IMAGE_LIKENESS_HUE)) {
-            try {
-                BitMapImage image = ImageRW.readImage(imagePath);
-                return new HueLikenessFitness(image, height, width);
-            } catch (IOException e) {
-                throw new RuntimeException("Failed to read target image: " + imagePath, e);
+            case FITNESS_FUNCTION_IMAGE_LIKENESS_STRONG -> {
+                try {
+                    BitMapImage image = ImageRW.readImage(imagePath);
+                    EnsembleFitnessFunction fitnessFunction = new EnsembleFitnessFunction();
+                    fitnessFunction.addFunction(new HueLikenessFitness(image, height, width), 0.5);
+                    fitnessFunction.addFunction(new LightnessLikenessFitness(image, height, width), 0.5);
+                    fitnessFunction.addFunction(new ImageLikenessFitness(image, height, width, true), 1.5);
+                    fitnessFunction.addFunction(new ImageLikenessFitness(image, height, width, false), 1.5);
+                    return fitnessFunction;
+                } catch (IOException e) {
+                    throw new RuntimeException("Failed to read target image: " + imagePath, e);
+                }
             }
-        }
-        if(functionName.equals(FITNESS_FUNCTION_IMAGE_LIKENESS_LIGHTNESS)) {
-            try {
-                BitMapImage image = ImageRW.readImage(imagePath);
-                return new LightnessLikenessFitness(image, height, width);
-            } catch (IOException e) {
-                throw new RuntimeException("Failed to read target image: " + imagePath, e);
+            case FITNESS_FUNCTION_IMAGE_LIKENESS_HUE -> {
+                try {
+                    BitMapImage image = ImageRW.readImage(imagePath);
+                    return new HueLikenessFitness(image, height, width);
+                } catch (IOException e) {
+                    throw new RuntimeException("Failed to read target image: " + imagePath, e);
+                }
+            }
+            case FITNESS_FUNCTION_IMAGE_LIKENESS_LIGHTNESS -> {
+                try {
+                    BitMapImage image = ImageRW.readImage(imagePath);
+                    return new LightnessLikenessFitness(image, height, width);
+                } catch (IOException e) {
+                    throw new RuntimeException("Failed to read target image: " + imagePath, e);
+                }
             }
         }
         throw new IllegalArgumentException("Unknown Fitness Function: " + functionName);

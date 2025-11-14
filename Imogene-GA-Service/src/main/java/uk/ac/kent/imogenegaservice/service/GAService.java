@@ -17,6 +17,8 @@ import java.util.Map;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
 
+import static uk.ac.kent.GA.GAFactory.createFitnessFunction;
+
 @Service
 public class GAService {
     private final Map<String, GeneticAlgorithm> activeGASessions = new ConcurrentHashMap<>();
@@ -35,7 +37,7 @@ public class GAService {
         int regeneration = request.getRegeneration() != null ? request.getRegeneration() : 50;
 
         GenerationFunction genFunc = GAFactory.createGenerationFunction(request.getGenerationFunction());
-        FitnessFunction fitFunc = GAFactory.createFitnessFunction(
+        FitnessFunction fitFunc = createFitnessFunction(
                 request.getFitnessFunction(),
                 request.getFitnessFunctionImagePath(),
                 height,
