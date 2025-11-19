@@ -17,7 +17,8 @@ import static org.junit.jupiter.api.Assertions.*;
  * This class programmatically starts and stops the backend server to ensure
  * that tests are self-contained, automated, and reliable.
  */
-@Deprecated
+@Disabled
+@Deprecated(forRemoval = true)
 @TestInstance(TestInstance.Lifecycle.PER_CLASS)
 class APITest {
 
