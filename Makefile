@@ -18,3 +18,5 @@ clean:
 
 test:
 	$(Gradle) test
+runServices:
+	$(Gradle) bootRun
