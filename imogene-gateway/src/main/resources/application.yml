@@ -1,0 +1,29 @@
+server:
+  port: 8080  # container port
+
+spring:
+  application:
+    name: imogene-gateway
+  cloud:
+    gateway:
+          routes:
+            - id: backend
+              uri: lb://imogene-backend
+              predicates:
+                - Path=/backend/**
+
+            - id: gen-service
+              uri: lb://imogene-gen-service
+              predicates:
+                - Path=/gen/**
+
+            - id: ga-service
+              uri: lb://imogene-ga-service
+              predicates:
+                - Path=/ga/**
+
+eureka:
+  client:
+    serviceUrl:
+      defaultZone: http://eurekaserver:8761/eureka/
+

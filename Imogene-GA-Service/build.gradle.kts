@@ -1,19 +1,18 @@
+import java.util.Locale
+
 plugins {
     java
     id("org.springframework.boot") version "3.5.7"
     id("io.spring.dependency-management") version "1.1.7"
-    id("org.graalvm.buildtools.native") version "0.11.3" apply true
+   // id("org.graalvm.buildtools.native") version "0.11.3" apply true
 }
+val springCloudVersion by extra("2025.0.0")
 
 group = "uk.ac.kent"
 version = "0.0.1-SNAPSHOT"
 description = "Imogene-GA-Service"
 
-java {
-    toolchain {
-        languageVersion = JavaLanguageVersion.of(25)
-    }
-}
+
 
 repositories {
     mavenCentral()
@@ -24,6 +23,7 @@ dependencies {
     implementation(project(":Imogene-GA"))
     implementation("org.springframework.boot:spring-boot-starter-web")
     implementation("org.springframework.boot:spring-boot-starter-actuator")
+    implementation("org.springframework.cloud:spring-cloud-starter-netflix-eureka-client")
     compileOnly("org.projectlombok:lombok")
     testCompileOnly("org.projectlombok:lombok")
     testAnnotationProcessor("org.projectlombok:lombok")
@@ -33,7 +33,25 @@ dependencies {
     testImplementation("org.springframework.boot:spring-boot-starter-test")
     testRuntimeOnly("org.junit.platform:junit-platform-launcher")
 }
+dependencyManagement {
+    imports {
+        mavenBom("org.springframework.cloud:spring-cloud-dependencies:$springCloudVersion")
+    }
+}
 
 tasks.withType<Test> {
     useJUnitPlatform()
+}
+tasks.bootBuildImage {
+    var projectname = project.name.lowercase(Locale.getDefault())
+    var projectVersion = project.version.toString().lowercase()
+    imageName = "${projectname}:${projectVersion}"
+
+    environment.set(mapOf(
+        "BP_NATIVE_IMAGE" to "false",
+        "BP_SPRING_AOT_ENABLED" to "true",
+        "BP_JVM_CDS_ENABLED" to "true"
+    ))
+
+
 }
