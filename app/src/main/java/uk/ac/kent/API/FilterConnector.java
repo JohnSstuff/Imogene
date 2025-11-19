@@ -28,6 +28,7 @@ public class FilterConnector {
     public static final String FILTER_HUE_ONTO_SATURATION = "hueOntoSaturation";
     public static final String FILTER_SATURATION_ONTO_LIGHTNESS = "saturationOntoLightness";
     public static final String FILTER_LIGHTNESS_ONTO_HUE = "lightnessOntoHue";
+    private static final HttpClient client = HttpClient.newHttpClient();
 
     public static BitMapImage requestFilter(String type, BitMapImage image) throws IOException, InterruptedException {
 
@@ -35,16 +36,13 @@ public class FilterConnector {
 
         String imageJson = Util.arrayToJson(image.getRgb());
 
-        String jsonBody = String.format("{\"type\":\"" + type + "\",\"image\":\"%s\"}", imageJson);
+        String jsonBody = String.format("{\"image\":%s}", imageJson);
 
-        // Send request
-        HttpClient client = HttpClient.newHttpClient();
         HttpRequest request = HttpRequest.newBuilder()
-                .uri(URI.create(remote + "/filter"))
+                .uri(URI.create(remote + "/gen/api/filter/" + type.toLowerCase())) // type in the URL
                 .header("Content-Type", "application/json")
                 .POST(HttpRequest.BodyPublishers.ofString(jsonBody))
                 .build();
-
         HttpResponse<String> response = client.send(request, HttpResponse.BodyHandlers.ofString());
 
         String imageString = response.body();

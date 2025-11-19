@@ -18,7 +18,7 @@ public class GAConnector {
         String remote = ConnectionScreen.getInstance().getRemote();
 
         HttpRequest request = HttpRequest.newBuilder()
-                .uri(URI.create(remote + "/ga/start"))
+                .uri(URI.create(remote + "/ga/api/start"))
                 .header("Content-Type", "application/json")
                 .POST(HttpRequest.BodyPublishers.ofString(gaParametersAsJson))
                 .build();
@@ -28,12 +28,15 @@ public class GAConnector {
         if (response.statusCode() != 200) {
             throw new IOException("Failed to start GA session. Server responded with: " + response.statusCode() + " " + response.body());
         }
-
         String responseBody = response.body();
-        String search = "\"sessionID\": \"";
-        int start = responseBody.indexOf(search) + search.length();
-        int end = responseBody.indexOf("\"", start);
-        return responseBody.substring(start, end);
+        java.util.regex.Pattern pattern = java.util.regex.Pattern.compile("\"sessionID\"\\s*:\\s*\"([^\"]+)\"");
+        java.util.regex.Matcher matcher = pattern.matcher(responseBody);
+
+        if (matcher.find()) {
+            return matcher.group(1); // group(1) is the captured sessionID
+        } else {
+            throw new IOException("sessionID not found in response: " + responseBody);
+        }
     }
 
     public static BitMapImage nextGA(String sessionID) throws IOException, InterruptedException {
@@ -41,7 +44,7 @@ public class GAConnector {
         String jsonBody = "{\"sessionID\":\"" + sessionID + "\"}";
 
         HttpRequest request = HttpRequest.newBuilder()
-                .uri(URI.create(remote + "/ga/next"))
+                .uri(URI.create(remote + "/ga/api/next"))
                 .header("Content-Type", "application/json")
                 .POST(HttpRequest.BodyPublishers.ofString(jsonBody))
                 .build();
@@ -61,7 +64,7 @@ public class GAConnector {
         String jsonBody = "{\"sessionID\":\"" + sessionID + "\"}";
 
         HttpRequest request = HttpRequest.newBuilder()
-                .uri(URI.create(remote + "/ga/stop"))
+                .uri(URI.create(remote + "/ga/api/stop"))
                 .header("Content-Type", "application/json")
                 .POST(HttpRequest.BodyPublishers.ofString(jsonBody))
                 .build();

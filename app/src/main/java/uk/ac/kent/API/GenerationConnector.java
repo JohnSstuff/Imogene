@@ -19,7 +19,7 @@ public class GenerationConnector {
     public static BitMapImage requestGeneration(String type, int height, int width) throws IOException, InterruptedException {
 
         String remote = ConnectionScreen.getInstance().getRemote();
-        String url = remote + "/generate?type=" + type + "&height=" + height + "&width=" + width;
+        String url = remote + "/gen/api/generate/"+ type + "?height=" + height + "&width=" + width;
         HttpResponse<String> response;
         try (HttpClient client = HttpClient.newHttpClient()) {
             HttpRequest request = HttpRequest.newBuilder()
