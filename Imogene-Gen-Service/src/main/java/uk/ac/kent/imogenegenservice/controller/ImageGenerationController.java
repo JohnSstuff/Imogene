@@ -9,7 +9,7 @@ import uk.ac.kent.imogenegenservice.model.FilterResponse;
 import uk.ac.kent.imogenegenservice.service.ImageGenerationService;
 
 @RestController
-@RequestMapping("/api/generate")
+@RequestMapping("/gen/api/generate")
 public class ImageGenerationController {
 
     private final ImageGenerationService generationService;

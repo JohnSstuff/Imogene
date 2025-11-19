@@ -21,10 +21,13 @@ repositories {
 val snippetsDir = layout.buildDirectory.dir("generated-snippets")
 
 dependencies {
+    annotationProcessor("org.projectlombok:lombok:1.18.38")
+
     implementation("org.springframework.boot:spring-boot-starter-web")
     implementation(project(":Imogene-Gen"))
     implementation("org.springframework.boot:spring-boot-starter-actuator")
     implementation("org.springframework.cloud:spring-cloud-starter-netflix-eureka-client")
+    implementation("org.projectlombok:lombok:1.18.38")
     developmentOnly("org.springframework.boot:spring-boot-devtools")
     testImplementation("org.springframework.boot:spring-boot-starter-test")
     testImplementation("org.springframework.restdocs:spring-restdocs-mockmvc")

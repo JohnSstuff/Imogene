@@ -1,5 +1,6 @@
 package uk.ac.kent.imogenegenservice.controller;
 
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.ControllerAdvice;
@@ -11,6 +12,7 @@ import org.springframework.web.bind.annotation.ExceptionHandler;
  * <p>This class intercepts exceptions thrown by controller methods and returns
  * structured error responses with appropriate HTTP status codes.</p>
  */
+@Slf4j
 @ControllerAdvice
 class GlobalControllerAdvice {
 
@@ -23,6 +25,7 @@ class GlobalControllerAdvice {
      */
     @ExceptionHandler(IllegalArgumentException.class)
     public ResponseEntity<ErrorResponse> handleIllegalArgument(IllegalArgumentException ex) {
+        log.warn("Illegal argument exception: {}", ex.getMessage(), ex);
         return ResponseEntity
                 .badRequest()
                 .body(new ErrorResponse(ex.getMessage()));
@@ -35,7 +38,9 @@ class GlobalControllerAdvice {
      * @return a {@link ResponseEntity} with HTTP 500 and a generic error message
      */
     @ExceptionHandler(Exception.class)
-    public ResponseEntity<ErrorResponse> handleGenericException() {
+    public ResponseEntity<ErrorResponse> handleGenericException(Exception ex) {
+        log.error("Unhandled exception occurred", ex);
+
         return ResponseEntity
                 .status(HttpStatus.INTERNAL_SERVER_ERROR)
                 .body(new ErrorResponse("An error occurred processing the image"));

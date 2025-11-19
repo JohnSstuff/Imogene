@@ -1,5 +1,11 @@
 server:
   port: 8081
+#logging:
+ # level:
+  #  uk.ac.kent.imogenegenservice: DEBUG
+  #  org.springframework.web: DEBUG
+  #  org.springframework.boot: DEBUG
+   # org.springframework: INFO
 
 spring:
   application:

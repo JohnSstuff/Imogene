@@ -16,7 +16,7 @@ import uk.ac.kent.imogenegenservice.service.ImageFilterService;
  * <p>The base URL for all filter endpoints is {@code /api/filter}.</p>
  */
 @RestController
-@RequestMapping("/api/filter")
+@RequestMapping("/gen/api/filter")
 public class ImageFilterController {
 
     private final ImageFilterService filterService;

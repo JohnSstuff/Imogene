@@ -18,7 +18,7 @@ import uk.ac.kent.imogenegaservice.service.GAService;
  * <p>Base URL for all endpoints: {@code /api/ga}</p>
  */
 @RestController
-@RequestMapping("/api/ga")
+@RequestMapping("/ga/api/")
 public class GAController {
 
     private final GAService gaService;
