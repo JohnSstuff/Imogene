@@ -18,6 +18,7 @@ repositories {
     mavenCentral()
 }
 
+
 dependencies {
     implementation(project(":Imogene-Gen"))
     implementation(project(":Imogene-GA"))
@@ -33,12 +34,12 @@ dependencies {
     testImplementation("org.springframework.boot:spring-boot-starter-test")
     testRuntimeOnly("org.junit.platform:junit-platform-launcher")
 }
+
 dependencyManagement {
     imports {
         mavenBom("org.springframework.cloud:spring-cloud-dependencies:$springCloudVersion")
     }
 }
-
 tasks.withType<Test> {
     useJUnitPlatform()
 }
@@ -52,6 +53,4 @@ tasks.bootBuildImage {
         "BP_SPRING_AOT_ENABLED" to "true",
         "BP_JVM_CDS_ENABLED" to "true"
     ))
-
-
 }

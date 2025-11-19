@@ -29,7 +29,7 @@ import java.nio.charset.StandardCharsets;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.UUID;
-
+@Deprecated(forRemoval = true)
 public class BackendApplication {
 
     private static final Map<String, GeneticAlgorithm> activeGASessions  = new ConcurrentHashMap<>();
