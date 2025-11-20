@@ -283,7 +283,7 @@ public class BackendApplication {
                     return;
                 }
                 ga.gaStep();
-                BitMapImage bestImage = ga.best.getLast().getImage();
+                BitMapImage bestImage = ga.getLatest().getImage();
 
                 String json = Util.arrayToJson(bestImage.getRgb());
                 exchange.getResponseHeaders().set("Content-Type", "application/json");
@@ -364,5 +364,3 @@ public class BackendApplication {
         }
     }
 }
-
-

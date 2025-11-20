@@ -4,6 +4,8 @@ import com.application.Application;
 import com.utils.BitMapImage;
 import com.utils.ImageUtils;
 import com.API.GAConnector;
+import com.GA.IndividualImage;
+import com.GA.GeneticAlgorithm;
 import java.io.IOException;
 import javax.swing.*;
 import java.awt.*;
@@ -19,6 +21,14 @@ public class GAGenerationsPanel extends JPanel {
     public static int currentGenerationNumber;
     public static String status;
     public static JLabel statusLabel;
+
+    // Navigation UI state
+    private JSlider generationSlider;
+    private JButton prevButton;
+    private JButton nextButton;
+    private JLabel generationLabel;
+    private JCheckBox followLatestCheckbox;
+    private int currentHistoryIndex = -1; // -1 means no selection / none
 
     // Singleton pattern
     private static final GAGenerationsPanel instance = new GAGenerationsPanel();
@@ -36,6 +46,38 @@ public class GAGenerationsPanel extends JPanel {
         JButton btnReset = new JButton("Reset");
         JButton btnApplySmoothing = new JButton("Apply Smoothing");
         JButton btnSaveAsGif = new JButton("Save as GIF");
+
+        //Navigation control setup
+        prevButton = new JButton("Prev");
+        nextButton = new JButton("Next");
+        generationLabel = new JLabel("Generation: - / 0");
+        generationSlider = new JSlider(0, 0, 0);
+        generationSlider.setEnabled(false);
+        followLatestCheckbox = new JCheckBox("Follow latest", true);
+
+        prevButton.setEnabled(false);
+        nextButton.setEnabled(false);
+
+        prevButton.addActionListener(e -> setHistoryIndex(currentHistoryIndex - 1));
+        nextButton.addActionListener(e -> setHistoryIndex(currentHistoryIndex + 1));
+
+        generationSlider.addChangeListener(e -> {
+            if (!generationSlider.getValueIsAdjusting()) {
+                setHistoryIndex(generationSlider.getValue());
+                followLatestCheckbox.setSelected(false);
+            }
+        });
+
+        followLatestCheckbox.addActionListener(e -> {
+            if (followLatestCheckbox.isSelected()) {
+                // jump to latest
+                GeneticAlgorithm ga = ImageScreen.currentGA;
+                if (ga != null) {
+                    int size = ga.getHistorySize();
+                    if (size > 0) setHistoryIndex(size - 1);
+                }
+            }
+        });
 
         btnRun.addActionListener(new ActionListener() {
             @Override
@@ -104,9 +146,23 @@ public class GAGenerationsPanel extends JPanel {
                             updateStatusString();
                             ImageScreen.currentGA.gaStep();
                             if(ImageScreen.halt) break;
+                            // After GA step, update UI on EDT and update navigation controls
                             SwingUtilities.invokeLater(() -> {
-                                ImageScreen.currentImage = ImageScreen.currentGA.best.getLast().getImage();
-                                ImageScreen.redraw();
+                                IndividualImage latest = ImageScreen.currentGA.getLatest();
+                                if (latest != null) {
+                                    ImageScreen.currentImage = latest.getImage();
+                                    ImageScreen.redraw();
+                                }
+                                // update navigation controls to include new generation
+                                refreshNavigationControls();
+                                // if follow-latest, jump to the newest
+                                if (followLatestCheckbox.isSelected()) {
+                                    GeneticAlgorithm ga = ImageScreen.currentGA;
+                                    if (ga != null) {
+                                        int size = ga.getHistorySize();
+                                        if (size > 0) setHistoryIndex(size - 1);
+                                    }
+                                }
                             });
                         }
                         btnRun.setEnabled(true);
@@ -151,8 +207,11 @@ public class GAGenerationsPanel extends JPanel {
                 };
                 ImageScreen.currentGA.applyToAll(function);
                 SwingUtilities.invokeLater(() -> {
-                    ImageScreen.currentImage = ImageScreen.currentGA.best.getLast().getImage();
-                    ImageScreen.redraw();
+                    IndividualImage latest = ImageScreen.currentGA.getLatest();
+                    if (latest != null) {
+                        ImageScreen.currentImage = latest.getImage();
+                        ImageScreen.redraw();
+                    }
                 });
             }
         });
@@ -173,6 +232,17 @@ public class GAGenerationsPanel extends JPanel {
         add(btnReset);
         add(btnApplySmoothing);
         add(btnSaveAsGif);
+
+        //Add navigation control to the right sidebar
+        JPanel navPanel = new JPanel();
+        navPanel.setLayout(new FlowLayout());
+        navPanel.add(prevButton);
+        navPanel.add(generationLabel);
+        navPanel.add(nextButton);
+        navPanel.add(generationSlider);
+        navPanel.add(followLatestCheckbox);
+        add(navPanel);
+
         add(statusLabel);
 
 
@@ -193,6 +263,62 @@ public class GAGenerationsPanel extends JPanel {
         statusLabel.setMaximumSize(new Dimension(Integer.MAX_VALUE, statusLabel.getPreferredSize().height));
         btnReset.setMaximumSize(new Dimension(Integer.MAX_VALUE, btnReset.getPreferredSize().height));
         btnSaveAsGif.setMaximumSize(new Dimension(Integer.MAX_VALUE, btnSaveAsGif.getPreferredSize().height));
+    }
+
+    private void refreshNavigationControls() {
+        SwingUtilities.invokeLater(() -> {
+            GeneticAlgorithm ga = ImageScreen.currentGA;
+            if (ga == null) {
+                generationSlider.setEnabled(false);
+                prevButton.setEnabled(false);
+                nextButton.setEnabled(false);
+                generationLabel.setText("Generation: - / 0");
+                currentHistoryIndex = -1;
+                return;
+            }
+            int size = ga.getHistorySize();
+            if (size == 0) {
+                //GA exists but no history yet, nothing to navigate
+                generationSlider.setEnabled(false);
+                prevButton.setEnabled(false);
+                nextButton.setEnabled(false);
+                generationLabel.setText("Generation: - / 0");
+                currentHistoryIndex = -1;
+                return;
+            }
+            generationSlider.setEnabled(true);
+            generationSlider.setMinimum(0);
+            generationSlider.setMaximum(Math.max(0, size - 1));
+            if (currentHistoryIndex < 0 || currentHistoryIndex >= size) {
+                currentHistoryIndex = size - 1; // default to latest
+            }
+            generationSlider.setValue(currentHistoryIndex);
+            generationLabel.setText("Generation: " + (currentHistoryIndex + 1) + " / " + size);
+            prevButton.setEnabled(currentHistoryIndex > 0);
+            nextButton.setEnabled(currentHistoryIndex < size - 1);
+        });
+    }
+
+    private void setHistoryIndex(int idx) {
+        GeneticAlgorithm ga = ImageScreen.currentGA;
+        if (ga == null) return;
+        int size = ga.getHistorySize();
+        if (size == 0) return;
+        idx = Math.max(0, Math.min(idx, size - 1));
+        currentHistoryIndex = idx;
+        generationSlider.setValue(idx);
+        generationLabel.setText("Generation: " + (currentHistoryIndex + 1) + " / " + size);
+        prevButton.setEnabled(currentHistoryIndex > 0);
+        nextButton.setEnabled(currentHistoryIndex < size - 1);
+
+        // Fetch and display the selected generation
+        SwingUtilities.invokeLater(() -> {
+            IndividualImage snap = ImageScreen.currentGA.getBestAt(currentHistoryIndex);
+            if (snap != null) {
+                ImageScreen.currentImage = snap.getImage();
+                ImageScreen.redraw();
+            }
+        });
     }
 
     public static void updateStatusString() {

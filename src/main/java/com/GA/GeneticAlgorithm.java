@@ -11,6 +11,9 @@ import com.utils.Util;
 
 import java.util.ArrayList;
 import java.util.function.Function;
+import java.util.Deque;
+import java.util.ArrayDeque;
+import java.util.List;
 
 public class GeneticAlgorithm {
 
@@ -35,7 +38,10 @@ public class GeneticAlgorithm {
     public boolean eda;
     public double[][][] edaMeans;
 
-    public ArrayList<IndividualImage> best = new ArrayList<IndividualImage>();
+    //Uses a Deque so we can efficiently add new snapshots and remove old ones
+    private final Deque<IndividualImage> history = new ArrayDeque<>();
+    //Max number of generations to keep in history
+    private int maxHistorySize = 500;
 
     public GeneticAlgorithm(
             int height,
@@ -128,9 +134,8 @@ public class GeneticAlgorithm {
                 }
             }
         }
-
-        // Store the best in population
-        best.add(population[0]);
+        //Store a copy of the best from this generation
+        addBestSnapshot(population[0]);
 
 //        double totalFitness = 0.0;
 //        for(int i = 0; i < populationSize; i++) {
@@ -186,7 +191,7 @@ public class GeneticAlgorithm {
         }
 
         // Save the best individual in this generation
-        best.add(population[0].copy());
+        addBestSnapshot(population[0]);
 
         // Initialise population for the next generation
         IndividualImage[] nextPopulation = new IndividualImage[populationSize];
@@ -280,6 +285,50 @@ public class GeneticAlgorithm {
             population[i] = new IndividualImage((BitMapImage) function.apply(population[i].getImage()));
             population[i].assignFitness(fitnessFunction.fitness(population[i]));
         }
+    }
+    //History API- Adds copy of  best individual to the history queue
+    //If history exceeds the allowed maximum size (i set as 500), the oldest entry is removed
+    public synchronized void addBestSnapshot(IndividualImage bestImg) {
+        if (bestImg == null) return;
+        IndividualImage snap = bestImg.copy();
+        history.addLast(snap);
+        while (history.size() > maxHistorySize) {
+            history.removeFirst();
+        }
+    }
+
+    public synchronized int getHistorySize() {
+        return history.size();
+    }
+
+    public synchronized IndividualImage getBestAt(int index) {
+        if (index < 0 || index >= history.size()) return null;
+        int i = 0;
+        for (IndividualImage img : history) {
+            if (i == index) return img.copy();
+            i++;
+        }
+        return null;
+    }
+
+    public synchronized IndividualImage getLatest() {
+        if (history.isEmpty()) return null;
+        return history.peekLast().copy();
+    }
+
+    public synchronized List<IndividualImage> getAllHistoryCopies() {
+        List<IndividualImage> list = new ArrayList<>();
+        for (IndividualImage img : history) list.add(img.copy());
+        return list;
+    }
+
+    public synchronized void clearHistory() {
+        history.clear();
+    }
+
+    public synchronized void setMaxHistorySize(int max) {
+        this.maxHistorySize = Math.max(1, max);
+        while (history.size() > maxHistorySize) history.removeFirst();
     }
 
 }
