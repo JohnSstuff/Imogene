@@ -4,7 +4,6 @@ import com.utils.BitMapImage;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-//import java.awt.event.ActionEvent;
 
 import javax.swing.*;
 import java.awt.*;
