@@ -2,7 +2,7 @@ version: "3.9"
 
 services:
   eurekaserver:
-    image: eurekaserver:0.0.1-snapshot
+    image: imogene-eurekaserver:0.0.1-snapshot
     container_name: eurekaserver
     ports:
       - "8761:8761"
@@ -38,6 +38,17 @@ services:
     container_name: imogene-ga-service
     ports:
       - "8082:8080"
+    environment:
+      - EUREKA_CLIENT_SERVICEURL_DEFAULTZONE=http://eurekaserver:8761/eureka
+    depends_on:
+      - eurekaserver
+    networks:
+      - imogene-network
+  imogene-gateway:
+    image: imogene-gateway:0.0.1-snapshot
+    container_name: imogene-gateway
+    ports:
+      - "8085:8080"
     environment:
       - EUREKA_CLIENT_SERVICEURL_DEFAULTZONE=http://eurekaserver:8761/eureka
     depends_on:

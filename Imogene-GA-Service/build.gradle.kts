@@ -2,11 +2,11 @@ import java.util.Locale
 
 plugins {
     java
-    id("org.springframework.boot") version "3.5.7"
+    id("org.springframework.boot") version "4.0.0-RC2"
     id("io.spring.dependency-management") version "1.1.7"
    // id("org.graalvm.buildtools.native") version "0.11.3" apply true
 }
-val springCloudVersion by extra("2025.0.0")
+val springCloudVersion by extra("2025.1.0-RC1")
 
 group = "uk.ac.kent"
 version = "0.0.1-SNAPSHOT"
@@ -32,6 +32,8 @@ dependencies {
     implementation("org.springframework.boot:spring-boot-starter-validation")
     developmentOnly("org.springframework.boot:spring-boot-devtools")
     testImplementation("org.springframework.boot:spring-boot-starter-test")
+    implementation("org.springframework.boot:spring-boot-starter-cache")
+    implementation("com.github.ben-manes.caffeine:caffeine:3.2.3")
     testRuntimeOnly("org.junit.platform:junit-platform-launcher")
 }
 
