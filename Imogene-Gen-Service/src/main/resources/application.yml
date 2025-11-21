@@ -1,5 +1,5 @@
 server:
-  port: 0
+  port: 8082
 #logging:
  # level:
   #  uk.ac.kent.imogenegenservice: DEBUG
@@ -15,3 +15,5 @@ eureka:
   client:
     serviceUrl:
       defaultZone: http://localhost:8761/eureka/
+  instance:
+    prefer-ip-address: true
