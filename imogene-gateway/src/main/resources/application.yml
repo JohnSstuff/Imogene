@@ -12,11 +12,6 @@ spring:
                 locator:
                   enabled: true
               routes:
-                  - id: backend
-                    uri: lb://imogene-backend
-                    predicates:
-                      - Path=/backend/**
-
                   - id: gen-service
                     uri: lb://imogene-gen-service
                     predicates:

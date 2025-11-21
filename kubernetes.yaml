@@ -66,56 +66,6 @@ spec:
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: imogene-backend
-  namespace: imogene
-spec:
-  replicas: 2  # Increased for HA
-  selector:
-    matchLabels:
-      app: imogene-backend
-  template:
-    metadata:
-      labels:
-        app: imogene-backend
-    spec:
-      containers:
-        - name: imogene-backend
-          image: imogene-backend:0.0.1-snapshot
-          imagePullPolicy: IfNotPresent
-          ports:
-            - containerPort: 8083
-              name: http
-          env:
-            - name: EUREKA_CLIENT_SERVICEURL_DEFAULTZONE
-              value: http://eurekaserver.imogene.svc.cluster.local:8761/eureka
-          resources:
-            requests:
-              memory: "512Mi"
-              cpu: "250m"
-            limits:
-              memory: "1Gi"
-              cpu: "1000m"
-
-
----
-apiVersion: v1
-kind: Service
-metadata:
-  name: imogene-backend
-  namespace: imogene
-spec:
-  selector:
-    app: imogene-backend
-  ports:
-    - port: 8083
-      targetPort: 8083
-      name: http
-  type: ClusterIP
-
----
-apiVersion: apps/v1
-kind: Deployment
-metadata:
   name: imogene-gen-service
   namespace: imogene
 spec:
