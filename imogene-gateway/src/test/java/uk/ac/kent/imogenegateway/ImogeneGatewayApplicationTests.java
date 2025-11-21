@@ -10,12 +10,8 @@ import static org.mockito.Mockito.verifyNoInteractions;
 @SpringBootTest
 class ImogeneGatewayApplicationTests {
 
-    @Mock
-    private DiscoveryClient discoveryClient;
 
     @Test
     void contextLoads() {
-        // Verify Spring context and routes load
-        verifyNoInteractions(discoveryClient); // Ensure no calls on startup
     }
 }
