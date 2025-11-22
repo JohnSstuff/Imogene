@@ -4,7 +4,6 @@ include("Imogene-GA")
 include("Imogene-Gen")
 include("Imogene-Gen-Service")
 include("Imogene-GA-Service")
-include("Imogene-Backend")
 include("imogene-eurekaserver")
 include("imogene-gateway")
 plugins {
