@@ -1,26 +1,22 @@
-JAVAC = javac
-JAVA = java
-
-SRC_DIR = src
-BIN_DIR = bin
+GRADLE = ./gradlew
 MAIN_CLASS = com.application.Application
 BACKEND_CLASS = com.backend.BackendApplication
+APP_PROJECT = app
 
-# Find all .java files recursively
-SOURCES := $(shell find $(SRC_DIR) -name "*.java")
-
-# Default target
+# Build everything
 all:
-	@mkdir -p $(BIN_DIR)
-	$(JAVAC) -d $(BIN_DIR) $(SOURCES)
+	$(GRADLE) build
 
-run: all
-	$(JAVA) -cp $(BIN_DIR) $(MAIN_CLASS)
+# Run the main application (default project = app)
+run:
+	$(GRADLE) :$(APP_PROJECT):run -PmainClass=$(MAIN_CLASS)
 
-backend: all
-	$(JAVA) -cp $(BIN_DIR) $(BACKEND_CLASS)
-
+#TODO: ADD New services here
+# Clean all build outputs
 clean:
-	rm -rf $(BIN_DIR)
+	$(GRADLE) clean
 
-.PHONY: all run clean
+test:
+	$(Gradle) test
+runServices:
+	$(Gradle) bootRun
