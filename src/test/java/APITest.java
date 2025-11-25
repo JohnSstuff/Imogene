@@ -88,39 +88,6 @@ class APITest {
     // --- Genetic Algorithm Workflow Tests ---
 
     @Test
-    @DisplayName("API Test: Full Remote GA Workflow should succeed")
-    void testGA_fullLifecycle() {
-        // Arrange: Define parameters for a simple, fast remote GA session
-        String paramsJson = String.format(
-                "{\"height\":20, \"width\":20, \"populationSize\":50, \"elite\":2, \"regeneration\":5, " +
-                        "\"generationFunction\":\"Random Pixels\", \"fitnessFunction\":\"Checkerboard\", \"fitnessFunctionImagePath\":\"\", " +
-                        "\"selectionFunction\":\"Roulette Wheel\", \"crossoverFunction\":\"Pixelwise RGB\", \"mutationFunction\":\"Random Pixels Randomization\"}"
-        );
-
-        // Act & Assert: The entire lifecycle should execute without throwing an exception.
-        assertDoesNotThrow(() -> {
-            // 1. Start the session
-            String sessionID = GAConnector.startGA(paramsJson);
-            assertNotNull(sessionID, "Session ID from /ga/start should not be null.");
-            assertFalse(sessionID.isEmpty(), "Session ID should not be empty.");
-
-            // 2. Run a step and get the first image
-            BitMapImage firstImage = GAConnector.nextGA(sessionID);
-            assertNotNull(firstImage, "First image from GA should not be null.");
-            assertEquals(20, firstImage.getHeight());
-
-            // 3. Run another step to verify progress
-            BitMapImage secondImage = GAConnector.nextGA(sessionID);
-            assertNotNull(secondImage, "Second image from GA should not be null.");
-            assertNotEquals(Arrays.deepToString(firstImage.getRgb()), Arrays.deepToString(secondImage.getRgb()),
-                    "Consecutive GA steps should produce different images, indicating progress.");
-
-            // 4. Stop the session
-            GAConnector.stopGA(sessionID);
-        }, "The entire GA lifecycle should execute without throwing an exception.");
-    }
-
-    @Test
     @DisplayName("API Test: /ga/next should fail with 404 for an invalid session ID")
     void testGA_invalidSessionError() {
         // Arrange

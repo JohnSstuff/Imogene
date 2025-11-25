@@ -216,11 +216,29 @@ public class BackendApplication {
                 int regeneration = (regenStr != null) ? Integer.parseInt(regenStr) : 50;
 
                 String generationFunctionOption = extractJsonValue(body, "generationFunction");
+                if (generationFunctionOption == null) {
+                    throw new IllegalArgumentException("generationFunction is required");
+                }
                 String fitnessFunctionOption = extractJsonValue(body, "fitnessFunction");
+                if (fitnessFunctionOption == null) {
+                    throw new IllegalArgumentException("fitnessFunction is required");
+                }
                 String fitnessFunctionImagePath = extractJsonValue(body, "fitnessFunctionImagePath");
+                if (fitnessFunctionImagePath == null) {
+                    throw new IllegalArgumentException("fitnessFunctionImagePath is required");
+                }
                 String selectionFunctionOption = extractJsonValue(body, "selectionFunction");
+                if (selectionFunctionOption == null) {
+                    throw new IllegalArgumentException("selectionFunction is required");
+                }
                 String crossoverFunctionOption = extractJsonValue(body, "crossoverFunction");
+                if (crossoverFunctionOption == null) {
+                    throw new IllegalArgumentException("crossoverFunction is required");
+                }
                 String mutationFunctionOption = extractJsonValue(body, "mutationFunction");
+                if (mutationFunctionOption == null) {
+                    throw new IllegalArgumentException("mutationFunction is required");
+                }
 
                 GenerationFunction genFunc = GAFactory.createGenerationFunction(generationFunctionOption);
                 FitnessFunction fitFunc = GAFactory.createFitnessFunction(fitnessFunctionOption, fitnessFunctionImagePath, height, width);
