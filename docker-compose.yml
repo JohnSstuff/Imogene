@@ -1,0 +1,57 @@
+version: "3.9"
+
+services:
+  eurekaserver:
+    image: imogene-eurekaserver:0.0.1-snapshot
+    container_name: eurekaserver
+    ports:
+      - "8761:8761"
+    networks:
+      - imogene-network
+
+  imogene-backend:
+    image: imogene-backend:0.0.1-snapshot
+    container_name: imogene-backend
+
+    environment:
+      - EUREKA_CLIENT_SERVICEURL_DEFAULTZONE=http://eurekaserver:8761/eureka
+    depends_on:
+      - eurekaserver
+    networks:
+      - imogene-network
+
+  imogene-gen-service:
+    image: imogene-gen-service:0.0.1-snapshot
+    container_name: imogene-gen-service
+
+    environment:
+      - EUREKA_CLIENT_SERVICEURL_DEFAULTZONE=http://eurekaserver:8761/eureka
+    depends_on:
+      - eurekaserver
+    networks:
+      - imogene-network
+
+  imogene-ga-service:
+    image: imogene-ga-service:0.0.1-snapshot
+    container_name: imogene-ga-service
+    environment:
+      - EUREKA_CLIENT_SERVICEURL_DEFAULTZONE=http://eurekaserver:8761/eureka
+    depends_on:
+      - eurekaserver
+    networks:
+      - imogene-network
+  imogene-gateway:
+    image: imogene-gateway:0.0.1-snapshot
+    container_name: imogene-gateway
+    ports:
+      - "8080:8080"
+    environment:
+      - EUREKA_CLIENT_SERVICEURL_DEFAULTZONE=http://eurekaserver:8761/eureka
+    depends_on:
+      - eurekaserver
+    networks:
+      - imogene-network
+
+networks:
+  imogene-network:
+    driver: bridge
