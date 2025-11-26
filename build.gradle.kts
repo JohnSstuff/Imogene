@@ -1,7 +1,7 @@
 
 plugins {
     java
-    application
+    id("org.graalvm.buildtools.native") version "0.11.3" apply false
 }
 
 group = "uk.ac.kent"
@@ -16,19 +16,6 @@ dependencies {
     testImplementation("org.junit.jupiter:junit-jupiter")
     testRuntimeOnly("org.junit.platform:junit-platform-launcher")
 }
-//Run the main application
-application {
-    mainClass.set("com.application.Application")
-}
 
-//Run the backend only
-tasks.register<JavaExec>("runBackend") {
-    group = "application"
-    description = "Run the backend application separately"
-    classpath = sourceSets["main"].runtimeClasspath
-    mainClass.set("com.backend.BackendApplication")
-}
 
-tasks.test {
-    useJUnitPlatform()
-}
+

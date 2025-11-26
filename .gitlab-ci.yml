@@ -22,7 +22,7 @@ cache:
     - .gradle
 
 build:
-  image: gradle:alpine
+  image: gradle:9.2.0-jdk25-graal
   stage: build
   script:
     - gradle --build-cache assemble
@@ -32,7 +32,7 @@ build:
     expire_in: 1 hour
 
 test:
-  image: gradle:alpine
+  image: gradle:9.2.0-jdk25-graal
   stage: test
   script:
     - gradle check

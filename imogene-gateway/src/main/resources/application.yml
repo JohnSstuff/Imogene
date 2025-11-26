@@ -1,0 +1,32 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: imogene-gateway
+  cloud:
+    gateway:
+          server:
+            webflux:
+              discovery:
+                locator:
+                  enabled: true
+              routes:
+                  - id: gen-service
+                    uri: lb://imogene-gen-service
+                    predicates:
+                      - Path=/gen/**
+
+                  - id: ga-service
+                    uri: lb://imogene-ga-service
+                    predicates:
+                      - Path=/ga/**
+
+
+
+eureka:
+  client:
+    serviceUrl:
+      defaultZone: http://localhost:8761/eureka/
+  instance:
+    prefer-ip-address: true
