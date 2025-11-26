@@ -1,5 +1,5 @@
-import com.application.panels.ImageScreen;
-import com.application.panels.DrawingPanel;
+import uk.ac.kent.application.panels.ImageScreen;
+import uk.ac.kent.application.panels.DrawingPanel;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;

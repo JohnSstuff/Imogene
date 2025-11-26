@@ -1,17 +1,18 @@
-package com.application.panels;
+package uk.ac.kent.application.panels;
 
-import com.application.Application;
-import com.utils.BitMapImage;
-import com.utils.ImageUtils;
-import com.API.GAConnector;
+import uk.ac.kent.gen.BitMapImage;
+
+import uk.ac.kent.application.Application;
+import uk.ac.kent.gen.ImageUtils;
+import uk.ac.kent.API.GAConnector;
 import java.io.IOException;
 import javax.swing.*;
 import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.util.function.Function;
-
-import static com.application.panels.ImageScreen.saveState;
+import javax.swing.event.ChangeEvent;
+import javax.swing.event.ChangeListener;
 
 public class GAGenerationsPanel extends JPanel {
 
@@ -19,6 +20,14 @@ public class GAGenerationsPanel extends JPanel {
     public static int currentGenerationNumber;
     public static String status;
     public static JLabel statusLabel;
+
+    // Navigation controls
+    private JSlider generationSlider;
+    private JButton prevButton;
+    private JButton nextButton;
+    private JLabel generationLabel;
+    private JCheckBox followLatestCheckbox;
+    private int currentHistoryIndex = -1;
 
     // Singleton pattern
     private static final GAGenerationsPanel instance = new GAGenerationsPanel();
@@ -36,6 +45,38 @@ public class GAGenerationsPanel extends JPanel {
         JButton btnReset = new JButton("Reset");
         JButton btnApplySmoothing = new JButton("Apply Smoothing");
         JButton btnSaveAsGif = new JButton("Save as GIF");
+
+        // navigation controls
+        prevButton = new JButton("Prev");
+        nextButton = new JButton("Next");
+        generationLabel = new JLabel("Generation: - / 0");
+        generationSlider = new JSlider(0,0,0);
+        generationSlider.setEnabled(false);
+        followLatestCheckbox = new JCheckBox("Follow latest", true);
+        prevButton.setEnabled(false);
+        nextButton.setEnabled(false);
+
+        prevButton.addActionListener(ae -> setHistoryIndex(currentHistoryIndex - 1));
+        nextButton.addActionListener(ae -> setHistoryIndex(currentHistoryIndex + 1));
+
+        generationSlider.addChangeListener(new ChangeListener() {
+            @Override
+            public void stateChanged(ChangeEvent e) {
+                if (!generationSlider.getValueIsAdjusting()) {
+                    setHistoryIndex(generationSlider.getValue());
+                    followLatestCheckbox.setSelected(false);
+                }
+            }
+        });
+
+        followLatestCheckbox.addActionListener(ae -> {
+            if (followLatestCheckbox.isSelected()) {
+                if (ImageScreen.currentGA != null) {
+                    int size = ImageScreen.currentGA.getHistorySize();
+                    if (size > 0) setHistoryIndex(size - 1);
+                }
+            }
+        });
 
         btnRun.addActionListener(new ActionListener() {
             @Override
@@ -85,6 +126,11 @@ public class GAGenerationsPanel extends JPanel {
                             if(ImageScreen.halt) break;
                             SwingUtilities.invokeLater(() -> {
                                 ImageScreen.redraw();
+                                refreshNavigationControls();
+                                if (followLatestCheckbox.isSelected() && ImageScreen.currentGA != null) {
+                                    int size = ImageScreen.currentGA.getHistorySize();
+                                    if (size > 0) setHistoryIndex(size - 1);
+                                }
                             });
                         }
                         btnRun.setEnabled(true);
@@ -105,8 +151,22 @@ public class GAGenerationsPanel extends JPanel {
                             ImageScreen.currentGA.gaStep();
                             if(ImageScreen.halt) break;
                             SwingUtilities.invokeLater(() -> {
-                                ImageScreen.currentImage = ImageScreen.currentGA.best.getLast().getImage();
-                                ImageScreen.redraw();
+                                if (ImageScreen.currentGA != null) {
+                                    try {
+                                        uk.ac.kent.gen.IndividualImage latest = ImageScreen.currentGA.getLatest();
+                                        if (latest != null) {
+                                            ImageScreen.currentImage = latest.getImage();
+                                            ImageScreen.redraw();
+                                        }
+                                    } catch (Exception ex) {
+                                        ex.printStackTrace();
+                                    }
+                                }
+                                refreshNavigationControls();
+                                if (followLatestCheckbox.isSelected() && ImageScreen.currentGA != null) {
+                                    int size = ImageScreen.currentGA.getHistorySize();
+                                    if (size > 0) setHistoryIndex(size - 1);
+                                }
                             });
                         }
                         btnRun.setEnabled(true);
@@ -151,8 +211,18 @@ public class GAGenerationsPanel extends JPanel {
                 };
                 ImageScreen.currentGA.applyToAll(function);
                 SwingUtilities.invokeLater(() -> {
-                    ImageScreen.currentImage = ImageScreen.currentGA.best.getLast().getImage();
-                    ImageScreen.redraw();
+                    if (ImageScreen.currentGA != null) {
+                        try {
+                            uk.ac.kent.gen.IndividualImage latest = ImageScreen.currentGA.getLatest();
+                            if (latest != null) {
+                                ImageScreen.currentImage = latest.getImage();
+                                ImageScreen.redraw();
+                            }
+                        } catch (Exception ex) {
+                            ex.printStackTrace();
+                        }
+                    }
+                    refreshNavigationControls();
                 });
             }
         });
@@ -166,6 +236,14 @@ public class GAGenerationsPanel extends JPanel {
 
         statusLabel = new JLabel("GA has been initialised");
 
+        // layout
+        JPanel navPanel = new JPanel(new FlowLayout());
+        navPanel.add(prevButton);
+        navPanel.add(generationLabel);
+        navPanel.add(nextButton);
+        navPanel.add(generationSlider);
+        navPanel.add(followLatestCheckbox);
+
         add(lblGenerations);
         add(txtGenerations);
         add(btnRun);
@@ -173,8 +251,8 @@ public class GAGenerationsPanel extends JPanel {
         add(btnReset);
         add(btnApplySmoothing);
         add(btnSaveAsGif);
+        add(navPanel);
         add(statusLabel);
-
 
         lblGenerations.setAlignmentX(Component.CENTER_ALIGNMENT);
         txtGenerations.setAlignmentX(Component.CENTER_ALIGNMENT);
@@ -195,15 +273,68 @@ public class GAGenerationsPanel extends JPanel {
         btnSaveAsGif.setMaximumSize(new Dimension(Integer.MAX_VALUE, btnSaveAsGif.getPreferredSize().height));
     }
 
+    private void refreshNavigationControls() {
+        SwingUtilities.invokeLater(() -> {
+            if (ImageScreen.currentGA == null) {
+                generationSlider.setEnabled(false);
+                prevButton.setEnabled(false);
+                nextButton.setEnabled(false);
+                generationLabel.setText("Generation: - / 0");
+                currentHistoryIndex = -1;
+                return;
+            }
+            int size = ImageScreen.currentGA.getHistorySize();
+            if (size == 0) {
+                generationSlider.setEnabled(false);
+                prevButton.setEnabled(false);
+                nextButton.setEnabled(false);
+                generationLabel.setText("Generation: - / 0");
+                currentHistoryIndex = -1;
+                return;
+            }
+            generationSlider.setEnabled(true);
+            generationSlider.setMinimum(0);
+            generationSlider.setMaximum(Math.max(0, size - 1));
+            if (currentHistoryIndex < 0 || currentHistoryIndex >= size) {
+                currentHistoryIndex = size - 1;
+            }
+            generationSlider.setValue(currentHistoryIndex);
+            generationLabel.setText("Generation: " + (currentHistoryIndex + 1) + " / " + size);
+            prevButton.setEnabled(currentHistoryIndex > 0);
+            nextButton.setEnabled(currentHistoryIndex < size - 1);
+        });
+    }
+
+    private void setHistoryIndex(int idx) {
+        if (ImageScreen.currentGA == null) return;
+        int size = ImageScreen.currentGA.getHistorySize();
+        if (size == 0) return;
+        idx = Math.max(0, Math.min(idx, size - 1));
+        currentHistoryIndex = idx;
+        generationSlider.setValue(idx);
+        generationLabel.setText("Generation: " + (currentHistoryIndex + 1) + " / " + size);
+        prevButton.setEnabled(currentHistoryIndex > 0);
+        nextButton.setEnabled(currentHistoryIndex < size - 1);
+
+        SwingUtilities.invokeLater(() -> {
+            uk.ac.kent.gen.IndividualImage snap = ImageScreen.currentGA.getBestAt(currentHistoryIndex);
+            if (snap != null) {
+                ImageScreen.currentImage = snap.getImage();
+                ImageScreen.redraw();
+            }
+        });
+    }
+
     public static void updateStatusString() {
         String statusString = "";
-        if("Running".equals(status))
+        if ("Running".equals(status))
             statusString = "Running, generation " + currentGenerationNumber + "/" + generationsRunning;
-        else if("Finished".equals(status))
+        else if ("Finished".equals(status))
             statusString = "Finished after " + currentGenerationNumber + " generations";
         else
             statusString = status;
-        statusLabel.setText(statusString);
+        if (statusLabel != null) statusLabel.setText(statusString);
     }
 
 }
+

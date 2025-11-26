@@ -1,7 +1,7 @@
-import com.GA.GeneticAlgorithm;
-import com.GA.IndividualImage;
-import com.application.GABuilder;
-import com.utils.BitMapImage;
+import uk.ac.kent.GA.GeneticAlgorithm;
+import uk.ac.kent.gen.IndividualImage;
+import uk.ac.kent.GA.GABuilder;
+import uk.ac.kent.gen.BitMapImage;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -82,4 +82,3 @@ public class GAResultNavigationTest {
         assertNull(ga.getBestAt(5));
     }
 }
-
