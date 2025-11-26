@@ -13,7 +13,7 @@ import java.awt.image.BufferedImage;
 import java.io.File;
 import java.io.FileNotFoundException;
 import java.io.IOException;
-import java.util.ArrayList;
+import java.util.List;
 import java.util.Random;
 
 public class Application {
@@ -38,7 +38,9 @@ public class Application {
                     BufferedImage.TYPE_INT_RGB, 100, true); // 100 ms/frame, loop
 
             GeneticAlgorithm ga = ImageScreen.currentGA;
-            ArrayList<IndividualImage> images = ga.best;
+            if (ga == null) return;
+
+            List<IndividualImage> images = ga.getAllHistoryCopies();
 
             for (IndividualImage frame : images) {
                 writer.writeToSequence(ImageRW.toBufferedImage(frame.getImage()));

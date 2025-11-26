@@ -13,6 +13,7 @@ import uk.ac.kent.GA.fitness.adjustment.NormalisationAdjustment;
 import uk.ac.kent.GA.mutation.MutationFunction;
 import uk.ac.kent.GA.selection.SelectionFunction;
 import uk.ac.kent.gen.BitMapImage;
+import uk.ac.kent.gen.IndividualImage;
 import uk.ac.kent.gen.GenerationFunction;
 import uk.ac.kent.imogenegaservice.model.GAStartRequest;
 
@@ -96,6 +97,12 @@ public class GAService {
         redisTemplate.opsForValue().set(key, ga, SESSION_TIMEOUT, TimeUnit.HOURS);
         log.debug("GA step completed for session: {}, best fitness: {}",
                 sessionID, ga.best.getLast().getFitness());
+        // Use the new history API to get the latest generation snapshot (defensive copy)
+        IndividualImage latest = ga.getLatest();
+        if (latest == null) {
+            return null; // or throw depending on desired semantics
+        }
+        BitMapImage bestImage = latest.getImage();
         return bestImage.getRgb();
     }
 
