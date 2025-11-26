@@ -4,6 +4,8 @@ import uk.ac.kent.gen.IndividualImage;
 import uk.ac.kent.gen.BitMapImage;
 import uk.ac.kent.GA.utils.Util;
 
+import java.io.Serializable;
+
 
 /**
  * A simple mutation function that replaces some of the pixels
@@ -16,7 +18,7 @@ import uk.ac.kent.GA.utils.Util;
  * pixels of the image will have their rgb values randomised.
  *
  */
-public class RandomPixelsMutation extends MutationFunction {
+public class RandomPixelsMutation extends MutationFunction implements Serializable {
 
     // Probability for each individual pixel to be altered
     private double mutationPixelProbability;

@@ -2,7 +2,9 @@ package uk.ac.kent.GA.fitness;
 
 import uk.ac.kent.gen.IndividualImage;
 
-public class ColourFitness extends FitnessFunction {
+import java.io.Serializable;
+
+public class ColourFitness extends FitnessFunction implements Serializable {
 
     // RGB values of the target colour
     private int r;

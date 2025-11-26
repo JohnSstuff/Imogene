@@ -1,6 +1,8 @@
 package uk.ac.kent.gen;
 
-public class BitMapImage {
+import java.io.Serializable;
+
+public class BitMapImage implements Serializable {
     private int width;
     private int height;
     private int[][][] rgb;

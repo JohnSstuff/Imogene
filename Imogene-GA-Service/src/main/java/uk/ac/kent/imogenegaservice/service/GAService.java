@@ -1,5 +1,8 @@
 package uk.ac.kent.imogenegaservice.service;
 
+import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.data.redis.core.RedisTemplate;
 import org.springframework.stereotype.Service;
 import uk.ac.kent.GA.GABuilder;
 import uk.ac.kent.GA.GAFactory;
@@ -13,15 +16,17 @@ import uk.ac.kent.gen.BitMapImage;
 import uk.ac.kent.gen.GenerationFunction;
 import uk.ac.kent.imogenegaservice.model.GAStartRequest;
 
-import java.util.Map;
 import java.util.UUID;
-import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.TimeUnit;
 
 import static uk.ac.kent.GA.GAFactory.createFitnessFunction;
-
+@Slf4j
 @Service
+@RequiredArgsConstructor
 public class GAService {
-    private final Map<String, GeneticAlgorithm> activeGASessions = new ConcurrentHashMap<>();
+    private final RedisTemplate<String, Object> redisTemplate;
+    private static final String SESSION_PREFIX = "ga:session:";
+    private static final long SESSION_TIMEOUT = 2; // hours
 
     /**
      * Starts a new GA session with the provided configuration.
@@ -35,7 +40,7 @@ public class GAService {
         int populationSize = request.getPopulationSize() != null ? request.getPopulationSize() : 1000;
         int elite = request.getElite() != null ? request.getElite() : 30;
         int regeneration = request.getRegeneration() != null ? request.getRegeneration() : 50;
-
+        log.info("Starting GA session with dimensions {}x{}, population: {}", height, width, populationSize);
         GenerationFunction genFunc = GAFactory.createGenerationFunction(request.getGenerationFunction());
         FitnessFunction fitFunc = createFitnessFunction(
                 request.getFitnessFunction(),
@@ -62,8 +67,10 @@ public class GAService {
 
         GeneticAlgorithm ga = builder.build();
         String sessionID = UUID.randomUUID().toString();
-        activeGASessions.put(sessionID, ga);
 
+        String key = SESSION_PREFIX + sessionID;
+        redisTemplate.opsForValue().set(key, ga, SESSION_TIMEOUT, TimeUnit.HOURS);
+        log.info("GA session {} created and stored in Redis", sessionID);
         return sessionID;
     }
 
@@ -75,13 +82,20 @@ public class GAService {
      * @throws IllegalArgumentException if the session ID is not found
      */
     public int[][][] nextGeneration(String sessionID) {
-        GeneticAlgorithm ga = activeGASessions.get(sessionID);
+        String key = SESSION_PREFIX + sessionID;
+        GeneticAlgorithm ga = (GeneticAlgorithm) redisTemplate.opsForValue().get(key);
         if (ga == null) {
+            log.error("GA session not found: {}", sessionID);
             throw new IllegalArgumentException("GA session not found: " + sessionID);
         }
-
+        log.debug("Executing GA step for session: {}", sessionID);
         ga.gaStep();
         BitMapImage bestImage = ga.best.getLast().getImage();
+
+        // Update session in Redis with fresh TTL
+        redisTemplate.opsForValue().set(key, ga, SESSION_TIMEOUT, TimeUnit.HOURS);
+        log.debug("GA step completed for session: {}, best fitness: {}",
+                sessionID, ga.best.getLast().getFitness());
         return bestImage.getRgb();
     }
 
@@ -92,7 +106,9 @@ public class GAService {
      * @return true if the session was removed, false if it wasn't found
      */
     public boolean stopSession(String sessionID) {
-        return activeGASessions.remove(sessionID) != null;
+        String key = SESSION_PREFIX + sessionID;
+        Boolean deleted = redisTemplate.delete(key);
+        log.info("GA session {} stopped: {}", sessionID, deleted != null && deleted);
+        return Boolean.TRUE.equals(deleted);
     }
-
 }

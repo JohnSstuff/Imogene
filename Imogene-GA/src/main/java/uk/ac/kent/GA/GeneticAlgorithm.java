@@ -11,10 +11,13 @@ import uk.ac.kent.GA.utils.Util;
 import uk.ac.kent.gen.IndividualImage;
 
 
+import java.io.Serializable;
 import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Comparator;
 import java.util.function.Function;
 
-public class GeneticAlgorithm {
+public class GeneticAlgorithm implements Serializable {
 
     // TODO: fix encapsulation in this class
     public GenerationFunction generationFunction;
@@ -94,9 +97,7 @@ public class GeneticAlgorithm {
         IndividualImage[] newPopulation = new IndividualImage[populationSize];
 
         // Elite stays the same
-        for(int i = 0; i < elite; i++) {
-            newPopulation[i] = population[i];
-        }
+        if (elite >= 0) System.arraycopy(population, 0, newPopulation, 0, elite);
 
         // Main population gets sampled from the means
         for(int i = elite; i < populationSize - regeneration; i++) {
@@ -156,9 +157,7 @@ public class GeneticAlgorithm {
             }
         }
 
-        IndividualImage image = new IndividualImage(new BitMapImage(rgb));
-
-        return image;
+        return new IndividualImage(new BitMapImage(rgb));
     }
 
     // TODO: AI-generated method, untested
@@ -177,15 +176,7 @@ public class GeneticAlgorithm {
 
     public void gaStep() {
         // Sort population by fitness
-        for(int i = 0; i < populationSize - 1; i++) { // TODO: rewrite sorting
-            for(int j = i; j < populationSize; j++) {
-                if(population[i].getFitness() < population[j].getFitness()) {
-                    IndividualImage temp = population[i];
-                    population[i] = population[j];
-                    population[j] = temp;
-                }
-            }
-        }
+        Arrays.sort(population, Comparator.comparingDouble(IndividualImage::getFitness).reversed());
 
         // Save the best individual in this generation
         best.add(population[0].copy());
@@ -194,9 +185,7 @@ public class GeneticAlgorithm {
         IndividualImage[] nextPopulation = new IndividualImage[populationSize];
 
         // Copy over the elite
-        for(int i = 0; i < elite; i++) {
-            nextPopulation[i] = population[i];
-        }
+        if (elite >= 0) System.arraycopy(population, 0, nextPopulation, 0, elite);
 
         // Use selection, crossover and mutation to create the next generation
         for(int i = elite; i < populationSize - (regeneration + additionalEDA); i++) {

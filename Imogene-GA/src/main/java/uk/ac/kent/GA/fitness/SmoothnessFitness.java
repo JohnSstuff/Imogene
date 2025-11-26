@@ -2,7 +2,9 @@ package uk.ac.kent.GA.fitness;
 
 import uk.ac.kent.gen.IndividualImage;
 
-public class SmoothnessFitness extends FitnessFunction {
+import java.io.Serializable;
+
+public class SmoothnessFitness extends FitnessFunction implements Serializable {
 
     @Override
     protected double fitnessCalculation(IndividualImage image) {

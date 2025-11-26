@@ -3,6 +3,8 @@ package uk.ac.kent.GA.selection;
 import uk.ac.kent.gen.IndividualImage;
 import uk.ac.kent.GA.utils.Util;
 
+import java.io.Serializable;
+
 
 /**
  * Roulette wheel selection is the most conventional selection
@@ -15,7 +17,7 @@ import uk.ac.kent.GA.utils.Util;
  * fittest will have 99, third will have 98 and so on.
  */
 
-public class RouletteWheelSelection extends SelectionFunction {
+public class RouletteWheelSelection extends SelectionFunction implements Serializable {
 
     public IndividualImage[] select(IndividualImage[] population) {
         double totalFitness = 0.0;

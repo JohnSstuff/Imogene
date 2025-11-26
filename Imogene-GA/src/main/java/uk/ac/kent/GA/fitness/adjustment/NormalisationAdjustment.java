@@ -2,6 +2,8 @@ package uk.ac.kent.GA.fitness.adjustment;
 
 import uk.ac.kent.gen.IndividualImage;
 
+import java.io.Serializable;
+
 /**
  * A simple fitness normalisation adjustment that projects the fitness values onto
  * the (0; 1] range. It completely disregards the magnitude of the raw fitness values
@@ -12,7 +14,7 @@ import uk.ac.kent.gen.IndividualImage;
  * most fit individual having the value of 1.0.
  *
  */
-public class NormalisationAdjustment extends FitnessAdjustment {
+public class NormalisationAdjustment extends FitnessAdjustment implements Serializable {
 
     public void adjust(IndividualImage[] population) {
 

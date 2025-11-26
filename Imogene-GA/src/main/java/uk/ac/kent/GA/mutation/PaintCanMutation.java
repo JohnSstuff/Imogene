@@ -4,6 +4,8 @@ import uk.ac.kent.gen.IndividualImage;
 import uk.ac.kent.GA.utils.Util;
 import uk.ac.kent.gen.ImageUtils;
 
+import java.io.Serializable;
+
 
 /**
  * A mutation function that applies a paintcan operation to the image.
@@ -15,7 +17,7 @@ import uk.ac.kent.gen.ImageUtils;
  */
 
 // TODO: add sensitivity parameter that would allow the paintcan to paint over more pixels that aren't exactly like the one selected
-public class PaintCanMutation extends MutationFunction {
+public class PaintCanMutation extends MutationFunction implements Serializable {
 
     /**
      * Generic constructor

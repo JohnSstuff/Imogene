@@ -2,6 +2,8 @@ package uk.ac.kent.GA.selection;
 
 import uk.ac.kent.gen.IndividualImage;
 
+import java.io.Serializable;
+
 /**
  * Selection functions are used to select parents from a population.
  *
@@ -11,7 +13,7 @@ import uk.ac.kent.gen.IndividualImage;
  *
  *
  */
-public abstract class SelectionFunction {
+public abstract class SelectionFunction implements Serializable {
 
     // Ranked selection uses ranks instead of fitnesses
     protected boolean ranked;

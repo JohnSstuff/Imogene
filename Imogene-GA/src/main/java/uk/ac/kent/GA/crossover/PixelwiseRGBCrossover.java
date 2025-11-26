@@ -4,6 +4,8 @@ import uk.ac.kent.gen.BitMapImage;
 import uk.ac.kent.gen.IndividualImage;
 import uk.ac.kent.GA.utils.Util;
 
+import java.io.Serializable;
+
 
 /**
  * Pixel-wise crossover function mixes pixels from both parent images.
@@ -16,7 +18,7 @@ import uk.ac.kent.GA.utils.Util;
  *
  */
 
-public class PixelwiseRGBCrossover extends CrossoverFunction {
+public class PixelwiseRGBCrossover extends CrossoverFunction implements Serializable {
 
     protected IndividualImage crossoverAttempt(IndividualImage image1, IndividualImage image2) {
         return weightedCrossoverAttempt(image1, image2, 0.5, 0.5);

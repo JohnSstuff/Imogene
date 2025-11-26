@@ -4,7 +4,9 @@ import uk.ac.kent.gen.IndividualImage;
 import uk.ac.kent.gen.BitMapImage;
 import uk.ac.kent.gen.ImageUtils;
 
-public class ImageLikenessFitness extends FitnessFunction {
+import java.io.Serializable;
+
+public class ImageLikenessFitness extends FitnessFunction implements Serializable {
 
     BitMapImage targetImage;
 

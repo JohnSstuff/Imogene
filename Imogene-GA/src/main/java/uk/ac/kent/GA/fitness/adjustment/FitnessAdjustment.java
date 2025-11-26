@@ -2,6 +2,8 @@ package uk.ac.kent.GA.fitness.adjustment;
 
 import uk.ac.kent.gen.IndividualImage;
 
+import java.io.Serializable;
+
 /**
  * An abstract class for population-level fitness adjustments.
  *
@@ -12,7 +14,7 @@ import uk.ac.kent.gen.IndividualImage;
  * the task.
  *
  */
-public abstract class FitnessAdjustment {
+public abstract class FitnessAdjustment implements Serializable {
 
     public abstract void adjust(IndividualImage[] population);
 

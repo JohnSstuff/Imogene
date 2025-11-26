@@ -1,7 +1,9 @@
 package uk.ac.kent.gen;
 
 
-public class IndividualImage {
+import java.io.Serializable;
+
+public class IndividualImage implements Serializable {
 
     private BitMapImage image;
     private boolean fitnessAssigned;

@@ -4,6 +4,8 @@ import uk.ac.kent.gen.IndividualImage;
 import uk.ac.kent.gen.BitMapImage;
 import uk.ac.kent.GA.utils.Util;
 
+import java.io.Serializable;
+
 /**
  * A mutation function that slightly adjusts the colours of random pixels.
  *
@@ -19,7 +21,7 @@ import uk.ac.kent.GA.utils.Util;
  * without completely overriding values of pixels with new colours.
  *
  */
-public class RandomPixelAdjustmentsMutation extends MutationFunction {
+public class RandomPixelAdjustmentsMutation extends MutationFunction implements Serializable {
 
     // Probability for each individual pixel to be altered
     private double mutationPixelProbability;

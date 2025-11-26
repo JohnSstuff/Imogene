@@ -4,25 +4,26 @@ import uk.ac.kent.gen.IndividualImage;
 import uk.ac.kent.GA.utils.Util;
 
 
+import java.io.Serializable;
 import java.util.ArrayList;
 
 /**
  * An ensemble mutation function. It can store multiple mutation
  * functions and will use a random one whenever it is applied.
- *
+ * <p>
  * New functions can be added using the addFunction method. In
  * addition to the mutation functions, their weights can be supplied.
  * The weights determine the likelihood of each function being applied.
  * For example, if there are 3 functions with weights 0.2, 0.3 and 0.5
  * than there is a 20% chance that the first one will be applied, 30%
  * the second and 50% the third. Function applications are mutually exclusive.
- *
+ * <p>
  * When creating the functions to be used in ensemble, it is best to give
  * them all 100% chance of being applied to make sure the ensemble always
  * tries to apply one of them whenever its own probability is triggered.
  *
  */
-public class EnsembleMutation extends MutationFunction {
+public class EnsembleMutation extends MutationFunction implements Serializable {
 
     // Mutation functions to be used
     private ArrayList<MutationFunction> functions;

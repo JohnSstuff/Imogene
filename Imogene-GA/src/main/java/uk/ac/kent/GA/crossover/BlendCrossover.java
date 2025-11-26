@@ -3,6 +3,8 @@ package uk.ac.kent.GA.crossover;
 import uk.ac.kent.gen.BitMapImage;
 import uk.ac.kent.gen.IndividualImage;
 
+import java.io.Serializable;
+
 
 /**
  * A crossover function that blends the two images together by
@@ -12,7 +14,7 @@ import uk.ac.kent.gen.IndividualImage;
  * and the weighted version skews the mean towards the values of
  * the more fit individuals.
  */
-public class BlendCrossover extends CrossoverFunction {
+public class BlendCrossover extends CrossoverFunction implements Serializable {
     @Override
     protected IndividualImage crossoverAttempt(IndividualImage image1, IndividualImage image2) {
         return weightedCrossoverAttempt(image1, image2, 0.5, 0.5);

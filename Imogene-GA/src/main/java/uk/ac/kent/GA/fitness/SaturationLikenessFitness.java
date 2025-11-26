@@ -4,8 +4,10 @@ import uk.ac.kent.gen.IndividualImage;
 import uk.ac.kent.gen.BitMapImage;
 import uk.ac.kent.gen.ImageUtils;
 
+import java.io.Serializable;
 
-public class SaturationLikenessFitness extends FitnessFunction {
+
+public class SaturationLikenessFitness extends FitnessFunction implements Serializable {
 
     // Maximum possible value distances that each pixel can have from the target colour
     private double[][] sDiffs;
