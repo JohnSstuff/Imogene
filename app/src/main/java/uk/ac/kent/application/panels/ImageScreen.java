@@ -1,3 +1,4 @@
+
 package uk.ac.kent.application.panels;
 
 import uk.ac.kent.GA.GeneticAlgorithm;
@@ -8,6 +9,7 @@ import javax.swing.*;
 import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.util.Stack;
+
 
 public class ImageScreen extends JPanel {
 
