@@ -60,7 +60,9 @@ public class LeftSidebar extends JPanel {
     private JButton btnSaveProj;
     private JButton btnLoadProj;
     //Adding an ArrayList to save history of edited images
-    private List<BufferedImage> imgHistory = new ArrayList<BufferedImage>();
+    private static List<BufferedImage> imgHistory = new ArrayList<BufferedImage>();
+    //created this so we can get the index of images loaded(Will allow the user to backtrack and look at old iterations using undo/redo)
+    int imgHistoryIndex = -1;
 
     JButton btnUndo = new JButton("Undo");
     JButton btnRedo = new JButton("Redo");
@@ -270,6 +272,8 @@ public class LeftSidebar extends JPanel {
                 FileNameExtensionFilter loadProjs = new FileNameExtensionFilter("Project Files", "imgne");
                 chooseFiles.setFileFilter(loadProjs);
 
+                imgHistory.clear();
+
                 int loading1 = chooseFiles.showOpenDialog(null);
                 if(loading1 == chooseFiles.APPROVE_OPTION){
                     try{
@@ -281,26 +285,32 @@ public class LeftSidebar extends JPanel {
                         //read each image in the file
                         for(int i = 0; i < counter; i++){
 
-                            BufferedImage img = imgHistory.get(i);
-
                             int imgLength = dataIn.readInt();
                             byte[] imgBytes = new byte[imgLength];
                             dataIn.readFully(imgBytes);
 
                             ByteArrayInputStream imgByteIn = new ByteArrayInputStream(imgBytes);
-                            BufferedImage anImg = ImageIO.read(imgByteIn);
+                            BufferedImage loadedImg = ImageIO.read(imgByteIn);
 
-                            imgHistory.add(anImg);
+                            imgHistory.add(loadedImg);
                         }
                         //close stream
                         dataIn.close();
 
-                        //loading and displaying the most recent image
+                        //Var created in order to access each index where an image is saved
+                        //loading and displaying most recent image
                         if(!imgHistory.isEmpty()){
-                            BufferedImage lastImg = imgHistory.get(imgHistory.size() - 1);
+                            imgHistoryIndex = imgHistory.size() - 1;
+
+                            BufferedImage lastImg = imgHistory.get(imgHistoryIndex);
                             ImageScreen.currentImage = toBitMapImage(lastImg);
 
-                            //Repainting image to the image panel
+                            //get image dimensions
+                            ImageScreen.currentImageHeight = lastImg.getHeight();
+                            ImageScreen.currentImageWidth = lastImg.getWidth();
+
+                            //upload to DrawingPanel
+                            ImageScreen.redraw();
                             ImageScreen.getInstance().revalidate();
                             ImageScreen.getInstance().repaint();
                         }
@@ -823,5 +833,6 @@ public class LeftSidebar extends JPanel {
 
         return buffimg;
     }
+
 
 }
