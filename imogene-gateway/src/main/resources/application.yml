@@ -1,6 +1,11 @@
 server:
   port: 8080
-
+logging:
+  level:
+    org.springframework.cloud.loadbalancer: TRACE
+    org.springframework.cloud.gateway: TRACE
+    reactor.netty.http.client: TRACE
+    org.springframework.cloud.gateway.filter.LoadBalancerServiceInstanceCookieFilter: TRACE
 spring:
   application:
     name: imogene-gateway
@@ -21,12 +26,17 @@ spring:
                     uri: lb://imogene-ga-service
                     predicates:
                       - Path=/ga/**
-
-
-
+    loadbalancer:
+      configurations: same-instance-preference #using same instance preference
+      sticky-session: #this is not working WHY????? this means that if the gateway count goes above 1 we will have an issue if the cluster balances to the wrong gateway
+        # and the session is not cached on that instance. legit cant fix this might be an actually SB bug but i imagine it me
+        add-service-instance-cookie: true
 eureka:
   client:
     serviceUrl:
       defaultZone: http://localhost:8761/eureka/
   instance:
     prefer-ip-address: true
+
+
+

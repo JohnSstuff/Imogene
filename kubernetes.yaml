@@ -152,10 +152,10 @@ spec:
               value: "6379"
           resources:
             requests:
-              memory: "512Mi"
+              memory: "1Gi"
               cpu: "250m"
             limits:
-              memory: "1Gi"
+              memory: "4Gi" ##this is an insane amount of ram to allocate... the service is crashing due to ram requirements on less
               cpu: "1000m"
           livenessProbe:
             httpGet:
@@ -191,7 +191,7 @@ metadata:
   name: imogene-gateway
   namespace: imogene
 spec:
-  replicas: 2  # Increased for HA
+  replicas: 1  # might be causing issues with sticky session. needs to be investigated
   selector:
     matchLabels:
       app: imogene-gateway
