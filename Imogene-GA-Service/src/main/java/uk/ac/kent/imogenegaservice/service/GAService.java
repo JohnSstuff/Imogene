@@ -26,8 +26,6 @@ import static uk.ac.kent.GA.GAFactory.createFitnessFunction;
 @Service
 @RequiredArgsConstructor
 public class GAService {
-    private final RedisTemplate<String, Object> redisTemplate;
-    private static final String SESSION_PREFIX = "ga:session:";
     private static final long SESSION_TIMEOUT = 2; // hours
 
     private final Cache<String, GeneticAlgorithm> sessions =

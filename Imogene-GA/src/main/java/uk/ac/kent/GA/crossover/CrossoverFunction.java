@@ -10,7 +10,7 @@ import java.io.Serializable;
  * a genetic algorithm to produce a new individual, like a
  * child born from two parents. The child will inherit some
  * characteristics from one parent and some from the other.
- *
+ * <p>
  * Two features are available for crossover functions:
  * - Weighted crossover takes fitness of the two parents into
  *   account and performs crossover in a manner that favours
@@ -18,7 +18,7 @@ import java.io.Serializable;
  * - Greedy crossover will attempt to run crossover operation
  *   multiple times and select the result with the highest
  *   fitness value.
- *
+ * <p>
  * Since weighted crossover might be used, both the weighted
  * and unweighted versions of the crossover function need to be
  * defined. For crossovers that can not take weights into account
