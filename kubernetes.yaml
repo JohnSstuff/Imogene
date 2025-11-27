@@ -146,10 +146,6 @@ spec:
           env:
             - name: EUREKA_CLIENT_SERVICEURL_DEFAULTZONE
               value: http://eurekaserver.imogene.svc.cluster.local:8761/eureka
-            - name: SPRING_DATA_REDIS_HOST
-              value: redis.imogene.svc.cluster.local
-            - name: SPRING_DATA_REDIS_PORT
-              value: "6379"
           resources:
             requests:
               memory: "1Gi"
@@ -231,68 +227,7 @@ spec:
             initialDelaySeconds: 30
             periodSeconds: 5
             failureThreshold: 3
----
-apiVersion: apps/v1
-kind: Deployment
-metadata:
-  name: redis
-  namespace: imogene
-spec:
-  replicas: 1
-  selector:
-    matchLabels:
-      app: redis
-  template:
-    metadata:
-      labels:
-        app: redis
-    spec:
-      containers:
-        - name: redis
-          image: redis:alpine
-          ports:
-            - containerPort: 6379
-              name: redis
-          resources:
-            requests:
-              memory: "256Mi"
-              cpu: "100m"
-            limits:
-              memory: "512Mi"
-              cpu: "500m"
-          livenessProbe:
-            tcpSocket:
-              port: 6379
-            initialDelaySeconds: 30
-            periodSeconds: 10
-          readinessProbe:
-            exec:
-              command:
-                - redis-cli
-                - ping
-            initialDelaySeconds: 5
-            periodSeconds: 5
-          volumeMounts:
-            - name: redis-data
-              mountPath: /data
-      volumes:
-        - name: redis-data
-          emptyDir: {}  # For development This should use a Permanent volume in production
 
----
-apiVersion: v1
-kind: Service
-metadata:
-  name: redis
-  namespace: imogene
-spec:
-  selector:
-    app: redis
-  ports:
-    - port: 6379
-      targetPort: 6379
-      name: redis
-  type: ClusterIP
 ---
 apiVersion: v1
 kind: Service
@@ -307,3 +242,75 @@ spec:
       targetPort: 8080
       name: http
   type: LoadBalancer  # Only gateway exposed externally
+
+---
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  name: imogene-ga-service-hpa
+  namespace: imogene
+spec:
+  scaleTargetRef:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: imogene-ga-service
+  minReplicas: 2
+  maxReplicas: 5
+  metrics:
+    - type: Resource
+      resource:
+        name: cpu
+        target:
+          # Scale up when average CPU usage exceeds 50%
+          type: Utilization
+          averageUtilization: 50
+  behavior:
+
+    scaleDown:
+      policies:
+        - type: Pods
+          value: 1 # Scale down by 1 pod per step
+          periodSeconds: 30
+      selectPolicy: Max
+    scaleUp:
+      policies:
+        - type: Pods
+          value: 4 # Scale up by 4 pods per step
+          periodSeconds: 60
+      selectPolicy: Max
+
+---
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  name: imogene-gen-service-hpa
+  namespace: imogene
+spec:
+  scaleTargetRef:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: imogene-gen-service
+  minReplicas: 2
+  maxReplicas: 5
+  metrics:
+    - type: Resource
+      resource:
+        name: cpu
+        target:
+          # Scale up when average CPU usage exceeds 50%
+          type: Utilization
+          averageUtilization: 50
+  behavior:
+
+    scaleDown:
+      policies:
+        - type: Pods
+          value: 1 # Scale down by 1 pod per step
+          periodSeconds: 30
+      selectPolicy: Max
+    scaleUp:
+      policies:
+        - type: Pods
+          value: 4 # Scale up by 4 pods per step
+          periodSeconds: 60
+      selectPolicy: Max
