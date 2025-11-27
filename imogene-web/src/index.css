@@ -66,3 +66,16 @@ button:focus-visible {
     background-color: #f9f9f9;
   }
 }
+
+.dark {
+  background-color: #121212;
+  color: white;
+}
+
+.dark .sidebar {
+  background-color: #1e1e1e;
+}
+
+.dark .canvas {
+  background-color: #222;
+}
