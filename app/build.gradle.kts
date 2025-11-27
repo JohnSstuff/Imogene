@@ -18,7 +18,7 @@ tasks.register<JavaExec>("runBackend") {
     group = "application"
     description = "Run the backend application separately"
     classpath = sourceSets["main"].runtimeClasspath
-    mainClass.set("com.backend.BackendApplication")
+    mainClass.set("uk.ac.kent.backend.BackendApplication")
 }
 dependencies {
     implementation(project(":Imogene-Gen"))
