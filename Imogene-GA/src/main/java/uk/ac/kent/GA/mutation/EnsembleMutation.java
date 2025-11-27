@@ -26,10 +26,10 @@ import java.util.ArrayList;
 public class EnsembleMutation extends MutationFunction  {
 
     // Mutation functions to be used
-    private ArrayList<MutationFunction> functions;
+    private final ArrayList<MutationFunction> functions;
 
     // Weights of mutation functions, higher weight means the function is more likely to be applied
-    private ArrayList<Double> weights;
+    private final ArrayList<Double> weights;
 
     // Sum of the function weights
     private double sumWeights;

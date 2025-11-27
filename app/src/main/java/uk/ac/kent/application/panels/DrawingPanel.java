@@ -5,7 +5,7 @@ import java.awt.*;
 import java.awt.image.BufferedImage;
 
 public class DrawingPanel extends JPanel {
-    private BufferedImage canvas;
+    private final BufferedImage canvas;
 
     public DrawingPanel(int height, int width) {
         setLayout(new GridBagLayout());

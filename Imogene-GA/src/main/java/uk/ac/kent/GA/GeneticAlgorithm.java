@@ -272,7 +272,7 @@ public class GeneticAlgorithm {
     // For use in manual adjustments between GA steps
     public void applyToAll(Function<BitMapImage, BitMapImage> function) {
         for(int i = 0; i < populationSize; i++) {
-            population[i] = new IndividualImage((BitMapImage) function.apply(population[i].getImage()));
+            population[i] = new IndividualImage(function.apply(population[i].getImage()));
             population[i].assignFitness(fitnessFunction.fitness(population[i]));
         }
     }

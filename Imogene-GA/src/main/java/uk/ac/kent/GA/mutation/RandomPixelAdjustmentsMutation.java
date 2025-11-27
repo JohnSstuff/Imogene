@@ -24,10 +24,10 @@ import java.io.Serializable;
 public class RandomPixelAdjustmentsMutation extends MutationFunction  {
 
     // Probability for each individual pixel to be altered
-    private double mutationPixelProbability;
+    private final double mutationPixelProbability;
 
     // Maximum allowed change in each of the rgb values
-    private int maxAdjustmentPerColour;
+    private final int maxAdjustmentPerColour;
 
     /**
      * Constructor

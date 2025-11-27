@@ -9,7 +9,7 @@ import java.io.Serializable;
 
 public class HueLikenessFitness extends FitnessFunction  {
 
-    private double[][] imageHues;
+    private final double[][] imageHues;
 
     public HueLikenessFitness(BitMapImage targetImage, int height, int width) {
         BitMapImage image = ImageUtils.resize(targetImage, height, width);

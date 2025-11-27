@@ -26,8 +26,8 @@ import java.util.List;
 
 public class TournamentSelection extends SelectionFunction  {
 
-    private boolean deterministic;
-    private int tournamentSize;
+    private final boolean deterministic;
+    private final int tournamentSize;
     private double p;
 
     public TournamentSelection(int tournamentSize) {

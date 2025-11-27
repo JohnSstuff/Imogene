@@ -21,7 +21,7 @@ import java.io.Serializable;
 public class RandomPixelsMutation extends MutationFunction  {
 
     // Probability for each individual pixel to be altered
-    private double mutationPixelProbability;
+    private final double mutationPixelProbability;
 
     /**
      * Constructor

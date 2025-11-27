@@ -22,11 +22,11 @@ public class GAGenerationsPanel extends JPanel {
     public static JLabel statusLabel;
 
     // Navigation controls
-    private JSlider generationSlider;
-    private JButton prevButton;
-    private JButton nextButton;
-    private JLabel generationLabel;
-    private JCheckBox followLatestCheckbox;
+    private final JSlider generationSlider;
+    private final JButton prevButton;
+    private final JButton nextButton;
+    private final JLabel generationLabel;
+    private final JCheckBox followLatestCheckbox;
     private int currentHistoryIndex = -1;
 
     // Singleton pattern

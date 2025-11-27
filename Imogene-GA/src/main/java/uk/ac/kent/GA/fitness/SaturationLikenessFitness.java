@@ -10,9 +10,9 @@ import java.io.Serializable;
 public class SaturationLikenessFitness extends FitnessFunction  {
 
     // Maximum possible value distances that each pixel can have from the target colour
-    private double[][] sDiffs;
+    private final double[][] sDiffs;
 
-    private double[][] imageSaturations;
+    private final double[][] imageSaturations;
 
     public SaturationLikenessFitness(BitMapImage targetImage, int height, int width) {
         BitMapImage image = ImageUtils.resize(targetImage, height, width);

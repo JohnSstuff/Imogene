@@ -95,11 +95,9 @@ class APITest {
     @DisplayName("API Test: Full Remote GA Workflow should succeed")
     void testGA_fullLifecycle() {
         // Arrange: Define parameters for a simple, fast remote GA session
-        String paramsJson = String.format(
-                "{\"height\":20, \"width\":20, \"populationSize\":50, \"elite\":2, \"regeneration\":5, " +
-                        "\"generationFunction\":\"Random Pixels\", \"fitnessFunction\":\"Checkerboard\", \"fitnessFunctionImagePath\":\"\", " +
-                        "\"selectionFunction\":\"Roulette Wheel\", \"crossoverFunction\":\"Pixelwise RGB\", \"mutationFunction\":\"Random Pixels Randomization\"}"
-        );
+        String paramsJson = "{\"height\":20, \"width\":20, \"populationSize\":50, \"elite\":2, \"regeneration\":5, " +
+                "\"generationFunction\":\"Random Pixels\", \"fitnessFunction\":\"Checkerboard\", \"fitnessFunctionImagePath\":\"\", " +
+                "\"selectionFunction\":\"Roulette Wheel\", \"crossoverFunction\":\"Pixelwise RGB\", \"mutationFunction\":\"Random Pixels Randomization\"}";
 
         // Act & Assert: The entire lifecycle should execute without throwing an exception.
         assertDoesNotThrow(() -> {
