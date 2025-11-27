@@ -45,7 +45,7 @@ spring:
                         maxAge: 30
     loadbalancer:
       configurations: same-instance-preference #using same instance preference
-      sticky-session: #this is not working WHY????? this means that if the gateway count goes above 1 we will have an issue if the cluster balances to the wrong gateway
+      sticky-session: #sticky session is not working WHY????? this means that if the gateway count goes above 1 we will have an issue if the cluster balances to the wrong gateway
         # and the session is not cached on that instance. legit cant fix this might be an actually SB bug but i imagine it me
         add-service-instance-cookie: true
 eureka:
