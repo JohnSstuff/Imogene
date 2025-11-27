@@ -14,7 +14,7 @@ DOCKER_COMPOSE_FILE = docker-compose.yml
 # Core Build, Test, and Deploy Targets
 #---------------------------------------------------
 
-.PHONY: all clean test build-images deploy undeploy
+.PHONY: all clean test build-images deploy undeploy run-app
 
 # Build all projects (compiles JARs)
 all:
@@ -27,6 +27,8 @@ clean:
 test:
 	$(GRADLE) test
 
+run-app:
+	$(GRADLE) run
 # Build all Docker images using Spring Boot's bootBuildImage task
 build-images: all
 	@echo "--- Building Docker Images using bootBuildImage ---"
