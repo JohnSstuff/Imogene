@@ -1,6 +1,6 @@
 # --- STAGE 1: Build Environment ---
 # Use a lightweight Node image for building the application.
-FROM node:20-alpine AS builder
+FROM node:alpine AS builder
 
 # Set the working directory inside the container
 WORKDIR /app
@@ -20,7 +20,7 @@ RUN npm run build
 
 # --- STAGE 2: Production Environment (Serve Static Files) ---
 # Use a highly lightweight Nginx image to serve the static files.
-FROM nginx:1.25-alpine AS production
+FROM nginx:alpine AS production
 
 # Copy the built files from the 'builder' stage to Nginx's web root.
 # Vite's output directory is typically 'dist'.
