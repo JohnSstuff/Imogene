@@ -15,14 +15,15 @@ import java.awt.event.ActionListener;
 import java.awt.image.BufferedImage;
 import javax.imageio.ImageIO;
 import java.awt.image.BufferedImageFilter;
-import java.io.File;
-import java.io.IOException;
+import java.io.*;
 //using fileChooser so we can filter file types to save as
 import javax.swing.filechooser.FileNameExtensionFilter;
 //importing ArrayList so that we can save the image history of imogene.
+import java.nio.Buffer;
 import java.util.ArrayList;
 import java.util.List;
 
+import static com.application.panels.ImageScreen.currentImage;
 import static com.application.panels.ImageScreen.saveState;
 
 public class LeftSidebar extends JPanel {
@@ -57,6 +58,9 @@ public class LeftSidebar extends JPanel {
     private JButton btnToSave;
     private JButton btnToLoad;
     private JButton btnSaveProj;
+    private JButton btnLoadProj;
+    //Adding an ArrayList to save history of edited images
+    private List<BufferedImage> imgHistory = new ArrayList<BufferedImage>();
 
     JButton btnUndo = new JButton("Undo");
     JButton btnRedo = new JButton("Redo");
@@ -79,6 +83,7 @@ public class LeftSidebar extends JPanel {
                 saveState();
                 ImageScreen.currentImage = ImageGenerator.randomPixels(ImageScreen.currentImageHeight, ImageScreen.currentImageWidth);
             }
+            imgHistory.add(toBufferedImage(ImageScreen.currentImage));
             ImageScreen.redraw();
         });
 
@@ -144,72 +149,75 @@ public class LeftSidebar extends JPanel {
         });
 
         //Save project button actions
-        List<BufferedImage> imgHistory = new ArrayList<BufferedImage>();
         btnSaveProj = new JButton("Save Project");
         //Creating a list of type BufferedImage so we can save previous image generations of the
         //Creating a list that we can save each generated image to
-        List<BufferedImage> imageHistory;
         btnSaveProj.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
+
                 if(ImageScreen.currentImage == null) {
                     JOptionPane.showMessageDialog(null, "No current image");
+                    return;
                 }
+
                 JFileChooser chooseFiles = new JFileChooser();
-                FileNameExtensionFilter fileTypes = new FileNameExtensionFilter("Image files", "png", "jpg", "jpeg", "gif");
+                FileNameExtensionFilter fileTypes = new FileNameExtensionFilter("Project Files", "imgne");
                 chooseFiles.setFileFilter(fileTypes);
 
                 int saving = chooseFiles.showSaveDialog(null);
                 if(saving == JFileChooser.APPROVE_OPTION) {
+
                     File newFile = chooseFiles.getSelectedFile();
                     String path = newFile.getAbsolutePath();
 
+                    if (!path.toLowerCase().endsWith(".imgne")) {
+                        newFile = new File(path + ".imgne");
+                    }
+
                     try{
+                        //setup to write file
+                        //using DataOutputStream to write images to bytes
+                        DataOutputStream dataOut = new DataOutputStream(new FileOutputStream(newFile));
 
-                        chooseFiles.setFileSelectionMode(JFileChooser.DIRECTORIES_ONLY);
+                        //writing out how many images are in the project file
+                        dataOut.writeInt(imgHistory.size());
 
-                        if(saving != JFileChooser.APPROVE_OPTION){
-                            return;
-                        }
+                            for (int i = 0; i < imgHistory.size(); i++) {
+                                BufferedImage img = imgHistory.get(i);
+                                //adding png to imgHistory and saving at an index (saving previous iterations)
+                                ByteArrayOutputStream imgByteOut = new ByteArrayOutputStream();
+                                ImageIO.write(img, "png", imgByteOut);
+                                byte[] imgBytes = imgByteOut.toByteArray();
 
-                        File loc =  chooseFiles.getSelectedFile();
-                        if (!loc.exists() && loc.mkdir()){
-                            throw new IOException("unable to create directory");
-                        }
-
-                        String format = "png";
-                        for(int i = 0; i < imgHistory.size(); i++){
-                            BufferedImage img = imgHistory.get(i);
-                            File fileOut = new File(loc, "img " + (i + 1) + "." +format);
-
-                            if (!path.toLowerCase().matches(".*\\.(png|jpg|jpeg|gif)$")) {
-                                fileOut = new File(path + ".png");
+                                dataOut.writeInt(imgBytes.length);
+                                dataOut.write(imgBytes);
                             }
 
-                            boolean success = ImageIO.write(img, format, fileOut);
-                            if(!success) throw new IOException("Couldnt save to file type" + format);
-                        }
+                        //close streams when new file is written
+                        dataOut.close();
 
-                        JOptionPane.showMessageDialog(null, "Project saved successfully!");
+                        JOptionPane.showMessageDialog(null, "Project saved successfully!(" + imgHistory.size() + "past edits saved)");
 
                     } catch(Exception e1){
-                        JOptionPane.showMessageDialog(null, "Project save failed" + e1.getMessage());
+                        JOptionPane.showMessageDialog(null, "Project save failed " + e1.getMessage());
                     }
                 }
             }
         });
 
         //load file button actions
-        btnToLoad = new JButton("Load");
+        btnToLoad = new JButton("Load Image");
         btnToLoad.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
                 JFileChooser chooseFiles = new JFileChooser();
 
-                FileNameExtensionFilter loadTypes = new FileNameExtensionFilter(
+                //exclusively to save Image files
+                FileNameExtensionFilter loadImages = new FileNameExtensionFilter(
                         "Image files", "png", "jpg", "jpeg", "gif", "bmp"
                 );
-                chooseFiles.setFileFilter(loadTypes);
+                chooseFiles.setFileFilter(loadImages);
 
                 //Same logic as the save button. If the user clicks load then it will allow them to load a file
                 int loading = chooseFiles.showOpenDialog(null);
@@ -253,6 +261,63 @@ public class LeftSidebar extends JPanel {
             }
         });
 
+        btnLoadProj = new JButton("Load Project");
+        btnLoadProj.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                JFileChooser chooseFiles = new JFileChooser();
+                //Exclusively save imogene files
+                FileNameExtensionFilter loadProjs = new FileNameExtensionFilter("Project Files", "imgne");
+                chooseFiles.setFileFilter(loadProjs);
+
+                int loading1 = chooseFiles.showOpenDialog(null);
+                if(loading1 == chooseFiles.APPROVE_OPTION){
+                    try{
+
+                        DataInputStream dataIn = new DataInputStream(new FileInputStream(chooseFiles.getSelectedFile()));
+
+                        int counter = dataIn.readInt();
+
+                        //read each image in the file
+                        for(int i = 0; i < counter; i++){
+
+                            BufferedImage img = imgHistory.get(i);
+
+                            int imgLength = dataIn.readInt();
+                            byte[] imgBytes = new byte[imgLength];
+                            dataIn.readFully(imgBytes);
+
+                            ByteArrayInputStream imgByteIn = new ByteArrayInputStream(imgBytes);
+                            BufferedImage anImg = ImageIO.read(imgByteIn);
+
+                            imgHistory.add(anImg);
+                        }
+                        //close stream
+                        dataIn.close();
+
+                        //loading and displaying the most recent image
+                        if(!imgHistory.isEmpty()){
+                            BufferedImage lastImg = imgHistory.get(imgHistory.size() - 1);
+                            ImageScreen.currentImage = toBitMapImage(lastImg);
+
+                            //Repainting image to the image panel
+                            ImageScreen.getInstance().revalidate();
+                            ImageScreen.getInstance().repaint();
+                        }
+
+                        JOptionPane.showMessageDialog(null, "Project loaded successfully! (" + counter + " images loaded)\n" +
+                                "Current image set: " + (ImageScreen.currentImage != null) + "\n" +
+                                "Image dimensions: " + (ImageScreen.currentImage != null ?
+                                ImageScreen.currentImage.getWidth() + "x" + ImageScreen.currentImage.getHeight() : "N/A"));
+
+                    } catch(Exception e1){
+                        JOptionPane.showMessageDialog(null, "Failed to load project " + e1.getMessage());
+                    }
+                }
+            }
+        });
+
+
 
         generateColour = new JButton("Generate Colour");
         generateColour.addActionListener(_ -> {
@@ -267,6 +332,7 @@ public class LeftSidebar extends JPanel {
                 saveState();
                 ImageScreen.currentImage = (new RandomColorGeneration()).generate(ImageScreen.currentImageHeight, ImageScreen.currentImageWidth).getImage();
             }
+            imgHistory.add(toBufferedImage(ImageScreen.currentImage));
             ImageScreen.redraw();
         });
 
@@ -286,6 +352,7 @@ public class LeftSidebar extends JPanel {
                 saveState();
                 ImageScreen.currentImage = ImageUtils.grayscale(ImageScreen.currentImage);
             }
+            imgHistory.add(toBufferedImage(ImageScreen.currentImage));
             ImageScreen.redraw();
         });
 
@@ -302,6 +369,7 @@ public class LeftSidebar extends JPanel {
                 ImageScreen.currentImage = ImageUtils.smoothFilter(ImageScreen.currentImage, 0.8, 0.025);
                 saveState();
             }
+            imgHistory.add(toBufferedImage(ImageScreen.currentImage));
             ImageScreen.redraw();
         });
 
@@ -318,6 +386,7 @@ public class LeftSidebar extends JPanel {
                 ImageScreen.currentImage = ImageUtils.smoothFilter(ImageScreen.currentImage, 0.5, 0.0625);
                 saveState();
             }
+            imgHistory.add(toBufferedImage(ImageScreen.currentImage));
             ImageScreen.redraw();
         });
 
@@ -336,6 +405,7 @@ public class LeftSidebar extends JPanel {
                 saveState();
             }
 
+            imgHistory.add(toBufferedImage(ImageScreen.currentImage));
             ImageScreen.redraw();
         });
 
@@ -352,6 +422,7 @@ public class LeftSidebar extends JPanel {
                 saveState();
                 ImageScreen.currentImage = ImageUtils.invert(ImageScreen.currentImage);
             }
+            imgHistory.add(toBufferedImage(ImageScreen.currentImage));
             ImageScreen.redraw();
         });
 
@@ -368,6 +439,7 @@ public class LeftSidebar extends JPanel {
                 ImageScreen.currentImage = ImageUtils.rgbBalancing(ImageScreen.currentImage, 0.6, 0.2, 0.2);
                 saveState();
             }
+            imgHistory.add(toBufferedImage(ImageScreen.currentImage));
             ImageScreen.redraw();
         });
 
@@ -385,6 +457,7 @@ public class LeftSidebar extends JPanel {
                 ImageScreen.currentImage = ImageUtils.rgbBalancing(ImageScreen.currentImage, 0.2, 0.6, 0.2);
                 saveState();
             }
+            imgHistory.add(toBufferedImage(ImageScreen.currentImage));
             ImageScreen.redraw();
         });
 
@@ -402,6 +475,7 @@ public class LeftSidebar extends JPanel {
                 ImageScreen.currentImage = ImageUtils.rgbBalancing(ImageScreen.currentImage, 0.2, 0.2, 0.6);
                 saveState();
             }
+            imgHistory.add(toBufferedImage(ImageScreen.currentImage));
             ImageScreen.redraw();
         });
 
@@ -421,6 +495,7 @@ public class LeftSidebar extends JPanel {
                 ImageScreen.currentImage = ImageUtils.spectralProjection(ImageScreen.currentImage, "Red", "Green");
                 saveState();
             }
+            imgHistory.add(toBufferedImage(ImageScreen.currentImage));
             ImageScreen.redraw();
         });
 
@@ -437,6 +512,7 @@ public class LeftSidebar extends JPanel {
                 ImageScreen.currentImage = ImageUtils.spectralProjection(ImageScreen.currentImage, "Green", "Blue");
                 saveState();
             }
+            imgHistory.add(toBufferedImage(ImageScreen.currentImage));
             ImageScreen.redraw();
         });
 
@@ -454,6 +530,7 @@ public class LeftSidebar extends JPanel {
                 ImageScreen.currentImage = ImageUtils.spectralProjection(ImageScreen.currentImage, "Blue", "Red");
                 saveState();
             }
+            imgHistory.add(toBufferedImage(ImageScreen.currentImage));
             ImageScreen.redraw();
         });
 
@@ -471,8 +548,7 @@ public class LeftSidebar extends JPanel {
                 ImageScreen.currentImage = ImageUtils.spectralProjection(ImageScreen.currentImage, "Hue", "Saturation");
                 saveState();
             }
-
-
+            imgHistory.add(toBufferedImage(ImageScreen.currentImage));
             ImageScreen.redraw();
         });
 
@@ -490,6 +566,7 @@ public class LeftSidebar extends JPanel {
                 ImageScreen.currentImage = ImageUtils.spectralProjection(ImageScreen.currentImage, "Saturation", "Lightness");
                 saveState();
             }
+            imgHistory.add(toBufferedImage(ImageScreen.currentImage));
             ImageScreen.redraw();
         });
 
@@ -507,7 +584,7 @@ public class LeftSidebar extends JPanel {
                 saveState();
             }
 
-
+            imgHistory.add(toBufferedImage(ImageScreen.currentImage));
             ImageScreen.redraw();
         });
         //Undo&Redo
@@ -551,8 +628,9 @@ public class LeftSidebar extends JPanel {
         //Save/Load/Save proj button adding
         add(labelSaveOrLoad);
         add(btnToSave);
-        add(btnToLoad);
         add(btnSaveProj);
+        add(btnToLoad);
+        add(btnLoadProj);
 
         // Center all buttons and labels of the left sidebar
         lblGeneration.setAlignmentX(Component.CENTER_ALIGNMENT);
@@ -581,6 +659,7 @@ public class LeftSidebar extends JPanel {
         btnToSave.setAlignmentX(Component.CENTER_ALIGNMENT);
         btnToLoad.setAlignmentX(Component.CENTER_ALIGNMENT);
         btnSaveProj.setAlignmentX(Component.CENTER_ALIGNMENT);
+        btnLoadProj.setAlignmentX(Component.CENTER_ALIGNMENT);
 
         // Set all button widths to full width of the left sidebar
         generateRandom.setMaximumSize(new Dimension(Integer.MAX_VALUE, generateRandom.getPreferredSize().height));
@@ -592,8 +671,9 @@ public class LeftSidebar extends JPanel {
         filterInvert.setMaximumSize(new Dimension(Integer.MAX_VALUE, filterInvert.getPreferredSize().height));
         //Save/Load/Save proj width
         btnToSave.setMaximumSize(new Dimension(Integer.MAX_VALUE, btnToSave.getPreferredSize().height));
-        btnToLoad.setMaximumSize(new Dimension(Integer.MAX_VALUE, btnToLoad.getPreferredSize().height));
         btnSaveProj.setMaximumSize(new Dimension(Integer.MAX_VALUE, btnSaveProj.getPreferredSize().height));
+        btnToLoad.setMaximumSize(new Dimension(Integer.MAX_VALUE, btnToLoad.getPreferredSize().height));
+        btnLoadProj.setMaximumSize(new Dimension(Integer.MAX_VALUE, btnLoadProj.getPreferredSize().height));
         //spectrumMaping.setMaximumSize(new Dimension(Integer.MAX_VALUE, spectrumMaping.getPreferredSize().height));
         redRebalance.setMaximumSize(new Dimension(Integer.MAX_VALUE, redRebalance.getPreferredSize().height));
         greenRebalance.setMaximumSize(new Dimension(Integer.MAX_VALUE, greenRebalance.getPreferredSize().height));
