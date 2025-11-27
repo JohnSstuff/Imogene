@@ -4,6 +4,7 @@ import uk.ac.kent.gen.IndividualImage;
 import uk.ac.kent.GA.utils.Util;
 
 
+import java.io.Serializable;
 import java.util.ArrayList;
 
 public class EnsembleCrossoverFunction extends CrossoverFunction {

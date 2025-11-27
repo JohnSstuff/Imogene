@@ -44,8 +44,6 @@ spec:
             httpGet:
               path: /actuator/health
               port: 8761
-            initialDelaySeconds: 30
-            periodSeconds: 5
 
 ---
 apiVersion: v1
@@ -95,6 +93,16 @@ spec:
             limits:
               memory: "1Gi"
               cpu: "1000m"
+          livenessProbe:
+            httpGet:
+              path: /actuator/health
+              port: 8082
+            initialDelaySeconds: 60
+            periodSeconds: 10
+          readinessProbe:
+            httpGet:
+              path: /actuator/health
+              port: 8082
 
 
 ---
@@ -119,7 +127,7 @@ metadata:
   name: imogene-ga-service
   namespace: imogene
 spec:
-  replicas: 2  # Increased for HA
+  replicas: 2
   selector:
     matchLabels:
       app: imogene-ga-service
@@ -140,11 +148,21 @@ spec:
               value: http://eurekaserver.imogene.svc.cluster.local:8761/eureka
           resources:
             requests:
-              memory: "512Mi"
+              memory: "1Gi"
               cpu: "250m"
             limits:
-              memory: "1Gi"
+              memory: "4Gi" ##this is an insane amount of ram to allocate... the service is crashing due to ram requirements on less
               cpu: "1000m"
+          livenessProbe:
+            httpGet:
+              path: /actuator/health
+              port: 8081
+            initialDelaySeconds: 60
+            periodSeconds: 10
+          readinessProbe:
+            httpGet:
+              path: /actuator/health
+              port: 8081
 
 
 ---
@@ -169,7 +187,7 @@ metadata:
   name: imogene-gateway
   namespace: imogene
 spec:
-  replicas: 2  # Increased for HA
+  replicas: 1  # might be causing issues with sticky session. needs to be investigated
   selector:
     matchLabels:
       app: imogene-gateway
@@ -223,4 +241,159 @@ spec:
     - port: 8080
       targetPort: 8080
       name: http
-  type: LoadBalancer  # Only gateway exposed externally
+  type: ClusterIP  # Only gateway exposed externally
+
+---
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  name: imogene-ga-service-hpa
+  namespace: imogene
+spec:
+  scaleTargetRef:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: imogene-ga-service
+  minReplicas: 2
+  maxReplicas: 5
+  metrics:
+    - type: Resource
+      resource:
+        name: cpu
+        target:
+          # Scale up when average CPU usage exceeds 50%
+          type: Utilization
+          averageUtilization: 50
+  behavior:
+
+    scaleDown:
+      policies:
+        - type: Pods
+          value: 1 # Scale down by 1 pod per step
+          periodSeconds: 30
+      selectPolicy: Max
+    scaleUp:
+      policies:
+        - type: Pods
+          value: 4 # Scale up by 4 pods per step
+          periodSeconds: 60
+      selectPolicy: Max
+
+---
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  name: imogene-gen-service-hpa
+  namespace: imogene
+spec:
+  scaleTargetRef:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: imogene-gen-service
+  minReplicas: 2
+  maxReplicas: 5
+  metrics:
+    - type: Resource
+      resource:
+        name: cpu
+        target:
+          # Scale up when average CPU usage exceeds 50%
+          type: Utilization
+          averageUtilization: 50
+  behavior:
+
+    scaleDown:
+      policies:
+        - type: Pods
+          value: 1 # Scale down by 1 pod per step
+          periodSeconds: 30
+      selectPolicy: Max
+    scaleUp:
+      policies:
+        - type: Pods
+          value: 4 # Scale up by 4 pods per step
+          periodSeconds: 60
+      selectPolicy: Max
+---
+# --- Frontend (React/Static Web App) Deployment ---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: imogene-frontend
+  namespace: imogene
+spec:
+  replicas: 2 #two replicas
+  selector:
+    matchLabels:
+      app: imogene-frontend
+  template:
+    metadata:
+      labels:
+        app: imogene-frontend
+    spec:
+      containers:
+        - name: imogene-frontend
+          image: imogene-frontend:0.0.1-snapshot
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 80 # Frontend typically runs on port 80
+              name: http
+          resources:
+            requests:
+              memory: "128Mi"
+              cpu: "100m"
+            limits:
+              memory: "256Mi"
+              cpu: "200m"
+
+---
+# --- Frontend Service ---
+apiVersion: v1
+kind: Service
+metadata:
+  name: imogene-frontend
+  namespace: imogene
+spec:
+  selector:
+    app: imogene-frontend
+  ports:
+    - port: 80
+      targetPort: 80
+      name: http
+  type: ClusterIP # Internal exposure, accessed via Ingress
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: imogene-combined-ingress
+  namespace: imogene
+spec:
+  ingressClassName: nginx
+  rules:
+    - http:
+        paths:
+
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: imogene-frontend #React Service (port 80)
+                port:
+                  number: 80
+
+
+          - path: /ga
+            pathType: Prefix
+            backend:
+              service:
+                name: imogene-gateway # Spring Cloud Gateway (port 8080)
+                port:
+                  number: 8080
+
+          - path: /gen
+            pathType: Prefix
+            backend:
+              service:
+                name: imogene-gateway # Spring Cloud Gateway (port 8080)
+                port:
+                  number: 8080

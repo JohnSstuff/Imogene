@@ -8,8 +8,8 @@ import static uk.ac.kent.gen.ImageGenerator.rng;
 
 public class EnsembleGenerationFunction extends GenerationFunction {
 
-    private ArrayList<GenerationFunction> functions;
-    private ArrayList<Double> weights;
+    private final ArrayList<GenerationFunction> functions;
+    private final ArrayList<Double> weights;
     private double sumWeights;
 
     public EnsembleGenerationFunction() {

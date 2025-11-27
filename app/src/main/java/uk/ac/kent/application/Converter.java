@@ -9,9 +9,9 @@ import java.io.IOException;
  * Converter class, originally used for gif creation
  */
 public class Converter {
-    private javax.imageio.ImageWriter gifWriter;
-    private javax.imageio.stream.ImageOutputStream imageOutputStream;
-    private javax.imageio.metadata.IIOMetadata metadata;
+    private final javax.imageio.ImageWriter gifWriter;
+    private final javax.imageio.stream.ImageOutputStream imageOutputStream;
+    private final javax.imageio.metadata.IIOMetadata metadata;
 
     public Converter(
             ImageOutputStream outputStream,

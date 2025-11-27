@@ -2,6 +2,8 @@ package uk.ac.kent.GA.fitness.adjustment;
 
 import uk.ac.kent.gen.IndividualImage;
 
+import java.io.Serializable;
+
 /**
  * An abstract class for population-level fitness adjustments.
  *

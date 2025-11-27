@@ -2,11 +2,12 @@ package uk.ac.kent.GA.fitness;
 
 import uk.ac.kent.gen.IndividualImage;
 
+import java.io.Serializable;
 import java.util.ArrayList;
 
-public class EnsembleFitnessFunction extends FitnessFunction {
+public class EnsembleFitnessFunction extends FitnessFunction  {
 
-    private ArrayList<FitnessFunction> functions = new ArrayList<FitnessFunction>();
+    private final ArrayList<FitnessFunction> functions = new ArrayList<FitnessFunction>();
     ArrayList<Double> weights = new ArrayList<Double>();
 
     public void addFunction(FitnessFunction fitnessFunction, double weight) {

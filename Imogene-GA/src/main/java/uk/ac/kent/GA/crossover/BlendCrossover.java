@@ -3,6 +3,8 @@ package uk.ac.kent.GA.crossover;
 import uk.ac.kent.gen.BitMapImage;
 import uk.ac.kent.gen.IndividualImage;
 
+import java.io.Serializable;
+
 
 /**
  * A crossover function that blends the two images together by

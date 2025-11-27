@@ -9,7 +9,7 @@ import java.awt.*;
 public class FontManager {
 
     private static final int[] fontSizes = new int[] {10, 12, 14, 16, 18, 20, 24, 28, 32};
-    private static int currentFontSizeIndex = 2;
+    private static final int currentFontSizeIndex = 2;
 
     public static void configureFonts() {
         int fontSize = fontSizes[currentFontSizeIndex];

@@ -4,13 +4,15 @@ import uk.ac.kent.gen.IndividualImage;
 import uk.ac.kent.gen.BitMapImage;
 import uk.ac.kent.gen.ImageUtils;
 
+import java.io.Serializable;
 
-public class LightnessLikenessFitness extends FitnessFunction {
+
+public class LightnessLikenessFitness extends FitnessFunction  {
 
     // Maximum possible value distances that each pixel can have from the target colour
-    private double[][] lDiffs;
+    private final double[][] lDiffs;
 
-    private double[][] imageLightnesses;
+    private final double[][] imageLightnesses;
 
     public LightnessLikenessFitness(BitMapImage targetImage, int height, int width) {
         BitMapImage image = ImageUtils.resize(targetImage, height, width);

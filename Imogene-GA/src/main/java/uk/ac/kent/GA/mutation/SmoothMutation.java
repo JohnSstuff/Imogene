@@ -3,6 +3,8 @@ package uk.ac.kent.GA.mutation;
 import uk.ac.kent.gen.IndividualImage;
 import uk.ac.kent.gen.ImageUtils;
 
+import java.io.Serializable;
+
 
 /**
  * A simple mutation that just applies the smooth filter to the
@@ -11,7 +13,7 @@ import uk.ac.kent.gen.ImageUtils;
  * some edge clarity.
  */
 
-public class SmoothMutation extends MutationFunction{
+public class SmoothMutation extends MutationFunction  {
 
     // TODO: add parameters for the weights in the smooth mask
     public SmoothMutation(double mutationProbability) {
