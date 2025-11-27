@@ -40,7 +40,7 @@ public class Application {
             GeneticAlgorithm ga = ImageScreen.currentGA;
             if (ga == null) return;
 
-            List<IndividualImage> images = ga.getAllHistoryCopies();
+            List<IndividualImage> images = ga.history.getAllCopies();
 
             for (IndividualImage frame : images) {
                 writer.writeToSequence(ImageRW.toBufferedImage(frame.getImage()));

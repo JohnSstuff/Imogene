@@ -72,7 +72,7 @@ public class GAGenerationsPanel extends JPanel {
         followLatestCheckbox.addActionListener(ae -> {
             if (followLatestCheckbox.isSelected()) {
                 if (ImageScreen.currentGA != null) {
-                    int size = ImageScreen.currentGA.getHistorySize();
+                    int size = ImageScreen.currentGA.history.size();
                     if (size > 0) setHistoryIndex(size - 1);
                 }
             }
@@ -128,7 +128,7 @@ public class GAGenerationsPanel extends JPanel {
                                 ImageScreen.redraw();
                                 refreshNavigationControls();
                                 if (followLatestCheckbox.isSelected() && ImageScreen.currentGA != null) {
-                                    int size = ImageScreen.currentGA.getHistorySize();
+                                    int size = ImageScreen.currentGA.history.size();
                                     if (size > 0) setHistoryIndex(size - 1);
                                 }
                             });
@@ -153,7 +153,7 @@ public class GAGenerationsPanel extends JPanel {
                             SwingUtilities.invokeLater(() -> {
                                 if (ImageScreen.currentGA != null) {
                                     try {
-                                        uk.ac.kent.gen.IndividualImage latest = ImageScreen.currentGA.getLatest();
+                                        uk.ac.kent.gen.IndividualImage latest = ImageScreen.currentGA.history.getLatest();
                                         if (latest != null) {
                                             ImageScreen.currentImage = latest.getImage();
                                             ImageScreen.redraw();
@@ -164,7 +164,7 @@ public class GAGenerationsPanel extends JPanel {
                                 }
                                 refreshNavigationControls();
                                 if (followLatestCheckbox.isSelected() && ImageScreen.currentGA != null) {
-                                    int size = ImageScreen.currentGA.getHistorySize();
+                                    int size = ImageScreen.currentGA.history.maxHistorySize;
                                     if (size > 0) setHistoryIndex(size - 1);
                                 }
                             });
@@ -213,7 +213,7 @@ public class GAGenerationsPanel extends JPanel {
                 SwingUtilities.invokeLater(() -> {
                     if (ImageScreen.currentGA != null) {
                         try {
-                            uk.ac.kent.gen.IndividualImage latest = ImageScreen.currentGA.getLatest();
+                            uk.ac.kent.gen.IndividualImage latest = ImageScreen.currentGA.history.getLatest();
                             if (latest != null) {
                                 ImageScreen.currentImage = latest.getImage();
                                 ImageScreen.redraw();
@@ -283,7 +283,7 @@ public class GAGenerationsPanel extends JPanel {
                 currentHistoryIndex = -1;
                 return;
             }
-            int size = ImageScreen.currentGA.getHistorySize();
+            int size = ImageScreen.currentGA.history.size();
             if (size == 0) {
                 generationSlider.setEnabled(false);
                 prevButton.setEnabled(false);
@@ -307,7 +307,7 @@ public class GAGenerationsPanel extends JPanel {
 
     private void setHistoryIndex(int idx) {
         if (ImageScreen.currentGA == null) return;
-        int size = ImageScreen.currentGA.getHistorySize();
+        int size = ImageScreen.currentGA.history.size();
         if (size == 0) return;
         idx = Math.max(0, Math.min(idx, size - 1));
         currentHistoryIndex = idx;
@@ -317,7 +317,7 @@ public class GAGenerationsPanel extends JPanel {
         nextButton.setEnabled(currentHistoryIndex < size - 1);
 
         SwingUtilities.invokeLater(() -> {
-            uk.ac.kent.gen.IndividualImage snap = ImageScreen.currentGA.getBestAt(currentHistoryIndex);
+            uk.ac.kent.gen.IndividualImage snap = ImageScreen.currentGA.history.getAt(currentHistoryIndex);
             if (snap != null) {
                 ImageScreen.currentImage = snap.getImage();
                 ImageScreen.redraw();
