@@ -241,7 +241,7 @@ spec:
     - port: 8080
       targetPort: 8080
       name: http
-  type: LoadBalancer  # Only gateway exposed externally
+  type: ClusterIP  # Only gateway exposed externally
 
 ---
 apiVersion: autoscaling/v2
@@ -314,3 +314,86 @@ spec:
           value: 4 # Scale up by 4 pods per step
           periodSeconds: 60
       selectPolicy: Max
+---
+# --- Frontend (React/Static Web App) Deployment ---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: imogene-frontend
+  namespace: imogene
+spec:
+  replicas: 2 #two replicas
+  selector:
+    matchLabels:
+      app: imogene-frontend
+  template:
+    metadata:
+      labels:
+        app: imogene-frontend
+    spec:
+      containers:
+        - name: imogene-frontend
+          image: imogene-frontend:0.0.1-snapshot
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 80 # Frontend typically runs on port 80
+              name: http
+          resources:
+            requests:
+              memory: "128Mi"
+              cpu: "100m"
+            limits:
+              memory: "256Mi"
+              cpu: "200m"
+
+---
+# --- Frontend Service ---
+apiVersion: v1
+kind: Service
+metadata:
+  name: imogene-frontend
+  namespace: imogene
+spec:
+  selector:
+    app: imogene-frontend
+  ports:
+    - port: 80
+      targetPort: 80
+      name: http
+  type: ClusterIP # Internal exposure, accessed via Ingress
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: imogene-combined-ingress
+  namespace: imogene
+spec:
+  ingressClassName: nginx
+  rules:
+    - http:
+        paths:
+
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: imogene-frontend #React Service (port 80)
+                port:
+                  number: 80
+
+
+          - path: /ga
+            pathType: Prefix
+            backend:
+              service:
+                name: imogene-gateway # Spring Cloud Gateway (port 8080)
+                port:
+                  number: 8080
+
+          - path: /gen
+            pathType: Prefix
+            backend:
+              service:
+                name: imogene-gateway # Spring Cloud Gateway (port 8080)
+                port:
+                  number: 8080

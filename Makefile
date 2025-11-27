@@ -36,6 +36,8 @@ build-images: all
 	$(GRADLE) :$(GEN_SERVICE_PROJECT):bootBuildImage
 	$(GRADLE) :$(GA_SERVICE_PROJECT):bootBuildImage
 	$(GRADLE) :$(GATEWAY_PROJECT):bootBuildImage
+	@echo "--- Building React Frontend Image ---"
+	docker build -t imogene-frontend:0.0.1-snapshot ./${FRONTEND_PROJECT}
 
 # Apply the Kubernetes manifest to the cluster (requires images to be built first)
 deploy: build-images

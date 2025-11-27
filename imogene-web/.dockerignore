@@ -1,0 +1,9 @@
+# Exclude Node.js dependencies
+node_modules
+# Exclude build output (it's copied later, don't need it in the build context)
+dist
+# Other files to exclude
+.env
+.git
+.idea
+Dockerfile

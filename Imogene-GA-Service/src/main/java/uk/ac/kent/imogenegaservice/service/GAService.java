@@ -25,7 +25,7 @@ import static uk.ac.kent.GA.GAFactory.createFitnessFunction;
 @Service
 @RequiredArgsConstructor
 public class GAService {
-    private static final long SESSION_TIMEOUT = 2; // hours
+    private static final long SESSION_TIMEOUT = 1; // hours
 
     private final Cache<String, GeneticAlgorithm> sessions =
             Caffeine.newBuilder()

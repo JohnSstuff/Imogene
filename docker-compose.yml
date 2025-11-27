@@ -39,17 +39,15 @@ services:
       - eurekaserver
     networks:
       - imogene-network
-  redis:
-    image: redis:alpine
-    container_name: redis
-    restart: unless-stopped
+  imogene-frontend:
+    image: imogene-frontend:0.0.1-snapshot
+    container_name: imogene-frontend
     ports:
-       - "6379:6379"
-    volumes:
-     - redis_data:/data
+      - "3000:80"
     networks:
       - imogene-network
-
+    depends_on:
+      - imogene-gateway
 volumes:
     redis_data:
 networks:
