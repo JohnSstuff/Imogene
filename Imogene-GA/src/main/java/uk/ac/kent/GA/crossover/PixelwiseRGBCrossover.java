@@ -18,7 +18,7 @@ import java.io.Serializable;
  *
  */
 
-public class PixelwiseRGBCrossover extends CrossoverFunction implements Serializable {
+public class PixelwiseRGBCrossover extends CrossoverFunction {
 
     protected IndividualImage crossoverAttempt(IndividualImage image1, IndividualImage image2) {
         return weightedCrossoverAttempt(image1, image2, 0.5, 0.5);

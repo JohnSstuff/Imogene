@@ -4,7 +4,7 @@ import uk.ac.kent.gen.IndividualImage;
 
 import java.io.Serializable;
 
-public class ColourFitness extends FitnessFunction implements Serializable {
+public class ColourFitness extends FitnessFunction  {
 
     // RGB values of the target colour
     private int r;

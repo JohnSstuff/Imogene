@@ -6,7 +6,7 @@ import uk.ac.kent.GA.utils.Util;
 
 import java.io.Serializable;
 
-public class PixelwiseHSLCrossover extends CrossoverFunction implements Serializable {
+public class PixelwiseHSLCrossover extends CrossoverFunction {
 
     protected IndividualImage crossoverAttempt(IndividualImage image1, IndividualImage image2) {
         return weightedCrossoverAttempt(image1, image2, 0.5, 0.5);

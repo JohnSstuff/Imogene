@@ -24,7 +24,7 @@ import java.util.List;
  *
  */
 
-public class TournamentSelection extends SelectionFunction implements Serializable {
+public class TournamentSelection extends SelectionFunction  {
 
     private boolean deterministic;
     private int tournamentSize;

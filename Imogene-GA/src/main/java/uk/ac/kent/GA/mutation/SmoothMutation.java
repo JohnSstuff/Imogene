@@ -13,7 +13,7 @@ import java.io.Serializable;
  * some edge clarity.
  */
 
-public class SmoothMutation extends MutationFunction implements Serializable {
+public class SmoothMutation extends MutationFunction  {
 
     // TODO: add parameters for the weights in the smooth mask
     public SmoothMutation(double mutationProbability) {

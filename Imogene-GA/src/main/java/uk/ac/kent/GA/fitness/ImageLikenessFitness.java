@@ -6,7 +6,7 @@ import uk.ac.kent.gen.ImageUtils;
 
 import java.io.Serializable;
 
-public class ImageLikenessFitness extends FitnessFunction implements Serializable {
+public class ImageLikenessFitness extends FitnessFunction{
 
     BitMapImage targetImage;
 

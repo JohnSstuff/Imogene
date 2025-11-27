@@ -3,7 +3,7 @@ package uk.ac.kent.gen;
 
 import java.io.Serializable;
 
-public class IndividualImage implements Serializable {
+public class IndividualImage {
 
     private BitMapImage image;
     private boolean fitnessAssigned;

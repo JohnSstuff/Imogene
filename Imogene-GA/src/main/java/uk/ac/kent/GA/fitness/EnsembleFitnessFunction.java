@@ -5,7 +5,7 @@ import uk.ac.kent.gen.IndividualImage;
 import java.io.Serializable;
 import java.util.ArrayList;
 
-public class EnsembleFitnessFunction extends FitnessFunction implements Serializable {
+public class EnsembleFitnessFunction extends FitnessFunction  {
 
     private ArrayList<FitnessFunction> functions = new ArrayList<FitnessFunction>();
     ArrayList<Double> weights = new ArrayList<Double>();

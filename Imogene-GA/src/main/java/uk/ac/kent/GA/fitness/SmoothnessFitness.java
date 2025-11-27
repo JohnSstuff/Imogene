@@ -4,7 +4,7 @@ import uk.ac.kent.gen.IndividualImage;
 
 import java.io.Serializable;
 
-public class SmoothnessFitness extends FitnessFunction implements Serializable {
+public class SmoothnessFitness extends FitnessFunction {
 
     @Override
     protected double fitnessCalculation(IndividualImage image) {

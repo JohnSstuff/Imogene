@@ -18,7 +18,7 @@ import java.io.Serializable;
  * pixels of the image will have their rgb values randomised.
  *
  */
-public class RandomPixelsMutation extends MutationFunction implements Serializable {
+public class RandomPixelsMutation extends MutationFunction  {
 
     // Probability for each individual pixel to be altered
     private double mutationPixelProbability;

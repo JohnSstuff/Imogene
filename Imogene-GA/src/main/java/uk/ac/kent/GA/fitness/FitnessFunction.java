@@ -4,7 +4,7 @@ import uk.ac.kent.gen.IndividualImage;
 
 import java.io.Serializable;
 
-public abstract class FitnessFunction implements Serializable {
+public abstract class FitnessFunction  {
 
     // A flag for the normalised fitness feature
     protected boolean normalised;

@@ -13,7 +13,7 @@ import java.io.Serializable;
  *
  *
  */
-public abstract class SelectionFunction implements Serializable {
+public abstract class SelectionFunction  {
 
     // Ranked selection uses ranks instead of fitnesses
     protected boolean ranked;

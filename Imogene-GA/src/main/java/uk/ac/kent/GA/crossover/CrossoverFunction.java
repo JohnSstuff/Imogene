@@ -26,7 +26,7 @@ import java.io.Serializable;
  * method.
  *
  */
-public abstract class CrossoverFunction implements Serializable {
+public abstract class CrossoverFunction {
 
     // Flags representing optional features
     protected boolean weighted;

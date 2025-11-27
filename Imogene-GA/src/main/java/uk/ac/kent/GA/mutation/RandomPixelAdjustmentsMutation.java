@@ -21,7 +21,7 @@ import java.io.Serializable;
  * without completely overriding values of pixels with new colours.
  *
  */
-public class RandomPixelAdjustmentsMutation extends MutationFunction implements Serializable {
+public class RandomPixelAdjustmentsMutation extends MutationFunction  {
 
     // Probability for each individual pixel to be altered
     private double mutationPixelProbability;

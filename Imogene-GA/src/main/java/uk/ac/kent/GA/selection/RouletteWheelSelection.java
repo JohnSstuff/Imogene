@@ -17,7 +17,7 @@ import java.io.Serializable;
  * fittest will have 99, third will have 98 and so on.
  */
 
-public class RouletteWheelSelection extends SelectionFunction implements Serializable {
+public class RouletteWheelSelection extends SelectionFunction  {
 
     public IndividualImage[] select(IndividualImage[] population) {
         double totalFitness = 0.0;

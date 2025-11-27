@@ -7,7 +7,7 @@ import uk.ac.kent.GA.utils.Util;
 import java.io.Serializable;
 import java.util.ArrayList;
 
-public class EnsembleCrossoverFunction extends CrossoverFunction implements Serializable {
+public class EnsembleCrossoverFunction extends CrossoverFunction {
 
     ArrayList<CrossoverFunction> functions = new ArrayList<CrossoverFunction>();
     ArrayList<Double> weights = new ArrayList<Double>();

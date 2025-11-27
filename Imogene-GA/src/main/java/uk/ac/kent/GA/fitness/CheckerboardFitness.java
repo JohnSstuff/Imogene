@@ -7,7 +7,7 @@ import java.io.Serializable;
 /**
  * A fitness function that rewards images that have high colour differences between adjacent pixels
  */
-public class CheckerboardFitness extends FitnessFunction implements Serializable {
+public class CheckerboardFitness extends FitnessFunction  {
 
     @Override
     protected double fitnessCalculation(IndividualImage image) {

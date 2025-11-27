@@ -17,7 +17,7 @@ import java.io.Serializable;
  */
 
 // TODO: add sensitivity parameter that would allow the paintcan to paint over more pixels that aren't exactly like the one selected
-public class PaintCanMutation extends MutationFunction implements Serializable {
+public class PaintCanMutation extends MutationFunction {
 
     /**
      * Generic constructor

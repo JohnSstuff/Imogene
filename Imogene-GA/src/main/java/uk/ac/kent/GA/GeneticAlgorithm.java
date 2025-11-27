@@ -20,7 +20,7 @@ import java.util.Deque;
 import java.util.ArrayDeque;
 import java.util.List;
 
-public class GeneticAlgorithm implements Serializable {
+public class GeneticAlgorithm {
 
     // TODO: fix encapsulation in this class
     public GenerationFunction generationFunction;

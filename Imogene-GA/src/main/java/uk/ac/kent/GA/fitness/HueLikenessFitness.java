@@ -7,7 +7,7 @@ import uk.ac.kent.gen.ImageUtils;
 import java.io.Serializable;
 
 
-public class HueLikenessFitness extends FitnessFunction implements Serializable {
+public class HueLikenessFitness extends FitnessFunction  {
 
     private double[][] imageHues;
 

@@ -14,7 +14,7 @@ import java.io.Serializable;
  * most fit individual having the value of 1.0.
  *
  */
-public class NormalisationAdjustment extends FitnessAdjustment implements Serializable {
+public class NormalisationAdjustment extends FitnessAdjustment  {
 
     public void adjust(IndividualImage[] population) {
 

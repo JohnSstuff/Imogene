@@ -14,7 +14,7 @@ import java.io.Serializable;
  * the task.
  *
  */
-public abstract class FitnessAdjustment implements Serializable {
+public abstract class FitnessAdjustment {
 
     public abstract void adjust(IndividualImage[] population);
 

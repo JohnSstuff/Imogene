@@ -22,7 +22,7 @@ import java.io.Serializable;
  * from happening if it will result in a lower fitness value. This is
  * generally against the spirit of GA, for the same reason.
  */
-public abstract class MutationFunction implements Serializable {
+public abstract class MutationFunction {
 
     // The probability of the mutation function being applied
     protected double mutationProbability; // 0.0 for 0%, 1.0 for 100%

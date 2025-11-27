@@ -23,7 +23,7 @@ import java.util.ArrayList;
  * tries to apply one of them whenever its own probability is triggered.
  *
  */
-public class EnsembleMutation extends MutationFunction implements Serializable {
+public class EnsembleMutation extends MutationFunction  {
 
     // Mutation functions to be used
     private ArrayList<MutationFunction> functions;
