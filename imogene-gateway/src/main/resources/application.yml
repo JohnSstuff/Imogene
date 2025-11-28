@@ -1,0 +1,59 @@
+server:
+  port: 8080
+logging:
+  level:
+    org.springframework.cloud.loadbalancer: TRACE
+    org.springframework.cloud.gateway: TRACE
+    reactor.netty.http.client: TRACE
+    org.springframework.cloud.gateway.filter.LoadBalancerServiceInstanceCookieFilter: TRACE
+spring:
+  application:
+    name: imogene-gateway
+  cloud:
+    gateway:
+          server:
+            webflux:
+              discovery:
+                locator:
+                  enabled: true
+              routes:
+                  - id: gen-service
+                    uri: lb://imogene-gen-service
+                    predicates:
+                      - Path=/gen/**
+                    metadata:
+                      cors:
+                        allowedOrigins: '*'
+                        allowedMethods:
+                          - GET
+                          - POST
+                        allowedHeaders: '*'
+                        maxAge: 30
+                  - id: ga-service
+                    uri: lb://imogene-ga-service
+                    predicates:
+                      - Path=/ga/**
+                    metadata:
+                      cors:
+                        allowedOrigins: '*' #Adding wildcard cors like this is bad. gateway works without this when it
+                      #runs on the k8 cluster but due to devs having issue with local testing im adding this anyways.
+                        #if this is running on the internet REMOVE THIS!!!
+                        allowedMethods:
+                          - GET
+                          - POST
+                        allowedHeaders: '*'
+                        maxAge: 30
+    loadbalancer:
+      configurations: same-instance-preference #using same instance preference
+      sticky-session: #this is not working WHY????? this means that if the gateway count goes above 1 we will have an issue if the cluster balances to the wrong gateway
+        # and the session is not cached on that instance. legit cant fix this might be an actually SB bug but i imagine it me
+        add-service-instance-cookie: true
+eureka:
+  client:
+    serviceUrl:
+      defaultZone: http://localhost:8761/eureka/
+  instance:
+    prefer-ip-address: true
+
+
+
