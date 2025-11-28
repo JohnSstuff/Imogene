@@ -174,13 +174,14 @@ public class LeftSidebar extends JPanel {
                     File newFile = chooseFiles.getSelectedFile();
                     String path = newFile.getAbsolutePath();
 
+                    //Exclusively save imogene files
                     if (!path.toLowerCase().endsWith(".imgne")) {
                         newFile = new File(path + ".imgne");
                     }
 
                     try{
                         //setup to write file
-                        //using DataOutputStream to write images to bytes
+                        //using DataOutputStream to write image data as bytes
                         DataOutputStream dataOut = new DataOutputStream(new FileOutputStream(newFile));
 
                         //writing out how many images are in the project file
@@ -188,11 +189,13 @@ public class LeftSidebar extends JPanel {
 
                             for (int i = 0; i < imgHistory.size(); i++) {
                                 BufferedImage img = imgHistory.get(i);
-                                //adding png to imgHistory and saving at an index (saving previous iterations)
+
+                                //convert images to png bytes and write them to the project file
                                 ByteArrayOutputStream imgByteOut = new ByteArrayOutputStream();
                                 ImageIO.write(img, "png", imgByteOut);
                                 byte[] imgBytes = imgByteOut.toByteArray();
 
+                                //write image size and image bytes
                                 dataOut.writeInt(imgBytes.length);
                                 dataOut.write(imgBytes);
                             }
@@ -273,42 +276,58 @@ public class LeftSidebar extends JPanel {
                 FileNameExtensionFilter loadProjs = new FileNameExtensionFilter("Project Files", "imgne");
                 chooseFiles.setFileFilter(loadProjs);
 
+                //clear current image history before loading a new project
                 imgHistory.clear();
 
                 int loading1 = chooseFiles.showOpenDialog(null);
                 if(loading1 == chooseFiles.APPROVE_OPTION){
                     try{
 
+                        //using DataInputStream to read the information from the selected project file so we can read image bytes (PNG Image)
                         DataInputStream dataIn = new DataInputStream(new FileInputStream(chooseFiles.getSelectedFile()));
 
+                        //couting amount of images in the project file itself
                         int counter = dataIn.readInt();
 
                         //read each image in the file
                         for(int i = 0; i < counter; i++){
 
+                            //reads image size of each saved image
                             int imgLength = dataIn.readInt();
+                            //creating a byte array to hold png image data
                             byte[] imgBytes = new byte[imgLength];
+                            //reads image bytes from file to the array
                             dataIn.readFully(imgBytes);
 
+                            //wrapping byte array into the stream so it can be read
                             ByteArrayInputStream imgByteIn = new ByteArrayInputStream(imgBytes);
+                            //convert png bytes to a buffered image
                             BufferedImage loadedImg = ImageIO.read(imgByteIn);
 
                             imgHistory.add(loadedImg);
                         }
-                        //close stream
+                        //close input stream
                         dataIn.close();
 
                         //Var created in order to access each index where an image is saved
                         //loading and displaying most recent image
                         if(!imgHistory.isEmpty()){
-                            imgHistoryIndex = imgHistory.size() - 1;
-                            fromImgHistory();
+                            //populate undo and redo stacks
+                            ImageScreen.loadImgHistory(imgHistory);
+
+                            //set current image to last generated when saving project
+                            BufferedImage lastImg = imgHistory.get(imgHistory.size() - 1);
+                            ImageScreen.currentImage = toBitMapImage(lastImg);
+                            ImageScreen.getInstance().redraw();
+
+                            //paint to ImageScreen
+                            ImageScreen.currentImageHeight = lastImg.getWidth();
+                            ImageScreen.currentImageHeight = lastImg.getHeight();
+                            ImageScreen.getInstance().revalidate();
+                            ImageScreen.getInstance().repaint();
                         }
 
-                        JOptionPane.showMessageDialog(null, "Project loaded successfully! (" + counter + " images loaded)\n" +
-                                "Current image set: " + (ImageScreen.currentImage != null) + "\n" +
-                                "Image dimensions: " + (ImageScreen.currentImage != null ?
-                                ImageScreen.currentImage.getWidth() + "x" + ImageScreen.currentImage.getHeight() : "N/A"));
+                        JOptionPane.showMessageDialog(null, "Project loaded successfully! ");
 
                     } catch(Exception e1){
                         JOptionPane.showMessageDialog(null, "Failed to load project " + e1.getMessage());
@@ -705,20 +724,12 @@ public class LeftSidebar extends JPanel {
         actionMap.put("undo", new AbstractAction() {
             @Override
             public void actionPerformed(ActionEvent e) {
-                if(imgHistoryIndex > 0) {
-                    imgHistoryIndex--;
-                    fromImgHistory();
-                }
                 ImageScreen.undo();
             }
         });
         actionMap.put("redo", new AbstractAction() {
             @Override
             public void actionPerformed(ActionEvent e) {
-                if(imgHistoryIndex < imgHistory.size() - 1) {
-                    imgHistoryIndex++;
-                    fromImgHistory();
-                }
                 ImageScreen.redo();
             }
         });
@@ -832,18 +843,4 @@ public class LeftSidebar extends JPanel {
         return buffimg;
     }
 
-    //Helper to set up an image from a projects imgHistory
-    //used for load project
-    public static void fromImgHistory(){
-
-        BufferedImage buffImg = imgHistory.get((imgHistoryIndex));
-        ImageScreen.currentImage = toBitMapImage(buffImg);
-        ImageScreen.currentImageWidth = buffImg.getWidth();
-        ImageScreen.currentImageHeight = buffImg.getHeight();
-
-        //redraw to the image screen
-        ImageScreen.redraw();
-        ImageScreen.getInstance().revalidate();
-        ImageScreen.getInstance().repaint();
-    }
 }
