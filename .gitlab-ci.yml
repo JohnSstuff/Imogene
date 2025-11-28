@@ -44,24 +44,15 @@ test:
 
 docker-build:
   stage: docker
-  # 1. Use Gradle as the base image so bootBuildImage works natively
   image: gradle:9.2.0-jdk25-graal
   services:
-    - name: docker:24-dind
+    - name: docker:dind
       alias: docker
   before_script:
-    # 3. Install Docker CLI (client only) manually since the Gradle image doesn't have it
-    - echo "Installing Docker CLI..."
-    - curl -fsSL https://download.docker.com/linux/static/stable/x86_64/docker-24.0.5.tgz -o docker.tgz
-    - tar xzvf docker.tgz
-    - mv docker/docker /usr/local/bin/
-    - rm -r docker docker.tgz
     - docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD $CI_REGISTRY
   script:
     - echo "Building Docker images for commit $CI_COMMIT_SHORT_SHA"
 
-    # 4. Run Gradle directly (No 'docker run' wrapper needed anymore)
-    # This automatically uses the DOCKER_HOST env var to talk to the service
     - gradle bootBuildImage
 
     # Build React Frontend using Dockerfile
