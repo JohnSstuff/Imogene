@@ -4,13 +4,13 @@ variables:
   GRADLE_USER_HOME: "$CI_PROJECT_DIR/.gradle"
   DOCKER_IMAGE: "$CI_REGISTRY_IMAGE:$CI_COMMIT_SHORT_SHA"
   DOCKER_DRIVER: overlay2
-  DOCKER_TLS_CERTDIR: ""
+  DOCKER_TLS_CERTDIR: "/certs"
   DOCKER_HOST: tcp://docker:2375
 
 stages:
+  - docker
   - build
   - test
-  - docker
   - release
 
 before_script:
@@ -47,8 +47,14 @@ docker-build:
   image: gradle:9.2.0-jdk25-graal
   services:
     - name: docker:dind
-      alias: docker
   before_script:
+    - apt-get update
+    - apt-get install -y apt-transport-https ca-certificates curl software-properties-common
+    - curl -fsSL https://download.docker.com/linux/ubuntu/gpg | apt-key add
+    - add-apt-repository "deb [arch=amd64] https://download.docker.com/linux/ubuntu $(lsb_release -cs) stable"
+    - apt-get update -y
+    - apt-get install -y docker-ce
+    - service docker start
     - docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD $CI_REGISTRY
   script:
     - echo "Building Docker images for commit $CI_COMMIT_SHORT_SHA"
