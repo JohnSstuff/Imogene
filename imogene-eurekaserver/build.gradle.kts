@@ -1,5 +1,4 @@
-import org.springframework.boot.gradle.tasks.bundling.BootBuildImage
-import java.util.Locale
+import java.util.*
 
 
 plugins {
@@ -25,7 +24,6 @@ dependencies {
     implementation("org.springframework.boot:spring-boot-starter-cache")
     implementation("com.github.ben-manes.caffeine:caffeine:3.2.3")
 }
-
 dependencyManagement {
     imports {
         mavenBom("org.springframework.cloud:spring-cloud-dependencies:${property("springCloudVersion")}")

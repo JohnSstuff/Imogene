@@ -1,11 +1,11 @@
 server:
   port: 8080
-logging:
-  level:
-    org.springframework.cloud.loadbalancer: TRACE
-    org.springframework.cloud.gateway: TRACE
-    reactor.netty.http.client: TRACE
-    org.springframework.cloud.gateway.filter.LoadBalancerServiceInstanceCookieFilter: TRACE
+#logging:
+ # level:
+  #  org.springframework.cloud.loadbalancer: TRACE
+  #  org.springframework.cloud.gateway: TRACE
+   # reactor.netty.http.client: TRACE
+   # org.springframework.cloud.gateway.filter.LoadBalancerServiceInstanceCookieFilter: TRACE
 spring:
   application:
     name: imogene-gateway

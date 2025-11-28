@@ -20,7 +20,7 @@ public class Application {
 
     public static Random rng = new Random();
 
-    static void main(String[] args) {
+    public static void main(String[] args) {
 
         // Set up fonts to be used in the GUI
         FontManager.configureFonts();

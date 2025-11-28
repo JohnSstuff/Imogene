@@ -3,6 +3,7 @@ package uk.ac.kent.imogenegenservice.controller;
 import jakarta.validation.Valid;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.bind.annotation.CrossOrigin;
 import uk.ac.kent.imogenegenservice.model.ImageRequest;
 import uk.ac.kent.imogenegenservice.model.FilterResponse;
 import uk.ac.kent.imogenegenservice.service.ImageFilterService;
