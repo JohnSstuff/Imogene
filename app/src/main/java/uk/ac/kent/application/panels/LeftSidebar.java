@@ -286,7 +286,7 @@ public class LeftSidebar extends JPanel {
                         //using DataInputStream to read the information from the selected project file so we can read image bytes (PNG Image)
                         DataInputStream dataIn = new DataInputStream(new FileInputStream(chooseFiles.getSelectedFile()));
 
-                        //couting amount of images in the project file itself
+                        //counting amount of images in the project file itself
                         int counter = dataIn.readInt();
 
                         //read each image in the file
