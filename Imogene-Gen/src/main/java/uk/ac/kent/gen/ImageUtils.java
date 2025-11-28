@@ -325,7 +325,7 @@ import java.util.Arrays;
     //    }
 
         /**
-         * Calculates the lightness of an rgb colour, scales from 0.0 to 1.0
+         * Calculates the lightness of a rgb colour, scales from 0.0 to 1.0
          *
          * @param r
          * @param g
@@ -338,8 +338,7 @@ import java.util.Arrays;
             double bd = b / 255.0;
             double max = Math.max(rd, Math.max(gd, bd));
             double min = Math.min(rd, Math.min(gd, bd));
-            double lightness = (max + min) / 2.0;
-            return lightness;
+            return (max + min) / 2.0;
         }
 
         public static double saturation(int r, int g, int b) {
@@ -614,12 +613,12 @@ import java.util.Arrays;
 
             for(int y = 0; y < rgb.length; y++) {
                 for(int x = 0; x < rgb[0].length; x++) {
-                    Double r = ((0.0 + rgb1[y][x][0]) * proportion1) + ((0.0 + rgb2[y][x][0])  * proportion2);
-                    Double g = ((0.0 + rgb1[y][x][1]) * proportion1) + ((0.0 + rgb2[y][x][1])  * proportion2);
-                    Double b = ((0.0 + rgb1[y][x][2]) * proportion1) + ((0.0 + rgb2[y][x][2])  * proportion2);
-                    rgb[y][x][0] = r.intValue();
-                    rgb[y][x][1] = g.intValue();
-                    rgb[y][x][2] = b.intValue();
+                    double r = ((0.0 + rgb1[y][x][0]) * proportion1) + ((0.0 + rgb2[y][x][0])  * proportion2);
+                    double g = ((0.0 + rgb1[y][x][1]) * proportion1) + ((0.0 + rgb2[y][x][1])  * proportion2);
+                    double b = ((0.0 + rgb1[y][x][2]) * proportion1) + ((0.0 + rgb2[y][x][2])  * proportion2);
+                    rgb[y][x][0] = (int) r;
+                    rgb[y][x][1] = (int) g;
+                    rgb[y][x][2] = (int) b;
                 }
             }
 

@@ -20,7 +20,6 @@ public class Util {
            }
            if(alreadyUsed) {
                i--;
-               continue;
            }
         }
         return indexes;

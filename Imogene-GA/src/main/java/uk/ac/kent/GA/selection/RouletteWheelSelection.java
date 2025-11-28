@@ -3,14 +3,12 @@ package uk.ac.kent.GA.selection;
 import uk.ac.kent.gen.IndividualImage;
 import uk.ac.kent.GA.utils.Util;
 
-import java.io.Serializable;
-
 
 /**
  * Roulette wheel selection is the most conventional selection
  * algorithm for GA. Each individual has a chance to be selected
  * proportional to their fitness.
- *
+ * <p>
  * When used with ranked option, the rank of the individual is
  * used instead of its fitness. For example, in a population of
  * 100, the fittest individual will have a rank of 100, second

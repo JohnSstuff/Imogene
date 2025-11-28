@@ -3,8 +3,6 @@ package uk.ac.kent.GA.mutation;
 import uk.ac.kent.gen.IndividualImage;
 import uk.ac.kent.gen.ImageUtils;
 
-import java.io.Serializable;
-
 
 /**
  * A simple mutation that just applies the smooth filter to the
@@ -21,7 +19,6 @@ public class SmoothMutation extends MutationFunction  {
     }
 
     protected IndividualImage mutationAttempt(IndividualImage image) {
-        IndividualImage smoothed = new IndividualImage(ImageUtils.smoothFilter(image.getImage()));
-        return smoothed;
+        return new IndividualImage(ImageUtils.smoothFilter(image.getImage()));
     }
 }

@@ -8,7 +8,6 @@ import uk.ac.kent.backend.BackendApplication;
 
 
 import java.io.IOException;
-import java.util.Arrays;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -98,9 +97,7 @@ class APITest {
         String invalidSessionId = "this-is-not-a-real-session-id";
 
         // Act & Assert: We expect an IOException because the server will return an error code (404)
-        Exception exception = assertThrows(IOException.class, () -> {
-            GAConnector.nextGA(invalidSessionId);
-        }, "Calling /ga/next with an invalid ID should throw an IOException.");
+        Exception exception = assertThrows(IOException.class, () -> GAConnector.nextGA(invalidSessionId), "Calling /ga/next with an invalid ID should throw an IOException.");
 
         // Further assert that the error message contains the expected status code
         assertTrue(exception.getMessage().contains("404"), "The error message for an invalid session should contain the status code 404.");
@@ -113,9 +110,7 @@ class APITest {
         String badParamsJson = "{\"height\":20, \"width\":20, \"populationSize\":50, \"fitnessFunction\":\"NonExistentFunction\"}";
 
         // Act & Assert: Expect an exception when trying to start a session with bad data
-        Exception exception = assertThrows(IOException.class, () -> {
-            GAConnector.startGA(badParamsJson);
-        }, "Calling /ga/start with invalid parameters should throw an IOException.");
+        Exception exception = assertThrows(IOException.class, () -> GAConnector.startGA(badParamsJson), "Calling /ga/start with invalid parameters should throw an IOException.");
 
         // The server should respond with a 4xx or 5xx error code
         String message = exception.getMessage().toLowerCase();

@@ -20,8 +20,6 @@ import uk.ac.kent.utils.ImageRW;
 
 import javax.swing.*;
 import java.awt.*;
-import java.awt.event.ActionEvent;
-import java.awt.event.ActionListener;
 import java.io.IOException;
 
 public class GAParametersPanel extends JPanel {
@@ -133,127 +131,121 @@ public class GAParametersPanel extends JPanel {
         };
 
         // Make changes to the visibility of additional fitness function parameter fields depending on which function is selected
-        cmbFitnessFunction.addActionListener(new ActionListener() {
-            @Override
-            public void actionPerformed(ActionEvent e) {
+        cmbFitnessFunction.addActionListener(e -> {
 
-                // Checkerboard fitness function does not require extra parameters
-                if(cmbFitnessFunction.getSelectedItem().toString().equals(FITNESS_FUNCTION_CHECKERBOARD)) {
-                    for(JPanel optionalFitnessFunctionPanel : optionalFitnessFunctionPanels) {
-                        optionalFitnessFunctionPanel.setVisible(false);
-                    }
+            // Checkerboard fitness function does not require extra parameters
+            if(cmbFitnessFunction.getSelectedItem().toString().equals(FITNESS_FUNCTION_CHECKERBOARD)) {
+                for(JPanel optionalFitnessFunctionPanel : optionalFitnessFunctionPanels) {
+                    optionalFitnessFunctionPanel.setVisible(false);
                 }
+            }
 
-                // Simple image likeness fitness requires target image path
-                else if(cmbFitnessFunction.getSelectedItem().toString().equals("Simple image likeness")) {
-                    for(JPanel optionalFitnessFunctionPanel : optionalFitnessFunctionPanels) {
-                        optionalFitnessFunctionPanel.setVisible(false);
-                    }
-                    pnlFitnessFunctionImagePath.setVisible(true);
+            // Simple image likeness fitness requires target image path
+            else if(cmbFitnessFunction.getSelectedItem().toString().equals("Simple image likeness")) {
+                for(JPanel optionalFitnessFunctionPanel : optionalFitnessFunctionPanels) {
+                    optionalFitnessFunctionPanel.setVisible(false);
                 }
+                pnlFitnessFunctionImagePath.setVisible(true);
+            }
 
-                // Strong image likeness fitness requires target image path
-                else if(cmbFitnessFunction.getSelectedItem().toString().equals("Strong image likeness")) {
-                    for(JPanel optionalFitnessFunctionPanel : optionalFitnessFunctionPanels) {
-                        optionalFitnessFunctionPanel.setVisible(false);
-                    }
-                    pnlFitnessFunctionImagePath.setVisible(true);
+            // Strong image likeness fitness requires target image path
+            else if(cmbFitnessFunction.getSelectedItem().toString().equals("Strong image likeness")) {
+                for(JPanel optionalFitnessFunctionPanel : optionalFitnessFunctionPanels) {
+                    optionalFitnessFunctionPanel.setVisible(false);
                 }
+                pnlFitnessFunctionImagePath.setVisible(true);
+            }
 
-                // Hue-based image likeness fitness requires target image path
-                else if(cmbFitnessFunction.getSelectedItem().toString().equals("Hue-only image likeness")) {
-                    for(JPanel optionalFitnessFunctionPanel : optionalFitnessFunctionPanels) {
-                        optionalFitnessFunctionPanel.setVisible(false);
-                    }
-                    pnlFitnessFunctionImagePath.setVisible(true);
+            // Hue-based image likeness fitness requires target image path
+            else if(cmbFitnessFunction.getSelectedItem().toString().equals("Hue-only image likeness")) {
+                for(JPanel optionalFitnessFunctionPanel : optionalFitnessFunctionPanels) {
+                    optionalFitnessFunctionPanel.setVisible(false);
                 }
+                pnlFitnessFunctionImagePath.setVisible(true);
+            }
 
-                // Lightness-based image likeness fitness requires target image path
-                else if(cmbFitnessFunction.getSelectedItem().toString().equals("Lightness-only image likeness")) {
-                    for(JPanel optionalFitnessFunctionPanel : optionalFitnessFunctionPanels) {
-                        optionalFitnessFunctionPanel.setVisible(false);
-                    }
-                    pnlFitnessFunctionImagePath.setVisible(true);
+            // Lightness-based image likeness fitness requires target image path
+            else if(cmbFitnessFunction.getSelectedItem().toString().equals("Lightness-only image likeness")) {
+                for(JPanel optionalFitnessFunctionPanel : optionalFitnessFunctionPanels) {
+                    optionalFitnessFunctionPanel.setVisible(false);
                 }
-                else if(cmbFitnessFunction.getSelectedItem().toString().equals(FITNESS_FUNCTION_IMAGE_LIKENESS_SIMPLE)) {
-                    for(JPanel optionalFitnessFunctionPanel : optionalFitnessFunctionPanels) {
-                        optionalFitnessFunctionPanel.setVisible(false);
-                    }
-                    pnlFitnessFunctionImagePath.setVisible(true);
+                pnlFitnessFunctionImagePath.setVisible(true);
+            }
+            else if(cmbFitnessFunction.getSelectedItem().toString().equals(FITNESS_FUNCTION_IMAGE_LIKENESS_SIMPLE)) {
+                for(JPanel optionalFitnessFunctionPanel : optionalFitnessFunctionPanels) {
+                    optionalFitnessFunctionPanel.setVisible(false);
                 }
+                pnlFitnessFunctionImagePath.setVisible(true);
+            }
 
-                // Strong image likeness fitness requires target image path
-                else if(cmbFitnessFunction.getSelectedItem().toString().equals(FITNESS_FUNCTION_IMAGE_LIKENESS_STRONG)) {
-                    for(JPanel optionalFitnessFunctionPanel : optionalFitnessFunctionPanels) {
-                        optionalFitnessFunctionPanel.setVisible(false);
-                    }
-                    pnlFitnessFunctionImagePath.setVisible(true);
+            // Strong image likeness fitness requires target image path
+            else if(cmbFitnessFunction.getSelectedItem().toString().equals(FITNESS_FUNCTION_IMAGE_LIKENESS_STRONG)) {
+                for(JPanel optionalFitnessFunctionPanel : optionalFitnessFunctionPanels) {
+                    optionalFitnessFunctionPanel.setVisible(false);
                 }
+                pnlFitnessFunctionImagePath.setVisible(true);
+            }
 
-                // Hue-based image likeness fitness requires target image path
-                else if(cmbFitnessFunction.getSelectedItem().toString().equals(FITNESS_FUNCTION_IMAGE_LIKENESS_HUE)) {
-                    for(JPanel optionalFitnessFunctionPanel : optionalFitnessFunctionPanels) {
-                        optionalFitnessFunctionPanel.setVisible(false);
-                    }
-                    pnlFitnessFunctionImagePath.setVisible(true);
+            // Hue-based image likeness fitness requires target image path
+            else if(cmbFitnessFunction.getSelectedItem().toString().equals(FITNESS_FUNCTION_IMAGE_LIKENESS_HUE)) {
+                for(JPanel optionalFitnessFunctionPanel : optionalFitnessFunctionPanels) {
+                    optionalFitnessFunctionPanel.setVisible(false);
                 }
+                pnlFitnessFunctionImagePath.setVisible(true);
+            }
 
-                // Lightness-based image likeness fitness requires target image path
-                else if(cmbFitnessFunction.getSelectedItem().toString().equals(FITNESS_FUNCTION_IMAGE_LIKENESS_LIGHTNESS)) {
-                    for(JPanel optionalFitnessFunctionPanel : optionalFitnessFunctionPanels) {
-                        optionalFitnessFunctionPanel.setVisible(false);
-                    }
-                    pnlFitnessFunctionImagePath.setVisible(true);
+            // Lightness-based image likeness fitness requires target image path
+            else if(cmbFitnessFunction.getSelectedItem().toString().equals(FITNESS_FUNCTION_IMAGE_LIKENESS_LIGHTNESS)) {
+                for(JPanel optionalFitnessFunctionPanel : optionalFitnessFunctionPanels) {
+                    optionalFitnessFunctionPanel.setVisible(false);
                 }
+                pnlFitnessFunctionImagePath.setVisible(true);
             }
         });
 
         JButton btnBeginGA = new JButton("Begin GA");
-        btnBeginGA.addActionListener(new ActionListener() {
-            @Override
-            public void actionPerformed(ActionEvent e) {
-                int populationSize = Integer.parseInt(txtPopulationSize.getText());
-                int elite = Integer.parseInt(txtElite.getText());
-                int regeneration = Integer.parseInt(txtReGeneration.getText());
-                String generationFunctionOption = cmbGenerationFunction.getSelectedItem().toString();
-                String fitnessFunctionOption = cmbFitnessFunction.getSelectedItem().toString();
-                String selectionFunctionOption = cmbSelectionFunction.getSelectedItem().toString();
-                String crossoverFunctionOption = cmbCrossoverFunction.getSelectedItem().toString();
-                String mutationFunctionOption = cmbMutationFunction.getSelectedItem().toString();
+        btnBeginGA.addActionListener(e -> {
+            int populationSize = Integer.parseInt(txtPopulationSize.getText());
+            int elite = Integer.parseInt(txtElite.getText());
+            int regeneration = Integer.parseInt(txtReGeneration.getText());
+            String generationFunctionOption = cmbGenerationFunction.getSelectedItem().toString();
+            String fitnessFunctionOption = cmbFitnessFunction.getSelectedItem().toString();
+            String selectionFunctionOption = cmbSelectionFunction.getSelectedItem().toString();
+            String crossoverFunctionOption = cmbCrossoverFunction.getSelectedItem().toString();
+            String mutationFunctionOption = cmbMutationFunction.getSelectedItem().toString();
 
-                GenerationFunction generationFunction = createGenerationFunction(generationFunctionOption, null);
+            GenerationFunction generationFunction = createGenerationFunction(generationFunctionOption, null);
 
-                String[] fitnessFunctionParameters = new String[] {
-                        txtFitnessFunctionImagePath.getText()
-                };
-                FitnessFunction fitnessFunction = createFitnessFunction(fitnessFunctionOption, fitnessFunctionParameters);
+            String[] fitnessFunctionParameters = new String[] {
+                    txtFitnessFunctionImagePath.getText()
+            };
+            FitnessFunction fitnessFunction = createFitnessFunction(fitnessFunctionOption, fitnessFunctionParameters);
 
-                SelectionFunction selectionFunction = createSelectionFunction(selectionFunctionOption, null);
-                // TODO: add parameters for selection functions, allow them to be ranked, allow tournament selection parametrisation
+            SelectionFunction selectionFunction = createSelectionFunction(selectionFunctionOption, null);
+            // TODO: add parameters for selection functions, allow them to be ranked, allow tournament selection parametrisation
 
-                CrossoverFunction crossoverFunction = createCrossoverFunction(crossoverFunctionOption, null, new Object[] {fitnessFunction});
+            CrossoverFunction crossoverFunction = createCrossoverFunction(crossoverFunctionOption, null, new Object[] {fitnessFunction});
 
-                MutationFunction mutationFunction = createMutationFunction(mutationFunctionOption, null, new Object[] {fitnessFunction});
+            MutationFunction mutationFunction = createMutationFunction(mutationFunctionOption, null, new Object[] {fitnessFunction});
 
-                FitnessAdjustment fitnessAdjustment = new NormalisationAdjustment();
+            FitnessAdjustment fitnessAdjustment = new NormalisationAdjustment();
 
-                ImageScreen.currentGA = new GeneticAlgorithm(
-                        ImageScreen.currentImageHeight,
-                        ImageScreen.currentImageWidth,
-                        populationSize,
-                        elite,
-                        0,
-                        regeneration,
-                        generationFunction,
-                        fitnessFunction,
-                        selectionFunction,
-                        crossoverFunction,
-                        mutationFunction,
-                        fitnessAdjustment
-                );
+            ImageScreen.currentGA = new GeneticAlgorithm(
+                    ImageScreen.currentImageHeight,
+                    ImageScreen.currentImageWidth,
+                    populationSize,
+                    elite,
+                    0,
+                    regeneration,
+                    generationFunction,
+                    fitnessFunction,
+                    selectionFunction,
+                    crossoverFunction,
+                    mutationFunction,
+                    fitnessAdjustment
+            );
 
-                RightSidebar.layout.show(RightSidebar.getInstance(), "GA Generations");
-            }
+            RightSidebar.layout.show(RightSidebar.getInstance(), "GA Generations");
         });
 
         add(lblPopulationSize);
@@ -317,85 +309,77 @@ public class GAParametersPanel extends JPanel {
 
     private GenerationFunction createGenerationFunction(String functionName, String[] parameters) {
         if(functionName.equals(GENERATION_FUNCTION_RANDOM_PIXELS)) {
-            GenerationFunction generationFunction = new RandomBitmapGeneration();
-            return generationFunction;
+            return new RandomBitmapGeneration();
         }
         if(functionName.equals(GENERATION_FUNCTION_RANDOM_COLOUR)) {
-            GenerationFunction generationFunction = new RandomColorGeneration();
-            return generationFunction;
-        }
-        if(functionName.equals(GENERATION_FUNCTION_RANDOM_COLOUR)) {
-            GenerationFunction generationFunction = new RandomColorGeneration();
-            return generationFunction;
+            return new RandomColorGeneration();
         }
         System.out.println("Function not found: " + functionName); // TODO: maybe replace with an exception
         return null;
     }
 
     private FitnessFunction createFitnessFunction(String functionName, String[] parameters) {
-        if(functionName.equals(FITNESS_FUNCTION_CHECKERBOARD)) {
-            FitnessFunction fitnessFunction = new CheckerboardFitness();
-            return fitnessFunction;
-        }
-        if(functionName.equals(FITNESS_FUNCTION_IMAGE_LIKENESS_SIMPLE)) {
-            String targetImagePath = parameters[0];
-            try {
-                BitMapImage image = ImageRW.readImage(targetImagePath);
-                FitnessFunction fitnessFunction = new ImageLikenessFitness(image, ImageScreen.currentImageHeight, ImageScreen.currentImageWidth, false);
-                return fitnessFunction;
-            } catch (IOException e) {
-                throw new RuntimeException(e);
+        switch (functionName) {
+            case FITNESS_FUNCTION_CHECKERBOARD -> {
+                return new CheckerboardFitness();
             }
-        }
-        if(functionName.equals(FITNESS_FUNCTION_IMAGE_LIKENESS_STRONG)) { // TODO: cleanup
-            String targetImagePath = parameters[0];
-            try {
-                BitMapImage image = ImageRW.readImage(targetImagePath);
-                FitnessFunction fitnessFunction1 = new CheckerboardFitness();
-                //FitnessFunction fitnessFunction2 = new CheckerboardFitness();
-                FitnessFunction fitnessFunction3 = new CheckerboardFitness();
-                FitnessFunction fitnessFunction4 = new CheckerboardFitness();
-                FitnessFunction fitnessFunction5 = new CheckerboardFitness();
+            case FITNESS_FUNCTION_IMAGE_LIKENESS_SIMPLE -> {
+                String targetImagePath = parameters[0];
                 try {
-                    fitnessFunction1 = new HueLikenessFitness(image, ImageScreen.currentImageHeight, ImageScreen.currentImageWidth);
-                    //fitnessFunction2 = new SaturationLikenessFitness(image, ImageScreen.currentImageHeight, ImageScreen.currentImageWidth);
-                    fitnessFunction3 = new LightnessLikenessFitness(image, ImageScreen.currentImageHeight, ImageScreen.currentImageWidth);
-                    fitnessFunction4 = new ImageLikenessFitness(image, ImageScreen.currentImageHeight, ImageScreen.currentImageWidth, true);
-                    fitnessFunction5 = new ImageLikenessFitness(image, ImageScreen.currentImageHeight, ImageScreen.currentImageWidth, false);
-                } catch(Exception exception) {
-                    exception.printStackTrace();
-                    System.exit(0);
+                    BitMapImage image = ImageRW.readImage(targetImagePath);
+                    return new ImageLikenessFitness(image, ImageScreen.currentImageHeight, ImageScreen.currentImageWidth, false);
+                } catch (IOException e) {
+                    throw new RuntimeException(e);
                 }
-                EnsembleFitnessFunction fitnessFunction = new EnsembleFitnessFunction();
-                fitnessFunction.addFunction(fitnessFunction1, 0.5);
-                //fitnessFunction.addFunction(fitnessFunction2, 1.0);
-                fitnessFunction.addFunction(fitnessFunction3, 0.5);
-                fitnessFunction.addFunction(fitnessFunction4, 1.5);
-                fitnessFunction.addFunction(fitnessFunction5, 1.5);
-                fitnessFunction.makeNormalised(ImageScreen.currentImageHeight, ImageScreen.currentImageWidth);
-                return fitnessFunction;
-            } catch (IOException e) {
-                throw new RuntimeException(e);
             }
-        }
-        if(functionName.equals(FITNESS_FUNCTION_IMAGE_LIKENESS_HUE)) {
-            String targetImagePath = parameters[0];
-            try {
-                BitMapImage image = ImageRW.readImage(targetImagePath);
-                FitnessFunction fitnessFunction = new HueLikenessFitness(image, ImageScreen.currentImageHeight, ImageScreen.currentImageWidth);
-                return fitnessFunction;
-            } catch (IOException e) {
-                throw new RuntimeException(e);
+            case FITNESS_FUNCTION_IMAGE_LIKENESS_STRONG -> { // TODO: cleanup
+                String targetImagePath = parameters[0];
+                try {
+                    BitMapImage image = ImageRW.readImage(targetImagePath);
+                    FitnessFunction fitnessFunction1 = new CheckerboardFitness();
+                    //FitnessFunction fitnessFunction2 = new CheckerboardFitness();
+                    FitnessFunction fitnessFunction3 = new CheckerboardFitness();
+                    FitnessFunction fitnessFunction4 = new CheckerboardFitness();
+                    FitnessFunction fitnessFunction5 = new CheckerboardFitness();
+                    try {
+                        fitnessFunction1 = new HueLikenessFitness(image, ImageScreen.currentImageHeight, ImageScreen.currentImageWidth);
+                        //fitnessFunction2 = new SaturationLikenessFitness(image, ImageScreen.currentImageHeight, ImageScreen.currentImageWidth);
+                        fitnessFunction3 = new LightnessLikenessFitness(image, ImageScreen.currentImageHeight, ImageScreen.currentImageWidth);
+                        fitnessFunction4 = new ImageLikenessFitness(image, ImageScreen.currentImageHeight, ImageScreen.currentImageWidth, true);
+                        fitnessFunction5 = new ImageLikenessFitness(image, ImageScreen.currentImageHeight, ImageScreen.currentImageWidth, false);
+                    } catch (Exception exception) {
+                        exception.printStackTrace();
+                        System.exit(0);
+                    }
+                    EnsembleFitnessFunction fitnessFunction = new EnsembleFitnessFunction();
+                    fitnessFunction.addFunction(fitnessFunction1, 0.5);
+                    //fitnessFunction.addFunction(fitnessFunction2, 1.0);
+                    fitnessFunction.addFunction(fitnessFunction3, 0.5);
+                    fitnessFunction.addFunction(fitnessFunction4, 1.5);
+                    fitnessFunction.addFunction(fitnessFunction5, 1.5);
+                    fitnessFunction.makeNormalised(ImageScreen.currentImageHeight, ImageScreen.currentImageWidth);
+                    return fitnessFunction;
+                } catch (IOException e) {
+                    throw new RuntimeException(e);
+                }
             }
-        }
-        if(functionName.equals(FITNESS_FUNCTION_IMAGE_LIKENESS_LIGHTNESS)) {
-            String targetImagePath = parameters[0];
-            try {
-                BitMapImage image = ImageRW.readImage(targetImagePath);
-                FitnessFunction fitnessFunction = new LightnessLikenessFitness(image, ImageScreen.currentImageHeight, ImageScreen.currentImageWidth);
-                return fitnessFunction;
-            } catch (IOException e) {
-                throw new RuntimeException(e);
+            case FITNESS_FUNCTION_IMAGE_LIKENESS_HUE -> {
+                String targetImagePath = parameters[0];
+                try {
+                    BitMapImage image = ImageRW.readImage(targetImagePath);
+                    return new HueLikenessFitness(image, ImageScreen.currentImageHeight, ImageScreen.currentImageWidth);
+                } catch (IOException e) {
+                    throw new RuntimeException(e);
+                }
+            }
+            case FITNESS_FUNCTION_IMAGE_LIKENESS_LIGHTNESS -> {
+                String targetImagePath = parameters[0];
+                try {
+                    BitMapImage image = ImageRW.readImage(targetImagePath);
+                    return new LightnessLikenessFitness(image, ImageScreen.currentImageHeight, ImageScreen.currentImageWidth);
+                } catch (IOException e) {
+                    throw new RuntimeException(e);
+                }
             }
         }
         System.out.println("Function not found: " + functionName); // TODO: maybe replace with an exception
@@ -409,63 +393,65 @@ public class GAParametersPanel extends JPanel {
             return selectionFunction;
         }
         if(functionName.equals(SELECTION_FUNCTION_TOURNAMENT)) {
-            SelectionFunction selectionFunction = new TournamentSelection(5); // TODO: introduce parametrisation here
-            return selectionFunction;
+            // TODO: introduce parametrisation here
+            return new TournamentSelection(5);
         }
         System.out.println("Function not found: " + functionName); // TODO: maybe replace with an exception
         return null;
     }
 
     public CrossoverFunction createCrossoverFunction(String functionName, String[] parameters, Object[] refs) {
-        if(functionName.equals(CROSSOVER_FUNCTION_PIXELWISE_RGB)) {
-            CrossoverFunction crossoverFunction = new PixelwiseRGBCrossover();
-            return crossoverFunction;
-        }
-        if(functionName.equals(CROSSOVER_FUNCTION_PIXELWISE_HSL)) {
-            CrossoverFunction crossoverFunction = new PixelwiseHSLCrossover();
-            return crossoverFunction;
-        }
-        if(functionName.equals(CROSSOVER_FUNCTION_PIXELWISE_STRONG)) {
-            FitnessFunction fitnessFunction = (FitnessFunction) refs[0];
-            CrossoverFunction crossOverFunction1 = new PixelwiseRGBCrossover();
-            crossOverFunction1.makeWeighted();
-            crossOverFunction1.makeGreedy(3, fitnessFunction);
-            CrossoverFunction crossOverFunction2 = new BlendCrossover();
-            crossOverFunction2.makeWeighted();
-            EnsembleCrossoverFunction crossoverFunction = new EnsembleCrossoverFunction();
-            crossoverFunction.addFunction(crossOverFunction1, 1.0);
-            crossoverFunction.addFunction(crossOverFunction2, 0.01);
-            return crossoverFunction;
+        switch (functionName) {
+            case CROSSOVER_FUNCTION_PIXELWISE_RGB -> {
+                return new PixelwiseRGBCrossover();
+            }
+            case CROSSOVER_FUNCTION_PIXELWISE_HSL -> {
+                return new PixelwiseHSLCrossover();
+            }
+            case CROSSOVER_FUNCTION_PIXELWISE_STRONG -> {
+                FitnessFunction fitnessFunction = (FitnessFunction) refs[0];
+                CrossoverFunction crossOverFunction1 = new PixelwiseRGBCrossover();
+                crossOverFunction1.makeWeighted();
+                crossOverFunction1.makeGreedy(3, fitnessFunction);
+                CrossoverFunction crossOverFunction2 = new BlendCrossover();
+                crossOverFunction2.makeWeighted();
+                EnsembleCrossoverFunction crossoverFunction = new EnsembleCrossoverFunction();
+                crossoverFunction.addFunction(crossOverFunction1, 1.0);
+                crossoverFunction.addFunction(crossOverFunction2, 0.01);
+                return crossoverFunction;
+            }
         }
         System.out.println("Function not found: " + functionName); // TODO: maybe replace with an exception
         return null;
     }
 
     public MutationFunction createMutationFunction(String functionName, String[] parameters, Object[] refs) {
-        if(functionName.equals(MUTATION_FUNCTION_RANDOM_PIXELS_RANDOMIZATION)) {
-            MutationFunction mutationFunction = new RandomPixelsMutation(ImageScreen.currentImageHeight, ImageScreen.currentImageWidth); // TODO: why does this constructor require dimensions anyway?
-            return mutationFunction;
-        }
-        if(functionName.equals(MUTATION_FUNCTION_RANDOM_PIXELS_ADJUSTMENT)) {
-            MutationFunction mutationFunction = new RandomPixelAdjustmentsMutation(0.3, 0.1, 5);
-            return mutationFunction;
-        }
-        if(functionName.equals(MUTATION_FUNCTION_STRONG)) {
-            FitnessFunction fitnessFunction = (FitnessFunction) refs[0];
-            EnsembleMutation mutationFunction = new EnsembleMutation(1.0);
-            MutationFunction mutationFunction1 = new RandomPixelAdjustmentsMutation(1.0, 0.1, 3);
-            MutationFunction mutationFunction2 = new SmoothMutation(1.0);
-            MutationFunction mutationFunction3 = new RandomPixelsMutation(1.0, 0.1);
-            mutationFunction1.makeGreedy(5, fitnessFunction);
-            mutationFunction1.makeNoHarm(fitnessFunction);
-            mutationFunction2.makeNoHarm(fitnessFunction);
-            mutationFunction3.makeGreedy(5, fitnessFunction);
-            mutationFunction3.makeNoHarm(fitnessFunction);
-            mutationFunction.addFunction(mutationFunction1, 1.0);
-            mutationFunction.addFunction(mutationFunction2, 1.0);
-            mutationFunction.addFunction(mutationFunction3, 1.0);
-            mutationFunction.makeNoHarm(fitnessFunction);
-            return mutationFunction;
+        switch (functionName) {
+            case MUTATION_FUNCTION_RANDOM_PIXELS_RANDOMIZATION -> {
+                // TODO: why does this constructor require dimensions anyway?
+
+                return new RandomPixelsMutation(ImageScreen.currentImageHeight, ImageScreen.currentImageWidth);
+            }
+            case MUTATION_FUNCTION_RANDOM_PIXELS_ADJUSTMENT -> {
+                return new RandomPixelAdjustmentsMutation(0.3, 0.1, 5);
+            }
+            case MUTATION_FUNCTION_STRONG -> {
+                FitnessFunction fitnessFunction = (FitnessFunction) refs[0];
+                EnsembleMutation mutationFunction = new EnsembleMutation(1.0);
+                MutationFunction mutationFunction1 = new RandomPixelAdjustmentsMutation(1.0, 0.1, 3);
+                MutationFunction mutationFunction2 = new SmoothMutation(1.0);
+                MutationFunction mutationFunction3 = new RandomPixelsMutation(1.0, 0.1);
+                mutationFunction1.makeGreedy(5, fitnessFunction);
+                mutationFunction1.makeNoHarm(fitnessFunction);
+                mutationFunction2.makeNoHarm(fitnessFunction);
+                mutationFunction3.makeGreedy(5, fitnessFunction);
+                mutationFunction3.makeNoHarm(fitnessFunction);
+                mutationFunction.addFunction(mutationFunction1, 1.0);
+                mutationFunction.addFunction(mutationFunction2, 1.0);
+                mutationFunction.addFunction(mutationFunction3, 1.0);
+                mutationFunction.makeNoHarm(fitnessFunction);
+                return mutationFunction;
+            }
         }
         System.out.println("Function not found: " + functionName); // TODO: maybe replace with an exception
         return null;

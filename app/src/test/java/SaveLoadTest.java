@@ -1,9 +1,7 @@
 
 import org.junit.jupiter.api.*;
-import uk.ac.kent.application.panels.ImageScreen;
 
 import javax.swing.*;
-import java.awt.*;
 import java.awt.image.BufferedImage;
 import java.io.*;
 import java.util.ArrayList;
@@ -83,9 +81,8 @@ public class SaveLoadTest {
         assertNotNull(loaded);
 
         //convert BufferedImage to BitMapImage (opposite of earlier)
-        BitMapImage bmi = toBitMapImage(loaded);
         //storing on ImageScreen
-        ImageScreen.currentImage = bmi;
+        ImageScreen.currentImage = toBitMapImage(loaded);
 
         //verifying image dimensions
         assertEquals(10, ImageScreen.currentImage.getWidth());
@@ -194,7 +191,7 @@ public class SaveLoadTest {
     }
 
     // Mock screen to test images
-    class ImageScreen {
+    static class ImageScreen {
         public static BitMapImage currentImage;
     }
 

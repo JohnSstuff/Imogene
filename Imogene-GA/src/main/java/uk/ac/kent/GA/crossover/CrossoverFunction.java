@@ -3,8 +3,6 @@ package uk.ac.kent.GA.crossover;
 import uk.ac.kent.gen.IndividualImage;
 import uk.ac.kent.GA.fitness.FitnessFunction;
 
-import java.io.Serializable;
-
 /**
  * Crossover functions are used to combine two individuals in
  * a genetic algorithm to produce a new individual, like a

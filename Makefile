@@ -7,7 +7,7 @@ EUREKA_PROJECT = imogene-eurekaserver
 GATEWAY_PROJECT = imogene-gateway
 
 # Deployment & Environment Files
-K8S_MANIFEST = kubernetes-manifest.yaml
+K8S_MANIFEST = kubernetes.yaml
 DOCKER_COMPOSE_FILE = docker-compose.yml
 
 #---------------------------------------------------

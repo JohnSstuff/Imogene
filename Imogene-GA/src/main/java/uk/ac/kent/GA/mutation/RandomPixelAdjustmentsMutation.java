@@ -4,19 +4,17 @@ import uk.ac.kent.gen.IndividualImage;
 import uk.ac.kent.gen.BitMapImage;
 import uk.ac.kent.GA.utils.Util;
 
-import java.io.Serializable;
-
 /**
  * A mutation function that slightly adjusts the colours of random pixels.
- *
+ * <p>
  * Two additional parameters are required:
  * - The probability for each pixel to be altered
  * - The maximum ammount by which the colours will be altered
- *
+ * <p>
  * For example, if the probability is 0.1 and max adjustment is 5, then
  * around 10% of the pixels of the image will have their rgb values changed
  * by up to 5 points, out of 255, in either positive or negative direction.
- *
+ * <p>
  * This mutation function can be used to provide smooth changes to images
  * without completely overriding values of pixels with new colours.
  *

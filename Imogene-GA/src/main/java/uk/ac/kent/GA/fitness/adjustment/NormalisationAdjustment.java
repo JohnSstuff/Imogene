@@ -2,14 +2,12 @@ package uk.ac.kent.GA.fitness.adjustment;
 
 import uk.ac.kent.gen.IndividualImage;
 
-import java.io.Serializable;
-
 /**
  * A simple fitness normalisation adjustment that projects the fitness values onto
  * the (0; 1] range. It completely disregards the magnitude of the raw fitness values
  * by subtracting the lowest fitness value in the population from each individual,
  * then divides each fitness value by the range between the max and min fitness.
- *
+ * <p>
  * As a result, all fitness values lie on the range between 0.0 and 1.0, with the
  * most fit individual having the value of 1.0.
  *

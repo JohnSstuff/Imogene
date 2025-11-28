@@ -4,7 +4,6 @@ import uk.ac.kent.gen.IndividualImage;
 import uk.ac.kent.GA.utils.Util;
 
 
-import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
@@ -13,12 +12,12 @@ import java.util.List;
  * Tournament selection is a conventional selection technique that
  * tends to be less biased towards very high fitness values, thus
  * potentially preventing early overfitting.
- *
+ * <p>
  * This one can be instantiated as either a deterministic tournament,
  * where the fittest individual always wins the tournament, or as a
  * probabilistic tournament, where the probability of individual
  * winning is correlated with their rank in the tournament.
- *
+ * <p>
  * Ranked option does not impact this selection method as it already
  * only uses the ranks of the individuals for selection.
  *

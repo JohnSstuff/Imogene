@@ -3,13 +3,11 @@ package uk.ac.kent.GA.crossover;
 import uk.ac.kent.gen.BitMapImage;
 import uk.ac.kent.gen.IndividualImage;
 
-import java.io.Serializable;
-
 
 /**
  * A crossover function that blends the two images together by
  * averaging the values of their corresponding pixel colours.
- *
+ * <p>
  * Unweighted version just uses the mean of each colour component
  * and the weighted version skews the mean towards the values of
  * the more fit individuals.

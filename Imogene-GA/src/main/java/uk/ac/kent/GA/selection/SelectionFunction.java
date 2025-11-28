@@ -2,11 +2,9 @@ package uk.ac.kent.GA.selection;
 
 import uk.ac.kent.gen.IndividualImage;
 
-import java.io.Serializable;
-
 /**
  * Selection functions are used to select parents from a population.
- *
+ * <p>
  * A ranked option is available that uses the rank of an individual
  * instead of its fitness value. This can prevent stagnation when
  * most individuals in the population have very similar high fitness.

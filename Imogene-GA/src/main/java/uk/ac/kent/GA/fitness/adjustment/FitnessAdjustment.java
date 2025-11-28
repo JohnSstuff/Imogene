@@ -2,11 +2,9 @@ package uk.ac.kent.GA.fitness.adjustment;
 
 import uk.ac.kent.gen.IndividualImage;
 
-import java.io.Serializable;
-
 /**
  * An abstract class for population-level fitness adjustments.
- *
+ * <p>
  * Fitness adjustments may be used to create or compensate for certain fitness imbalances.
  * Fitness imbalances can occur when the whole population is very close to the hypothetical
  * maximum fitness, when the population is generated using a mix of multiple different

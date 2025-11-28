@@ -2,8 +2,6 @@ package uk.ac.kent.application.panels;
 
 import javax.swing.*;
 import java.awt.*;
-import java.awt.event.ActionEvent;
-import java.awt.event.ActionListener;
 
 public class ModeScreen extends JPanel {
 
@@ -18,19 +16,9 @@ public class ModeScreen extends JPanel {
         super(new GridBagLayout());
         JButton btnLocal = new JButton("Run locally");
         JButton btnRemote = new JButton("Run remotely");
-        btnLocal.addActionListener(new ActionListener() {
-            @Override
-            public void actionPerformed(ActionEvent e) {
-                ApplicationWindow.layout.show(ApplicationWindow.cards, "Image");
-            }
-        });
+        btnLocal.addActionListener(e -> ApplicationWindow.layout.show(ApplicationWindow.cards, "Image"));
 
-        btnRemote.addActionListener(new ActionListener() {
-            @Override
-            public void actionPerformed(ActionEvent e) {
-                ApplicationWindow.layout.show(ApplicationWindow.cards, "Connection");
-            }
-        });
+        btnRemote.addActionListener(e -> ApplicationWindow.layout.show(ApplicationWindow.cards, "Connection"));
 
         Dimension buttonSize = new Dimension(300, 80);
         btnLocal.setPreferredSize(buttonSize);

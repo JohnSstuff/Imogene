@@ -2,8 +2,6 @@ package uk.ac.kent.GA.fitness;
 
 import uk.ac.kent.gen.IndividualImage;
 
-import java.io.Serializable;
-
 /**
  * A fitness function that rewards images that have high colour differences between adjacent pixels
  */

@@ -1,8 +1,6 @@
 package uk.ac.kent.gen;
 
 
-import java.io.Serializable;
-
 public class IndividualImage {
 
     private BitMapImage image;
