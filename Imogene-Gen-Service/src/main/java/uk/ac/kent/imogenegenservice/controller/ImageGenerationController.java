@@ -11,7 +11,6 @@ import uk.ac.kent.imogenegenservice.service.ImageGenerationService;
 
 @RestController
 @RequestMapping("/gen/api/generate")
-@CrossOrigin(origins = "http://localhost:5173")
 public class ImageGenerationController {
 
     private final ImageGenerationService generationService;

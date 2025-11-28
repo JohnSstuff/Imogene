@@ -19,7 +19,6 @@ import uk.ac.kent.imogenegenservice.service.ImageFilterService;
  */
 @RestController
 @RequestMapping("/gen/api/filter")
-@CrossOrigin(origins = "http://localhost:5173")
 public class ImageFilterController {
 
     private final ImageFilterService filterService;

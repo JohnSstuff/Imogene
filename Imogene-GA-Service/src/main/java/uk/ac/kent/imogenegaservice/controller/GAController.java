@@ -20,7 +20,6 @@ import uk.ac.kent.imogenegaservice.service.GAService;
  */
 @RestController
 @RequestMapping("/ga/api/")
-@CrossOrigin(origins = "http://localhost:5173")
 public class GAController {
 
     private final GAService gaService;

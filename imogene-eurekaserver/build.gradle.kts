@@ -1,10 +1,8 @@
-import org.springframework.boot.gradle.tasks.bundling.BootBuildImage
-import java.util.Locale
+import java.util.*
 
 
 plugins {
     java
-    application
     id("org.springframework.boot") version "4.0.0"
     id("io.spring.dependency-management") version "1.1.7"
 }
@@ -26,11 +24,6 @@ dependencies {
     implementation("org.springframework.boot:spring-boot-starter-cache")
     implementation("com.github.ben-manes.caffeine:caffeine:3.2.3")
 }
-
-application {
-    mainClass.set("uk.ac.kent.eurekaserver.EurekaServerApplication")
-}
-
 dependencyManagement {
     imports {
         mavenBom("org.springframework.cloud:spring-cloud-dependencies:${property("springCloudVersion")}")
