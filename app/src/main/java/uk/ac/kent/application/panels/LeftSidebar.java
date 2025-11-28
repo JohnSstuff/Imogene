@@ -64,7 +64,6 @@ public class LeftSidebar extends JPanel {
     private static List<BufferedImage> imgHistory = new ArrayList<BufferedImage>();
     //created this so we can get the index of images loaded(Will allow the user to backtrack and look at old iterations using undo/redo)
     int imgHistoryIndex = -1;
-    private final JButton btnToLoad;
 
     JButton btnUndo = new JButton("Undo");
     JButton btnRedo = new JButton("Redo");
