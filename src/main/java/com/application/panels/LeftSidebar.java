@@ -62,7 +62,7 @@ public class LeftSidebar extends JPanel {
     //Adding an ArrayList to save history of edited images
     private static List<BufferedImage> imgHistory = new ArrayList<BufferedImage>();
     //created this so we can get the index of images loaded(Will allow the user to backtrack and look at old iterations using undo/redo)
-    int imgHistoryIndex = -1;
+    private static int imgHistoryIndex = -1;
 
     JButton btnUndo = new JButton("Undo");
     JButton btnRedo = new JButton("Redo");
@@ -301,18 +301,7 @@ public class LeftSidebar extends JPanel {
                         //loading and displaying most recent image
                         if(!imgHistory.isEmpty()){
                             imgHistoryIndex = imgHistory.size() - 1;
-
-                            BufferedImage lastImg = imgHistory.get(imgHistoryIndex);
-                            ImageScreen.currentImage = toBitMapImage(lastImg);
-
-                            //get image dimensions
-                            ImageScreen.currentImageHeight = lastImg.getHeight();
-                            ImageScreen.currentImageWidth = lastImg.getWidth();
-
-                            //upload to DrawingPanel
-                            ImageScreen.redraw();
-                            ImageScreen.getInstance().revalidate();
-                            ImageScreen.getInstance().repaint();
+                            fromImgHistory();
                         }
 
                         JOptionPane.showMessageDialog(null, "Project loaded successfully! (" + counter + " images loaded)\n" +
@@ -721,6 +710,10 @@ public class LeftSidebar extends JPanel {
         actionMap.put("redo", new AbstractAction() {
             @Override
             public void actionPerformed(ActionEvent e) {
+                if(imgHistoryIndex < imgHistory.size() - 1) {
+                    imgHistoryIndex++;
+                    fromImgHistory();
+                }
                 ImageScreen.redo();
             }
         });
@@ -834,5 +827,18 @@ public class LeftSidebar extends JPanel {
         return buffimg;
     }
 
+    //Helper to set up an image from a projects imgHistory
+    //used for load project
+    public static void fromImgHistory(){
 
+        BufferedImage buffImg = imgHistory.get((imgHistoryIndex));
+        ImageScreen.currentImage = toBitMapImage(buffImg);
+        ImageScreen.currentImageWidth = buffImg.getWidth();
+        ImageScreen.currentImageHeight = buffImg.getHeight();
+
+        //redraw to the image screen
+        ImageScreen.redraw();
+        ImageScreen.getInstance().revalidate();
+        ImageScreen.getInstance().repaint();
+    }
 }
