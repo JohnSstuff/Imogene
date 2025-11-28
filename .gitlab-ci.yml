@@ -1,13 +1,9 @@
 # .gitlab-ci.yml
-image: docker:latest
 variables:
   GRADLE_USER_HOME: "$CI_PROJECT_DIR/.gradle"
   DOCKER_IMAGE: "$CI_REGISTRY_IMAGE:$CI_COMMIT_SHORT_SHA"
-  DOCKER_DRIVER: overlay2
-  DOCKER_TLS_CERTDIR: "/certs"
-  DOCKER_HOST: tcp://docker:2376
-  DOCKER_TLS_VERIFY: 1
-  DOCKER_CERT_PATH: "$DOCKER_TLS_CERTDIR/client"
+  # Required for bootBuildImage to work in Kubernetes
+  DOCKER_HOST: tcp://localhost:2375
 
 stages:
   - build
@@ -28,17 +24,28 @@ build:
   image: gradle:9.2.0-jdk25-graal
   stage: build
   services:
-    - docker:27-dind
+    # Use Docker-in-Docker service for Kubernetes
+    - name: docker:27-dind
+      alias: docker
+      command: ["--tls=false"]
+  variables:
+    # Override for DinD without TLS in Kubernetes
+    DOCKER_HOST: tcp://docker:2375
+    DOCKER_TLS_CERTDIR: ""
+    DOCKER_DRIVER: overlay2
   before_script:
     - export GRADLE_USER_HOME
+    # Install Docker CLI in the Gradle container
+    - apt-get update && apt-get install -y docker.io
     # Wait for Docker daemon to be ready
-    - docker info
-    # Login to GitLab Container Registry for bootBuildImage --publishImage
+    - until docker info > /dev/null 2>&1; do echo "Waiting for docker..."; sleep 1; done
+    - echo "Docker is ready"
+    # Login to GitLab Container Registry
     - echo $CI_REGISTRY_PASSWORD | docker login -u $CI_REGISTRY_USER --password-stdin $CI_REGISTRY
   script:
     # Build JAR
     - gradle --build-cache assemble
-    # Build and push Docker image in one step
+    # Build and push Docker image
     - gradle bootBuildImage --imageName=${DOCKER_IMAGE} --publishImage
     # Also tag and push as 'latest' if on main branch
     - |
