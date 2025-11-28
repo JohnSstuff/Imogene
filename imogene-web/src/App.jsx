@@ -60,7 +60,7 @@ function App() {
         }
         console.log("Applying filter:", filter, "to image with dimensions:", currentRgb.length, "x", currentRgb[0].length);
         try {
-            const res = await fetch(`http://localhost:8083/gen/api/filter/${filter}`, {
+            const res = await fetch(`http://localhost/gen/api/filter/${filter}`, {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({ image: currentRgb })

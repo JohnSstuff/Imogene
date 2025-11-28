@@ -16,7 +16,7 @@ export const startGA = async (config = {}) => {
     };
 
     console.log("Starting GA with payload:", payload);
-    const res = await fetch("http://localhost:8082/ga/api/start", {
+    const res = await fetch("http://localhost/ga/api/start", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(payload),
@@ -33,7 +33,7 @@ export const startGA = async (config = {}) => {
 };
 
 export const nextGA = async (sessionId) => {
-    const res = await fetch("http://localhost:8082/ga/api/next", {
+    const res = await fetch("http://localhost/ga/api/next", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ sessionID: sessionId }),
@@ -42,7 +42,7 @@ export const nextGA = async (sessionId) => {
 };
 
 export const stopGA = async (sessionId) => {
-    const res = await fetch("http://localhost:8082/ga/api/stop", {
+    const res = await fetch("http://localhost/ga/api/stop", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ sessionID: sessionId }),
@@ -80,7 +80,7 @@ export function rgbArrayToPngUrl(rgb) {
     return canvas.toDataURL();
 }
 export async function generateRandomBitmap() {
-    const res = await fetch("http://localhost:8083/gen/api/generate/randomBitmap?height=200&width=200");
+    const res = await fetch("http://localhost/gen/api/generate/randomBitmap?height=200&width=200");
 
     if (!res.ok) {
         console.error("Random bitmap failed:", res.status);
@@ -92,7 +92,7 @@ export async function generateRandomBitmap() {
 }
 
 export const generateRandomColour = async () => {
-    const res = await fetch("http://localhost:8083/gen/api/generate/randomColour?height=200&width=200");
+    const res = await fetch("http://localhost/gen/api/generate/randomColour?height=200&width=200");
 
     if (!res.ok) {
         console.error("Random colour failed:", res.status);
@@ -106,7 +106,7 @@ export const generateRandomColour = async () => {
 
 // Filters
 export const applyFilter = async (filter) => {
-    const res = await fetch(`http://localhost:8083/gen/api/filter/${filter}`);
+    const res = await fetch(`http://localhost/gen/api/filter/${filter}`);
     const blob = await res.blob();
     return URL.createObjectURL(blob);
 };
