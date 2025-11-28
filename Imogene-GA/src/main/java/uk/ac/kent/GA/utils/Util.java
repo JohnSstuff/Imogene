@@ -67,7 +67,7 @@ public class Util {
             if (Character.isDigit(c) || c == '-') {
                 numBuffer.append(c);
             } else if (c == ',') {
-                if (numBuffer.length() > 0 && currentPixel != null) {
+                if (!numBuffer.isEmpty() && currentPixel != null) {
                     currentPixel.add(Integer.parseInt(numBuffer.toString()));
                     numBuffer.setLength(0);
                 }
@@ -79,7 +79,7 @@ public class Util {
                     currentPixel = new ArrayList<>();
                 }
             } else if (c == ']') {
-                if (numBuffer.length() > 0) {
+                if (!numBuffer.isEmpty()) {
                     currentPixel.add(Integer.parseInt(numBuffer.toString()));
                     numBuffer.setLength(0);
                 }

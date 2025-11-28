@@ -4,6 +4,7 @@ import uk.ac.kent.gen.IndividualImage;
 import uk.ac.kent.GA.utils.Util;
 
 
+import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
@@ -23,10 +24,10 @@ import java.util.List;
  *
  */
 
-public class TournamentSelection extends SelectionFunction{
+public class TournamentSelection extends SelectionFunction  {
 
-    private boolean deterministic;
-    private int tournamentSize;
+    private final boolean deterministic;
+    private final int tournamentSize;
     private double p;
 
     public TournamentSelection(int tournamentSize) {

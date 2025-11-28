@@ -18,11 +18,11 @@ public class GAResultNavigationTest {
         builder.setRegeneration(1);
         GeneticAlgorithm ga = builder.build();
 
-        assertEquals(0, ga.getHistorySize());
+        assertEquals(0, ga.history.size());
         ga.gaStep();
-        assertEquals(1, ga.getHistorySize());
+        assertEquals(1, ga.history.size());
         ga.gaStep();
-        assertEquals(2, ga.getHistorySize());
+        assertEquals(2, ga.history.size());
     }
 
     @Test
@@ -36,9 +36,9 @@ public class GAResultNavigationTest {
         GeneticAlgorithm ga = builder.build();
 
         ga.gaStep();
-        assertEquals(1, ga.getHistorySize());
+        assertEquals(1, ga.history.size());
 
-        IndividualImage first = ga.getBestAt(0);
+        IndividualImage first = ga.history.getAt(0);
         assertNotNull(first);
         BitMapImage bmp = first.getImage();
         assertNotNull(bmp);
@@ -46,7 +46,7 @@ public class GAResultNavigationTest {
         int orig = bmp.getRgb()[0][0][0];
         bmp.setPixel(0, 0, (orig + 1) % 256, 5, 6);
 
-        IndividualImage again = ga.getBestAt(0);
+        IndividualImage again = ga.history.getAt(0);
         assertNotNull(again);
         int later = again.getImage().getRgb()[0][0][0];
         assertEquals(orig, later, "Stored snapshot must not be affected by modifications to returned copy");
@@ -62,9 +62,9 @@ public class GAResultNavigationTest {
         builder.setRegeneration(1);
         GeneticAlgorithm ga = builder.build();
 
-        ga.setMaxHistorySize(2);
+        ga.history.setMaxSize(2);
         for (int i = 0; i < 5; i++) ga.gaStep();
-        assertEquals(2, ga.getHistorySize());
+        assertEquals(2, ga.history.size());
     }
 
     @Test
@@ -78,7 +78,7 @@ public class GAResultNavigationTest {
         GeneticAlgorithm ga = builder.build();
 
         ga.gaStep();
-        assertNull(ga.getBestAt(-1));
-        assertNull(ga.getBestAt(5));
+        assertNull(ga.history.getAt(-1));
+        assertNull(ga.history.getAt(5));
     }
 }

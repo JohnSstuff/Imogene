@@ -4,17 +4,19 @@ import uk.ac.kent.gen.IndividualImage;
 import uk.ac.kent.gen.BitMapImage;
 import uk.ac.kent.gen.ImageUtils;
 
-public class ImageLikenessFitness extends FitnessFunction {
+import java.io.Serializable;
+
+public class ImageLikenessFitness extends FitnessFunction{
 
     BitMapImage targetImage;
 
     // Maximum possible RGB distances that each pixel can have from the target colour
-    private int[][] rDiffs;
-    private int[][] gDiffs;
-    private int[][] bDiffs;
+    private final int[][] rDiffs;
+    private final int[][] gDiffs;
+    private final int[][] bDiffs;
 
     // Flag for euclidean colour distance calculation instead of manhattan
-    private boolean euclidean;
+    private final boolean euclidean;
 
     // Max possible euclidean distance that each pixel can have from the target colour
     private double[][] maxEuclideanDiffs;

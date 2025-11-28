@@ -1,5 +1,7 @@
 package uk.ac.kent.gen;
 
+import java.io.Serializable;
+
 public class BitMapImage {
     private int width;
     private int height;

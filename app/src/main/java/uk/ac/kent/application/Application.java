@@ -20,7 +20,7 @@ public class Application {
 
     public static Random rng = new Random();
 
-    public static void main(String[] args) {
+    static void main(String[] args) {
 
         // Set up fonts to be used in the GUI
         FontManager.configureFonts();
@@ -40,7 +40,7 @@ public class Application {
             GeneticAlgorithm ga = ImageScreen.currentGA;
             if (ga == null) return;
 
-            List<IndividualImage> images = ga.getAllHistoryCopies();
+            List<IndividualImage> images = ga.history.getAllCopies();
 
             for (IndividualImage frame : images) {
                 writer.writeToSequence(ImageRW.toBufferedImage(frame.getImage()));

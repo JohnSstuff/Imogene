@@ -4,6 +4,8 @@ import uk.ac.kent.gen.IndividualImage;
 import uk.ac.kent.GA.utils.Util;
 import uk.ac.kent.gen.ImageUtils;
 
+import java.io.Serializable;
+
 
 /**
  * A mutation function that applies a paintcan operation to the image.

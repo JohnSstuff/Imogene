@@ -51,7 +51,7 @@ public class LeftSidebar extends JPanel {
     private final JButton btnLightnessOntoHue;
     //Adding save and load buttons here
     private JButton btnToSave;
-    private JButton btnToLoad;
+    private final JButton btnToLoad;
 
     JButton btnUndo = new JButton("Undo");
     JButton btnRedo = new JButton("Redo");

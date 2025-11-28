@@ -1,5 +1,6 @@
 package uk.ac.kent.imogenegenservice.controller;
 
+import jakarta.validation.Valid;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import uk.ac.kent.imogenegenservice.model.ImageRequest;
@@ -37,7 +38,7 @@ public class ImageFilterController {
      * @return the transformed grayscale image
      */
     @PostMapping("/grayscale")
-    public ResponseEntity<FilterResponse> grayscale(@RequestBody ImageRequest request) {
+    public ResponseEntity<FilterResponse> grayscale(@Valid @RequestBody ImageRequest request) {
         return apply("grayscale", request);
     }
 
@@ -48,7 +49,7 @@ public class ImageFilterController {
      * @return the inverted image
      */
     @PostMapping("/invert")
-    public ResponseEntity<FilterResponse> invert(@RequestBody ImageRequest request) {
+    public ResponseEntity<FilterResponse> invert(@Valid @RequestBody ImageRequest request) {
         return apply("invert", request);
     }
 
@@ -59,7 +60,7 @@ public class ImageFilterController {
      * @return the smoothed image
      */
     @PostMapping("/smoothsoft")
-    public ResponseEntity<FilterResponse> smoothSoft(@RequestBody ImageRequest request) {
+    public ResponseEntity<FilterResponse> smoothSoft(@Valid @RequestBody ImageRequest request) {
         return apply("smoothsoft", request);
     }
 
@@ -70,7 +71,7 @@ public class ImageFilterController {
      * @return the smoothed image
      */
     @PostMapping("/smoothmedium")
-    public ResponseEntity<FilterResponse> smoothMedium(@RequestBody ImageRequest request) {
+    public ResponseEntity<FilterResponse> smoothMedium(@Valid @RequestBody ImageRequest request) {
         return apply("smoothmedium", request);
     }
 
@@ -81,7 +82,7 @@ public class ImageFilterController {
      * @return the smoothed image
      */
     @PostMapping("/smoothhard")
-    public ResponseEntity<FilterResponse> smoothHard(@RequestBody ImageRequest request) {
+    public ResponseEntity<FilterResponse> smoothHard(@Valid @RequestBody ImageRequest request) {
         return apply("smoothhard", request);
     }
 
@@ -92,7 +93,7 @@ public class ImageFilterController {
      * @return the color-adjusted image
      */
     @PostMapping("/redrebalance")
-    public ResponseEntity<FilterResponse> redRebalance(@RequestBody ImageRequest request) {
+    public ResponseEntity<FilterResponse> redRebalance(@Valid @RequestBody ImageRequest request) {
         return apply("redrebalance", request);
     }
 
@@ -103,7 +104,7 @@ public class ImageFilterController {
      * @return the color-adjusted image
      */
     @PostMapping("/greenrebalance")
-    public ResponseEntity<FilterResponse> greenRebalance(@RequestBody ImageRequest request) {
+    public ResponseEntity<FilterResponse> greenRebalance(@Valid @RequestBody ImageRequest request) {
         return apply("greenrebalance", request);
     }
 
@@ -114,7 +115,7 @@ public class ImageFilterController {
      * @return the color-adjusted image
      */
     @PostMapping("/bluerebalance")
-    public ResponseEntity<FilterResponse> blueRebalance(@RequestBody ImageRequest request) {
+    public ResponseEntity<FilterResponse> blueRebalance(@Valid @RequestBody ImageRequest request) {
         return apply("bluerebalance", request);
     }
 
@@ -125,7 +126,7 @@ public class ImageFilterController {
      * @return the projected image
      */
     @PostMapping("/redontogreen")
-    public ResponseEntity<FilterResponse> redOntoGreen(@RequestBody ImageRequest request) {
+    public ResponseEntity<FilterResponse> redOntoGreen(@Valid @RequestBody ImageRequest request) {
         return apply("redontogreen", request);
     }
 
@@ -136,7 +137,7 @@ public class ImageFilterController {
      * @return the projected image
      */
     @PostMapping("/greenontoblue")
-    public ResponseEntity<FilterResponse> greenOntoBlue(@RequestBody ImageRequest request) {
+    public ResponseEntity<FilterResponse> greenOntoBlue(@Valid @RequestBody ImageRequest request) {
         return apply("greenontoblue", request);
     }
 
@@ -147,7 +148,7 @@ public class ImageFilterController {
      * @return the projected image
      */
     @PostMapping("/blueontored")
-    public ResponseEntity<FilterResponse> blueOntoRed(@RequestBody ImageRequest request) {
+    public ResponseEntity<FilterResponse> blueOntoRed(@Valid @RequestBody ImageRequest request) {
         return apply("blueontored", request);
     }
 
@@ -158,7 +159,7 @@ public class ImageFilterController {
      * @return the projected image
      */
     @PostMapping("/hueontosaturation")
-    public ResponseEntity<FilterResponse> hueOntoSaturation(@RequestBody ImageRequest request) {
+    public ResponseEntity<FilterResponse> hueOntoSaturation(@Valid @RequestBody ImageRequest request) {
         return apply("hueontosaturation", request);
     }
 
@@ -169,7 +170,7 @@ public class ImageFilterController {
      * @return the projected image
      */
     @PostMapping("/saturationontolightness")
-    public ResponseEntity<FilterResponse> saturationOntoLightness(@RequestBody ImageRequest request) {
+    public ResponseEntity<FilterResponse> saturationOntoLightness(@Valid @RequestBody ImageRequest request) {
         return apply("saturationontolightness", request);
     }
 
@@ -180,7 +181,7 @@ public class ImageFilterController {
      * @return the projected image
      */
     @PostMapping("/lightnessontohue")
-    public ResponseEntity<FilterResponse> lightnessOntoHue(@RequestBody ImageRequest request) {
+    public ResponseEntity<FilterResponse> lightnessOntoHue(@Valid @RequestBody ImageRequest request) {
         return apply("lightnessontohue", request);
     }
 

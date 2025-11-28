@@ -83,15 +83,15 @@ public class GAParametersPanel extends JPanel {
         return instance;
     }
 
-    private JTextField txtPopulationSize;
-    private JTextField txtElite;
-    private JTextField txtReGeneration;
-    private JComboBox<String> cmbGenerationFunction;
-    private JComboBox<String> cmbFitnessFunction;
-    private JTextField txtFitnessFunctionImagePath;
-    private JComboBox<String> cmbSelectionFunction;
-    private JComboBox<String> cmbCrossoverFunction;
-    private JComboBox<String> cmbMutationFunction;
+    private final JTextField txtPopulationSize;
+    private final JTextField txtElite;
+    private final JTextField txtReGeneration;
+    private final JComboBox<String> cmbGenerationFunction;
+    private final JComboBox<String> cmbFitnessFunction;
+    private final JTextField txtFitnessFunctionImagePath;
+    private final JComboBox<String> cmbSelectionFunction;
+    private final JComboBox<String> cmbCrossoverFunction;
+    private final JComboBox<String> cmbMutationFunction;
 
     public GAParametersPanel() {
         setLayout(new BoxLayout(this, BoxLayout.Y_AXIS));

@@ -2,20 +2,22 @@ package uk.ac.kent.GA.fitness;
 
 import uk.ac.kent.gen.IndividualImage;
 
-public class ColourFitness extends FitnessFunction {
+import java.io.Serializable;
+
+public class ColourFitness extends FitnessFunction  {
 
     // RGB values of the target colour
-    private int r;
-    private int g;
-    private int b;
+    private final int r;
+    private final int g;
+    private final int b;
 
     // Maximum possible RGB distances that a pixel can have from the target colour
-    private int rDiff;
-    private int gDiff;
-    private int bDiff;
+    private final int rDiff;
+    private final int gDiff;
+    private final int bDiff;
 
     // Flag for euclidean colour distance calculation instead of manhattan
-    private boolean euclidean;
+    private final boolean euclidean;
 
     // Max possible euclidean distance that a pixel can have from the target colour
     private double maxEuclideanDiff;
