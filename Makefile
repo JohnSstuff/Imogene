@@ -1,4 +1,4 @@
-GRADLE = ./gradlew
+GRADLE = gradle
 
 # Project Names (from settings.gradle)
 GA_SERVICE_PROJECT = Imogene-GA-Service

@@ -12,8 +12,6 @@ group = "uk.ac.kent"
 version = "0.0.1-SNAPSHOT"
 description = "Imogene-Gen-Service"
 
-
-
 repositories {
     mavenCentral()
 }
