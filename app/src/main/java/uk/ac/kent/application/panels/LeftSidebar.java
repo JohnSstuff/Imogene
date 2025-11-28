@@ -705,6 +705,10 @@ public class LeftSidebar extends JPanel {
         actionMap.put("undo", new AbstractAction() {
             @Override
             public void actionPerformed(ActionEvent e) {
+                if(imgHistoryIndex > 0) {
+                    imgHistoryIndex--;
+                    fromImgHistory();
+                }
                 ImageScreen.undo();
             }
         });
