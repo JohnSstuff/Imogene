@@ -11,17 +11,13 @@ import uk.ac.kent.gen.ImageUtils;
 import javax.swing.*;
 import java.awt.*;
 import java.awt.event.ActionEvent;
-import java.awt.event.ActionListener;
 // These will help with saving the image
 import java.awt.image.BufferedImage;
 import javax.imageio.ImageIO;
-import java.io.File;
-import java.awt.image.BufferedImageFilter;
 import java.io.*;
 //using fileChooser so we can filter file types to save as
 import javax.swing.filechooser.FileNameExtensionFilter;
 //importing ArrayList so that we can save the image history of imogene.
-import java.nio.Buffer;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -55,15 +51,10 @@ public class LeftSidebar extends JPanel {
     private final JButton btnHueOntoSaturation;
     private final JButton btnSaturationOntoLightness;
     private final JButton btnLightnessOntoHue;
-    //Adding save and load buttons here
-    private JButton btnToSave;
-    private JButton btnToLoad;
-    private JButton btnSaveProj;
-    private JButton btnLoadProj;
     //Adding an ArrayList to save history of edited images
-    private static List<BufferedImage> imgHistory = new ArrayList<BufferedImage>();
+    private static final List<BufferedImage> imgHistory = new ArrayList<BufferedImage>();
     //created this so we can get the index of images loaded(Will allow the user to backtrack and look at old iterations using undo/redo)
-    private static int imgHistoryIndex = -1;
+    private static final int imgHistoryIndex = -1;
 
     JButton btnUndo = new JButton("Undo");
     JButton btnRedo = new JButton("Redo");
@@ -92,246 +83,235 @@ public class LeftSidebar extends JPanel {
 
         //Save file button actions
         JLabel labelSaveOrLoad = new JLabel("Save/Load");
-        btnToSave = new JButton("Save Image");
-        btnToSave.addActionListener(new ActionListener() {
-            @Override
-            public void actionPerformed(ActionEvent e) {
+        //Adding save and load buttons here
+        JButton btnToSave = new JButton("Save Image");
+        btnToSave.addActionListener(e -> {
 
-                //If there's no present image then we dont save one
-                if (ImageScreen.currentImage == null) {
-                    JOptionPane.showMessageDialog(null, "No current image");
-                    return;
+            //If there's no present image then we dont save one
+            if (ImageScreen.currentImage == null) {
+                JOptionPane.showMessageDialog(null, "No current image");
+                return;
+            }
+
+            //Creating a file chooser so we can select where to put the file we want to save
+            JFileChooser chooseFiles = new JFileChooser();
+            //extensions to different file types so it can be saved as more than a PNG
+            FileNameExtensionFilter fTypes = new FileNameExtensionFilter("Image files", "png", "jpg", "jpeg", "gif");
+            chooseFiles.setFileFilter(fTypes);
+
+            /*
+             *int value used as System.out.println(chooseFiles.showOpenDialog(null)); uses integers to show you whether or not you've saved a file
+             * 1 = failed/cancelled save
+             * 0 = Saved correctly
+             */
+            int saving = chooseFiles.showSaveDialog(null);
+            if (saving == JFileChooser.APPROVE_OPTION) {
+                File chosenFile = chooseFiles.getSelectedFile();
+                String path = chosenFile.getAbsolutePath();
+
+                // Only add png if user doesnt specify extension
+                if (!path.toLowerCase().matches(".*\\.(png|jpg|jpeg|gif)$")) {
+                    chosenFile = new File(path + ".png");
                 }
 
-                //Creating a file chooser so we can select where to put the file we want to save
-                JFileChooser chooseFiles = new JFileChooser();
-                //extensions to different file types so it can be saved as more than a PNG
-                FileNameExtensionFilter fTypes = new FileNameExtensionFilter("Image files", "png", "jpg", "jpeg", "gif");
-                chooseFiles.setFileFilter(fTypes);
+                try {
+                    //Convert BitMapImage to BufferedImage so it can be written to a file
+                    BufferedImage bufferImg = toBufferedImage(ImageScreen.currentImage);
 
+                    //Defaults to png but user can use any of the file extensions attached
+                    //added gif here because genetic algorithm also offers to save it as a gif
+                    String format = "png";
+                    String name = chosenFile.getName().toLowerCase();
+                    if (name.endsWith(".jpg") || name.endsWith(".jpeg")) format = "jpg";
+                    else if (name.endsWith(".gif")) format = "gif";
+
+                    //Writes the new file which can now be saved
+                    ImageIO.write(bufferImg, format, chosenFile);
+                    JOptionPane.showMessageDialog(null,
+                            "Image saved!");
+                } catch(Exception e1){
+                    //Tells the user if the image fails to save
+                    JOptionPane.showMessageDialog(null, "image save failed");
+                }
                 /*
-                 *int value used as System.out.println(chooseFiles.showOpenDialog(null)); uses integers to show you whether or not you've saved a file
-                 * 1 = failed/cancelled save
-                 * 0 = Saved correctly
+                * This was used to debug and read an output. Returns integer
+                *System.out.println(chooseFiles.showOpenDialog(null));
                  */
-                int saving = chooseFiles.showSaveDialog(null);
-                if (saving == JFileChooser.APPROVE_OPTION) {
-                    File chosenFile = chooseFiles.getSelectedFile();
-                    String path = chosenFile.getAbsolutePath();
-
-                    // Only add png if user doesnt specify extension
-                    if (!path.toLowerCase().matches(".*\\.(png|jpg|jpeg|gif)$")) {
-                        chosenFile = new File(path + ".png");
-                    }
-
-                    try {
-                        //Convert BitMapImage to BufferedImage so it can be written to a file
-                        BufferedImage bufferImg = toBufferedImage(ImageScreen.currentImage);
-
-                        //Defaults to png but user can use any of the file extensions attached
-                        //added gif here because genetic algorithm also offers to save it as a gif
-                        String format = "png";
-                        String name = chosenFile.getName().toLowerCase();
-                        if (name.endsWith(".jpg") || name.endsWith(".jpeg")) format = "jpg";
-                        else if (name.endsWith(".gif")) format = "gif";
-
-                        //Writes the new file which can now be saved
-                        ImageIO.write(bufferImg, format, chosenFile);
-                        JOptionPane.showMessageDialog(null,
-                                "Image saved!");
-                    } catch(Exception e1){
-                        //Tells the user if the image fails to save
-                        JOptionPane.showMessageDialog(null, "image save failed");
-                    }
-                    /*
-                    * This was used to debug and read an output. Returns integer
-                    *System.out.println(chooseFiles.showOpenDialog(null));
-                     */
-                }
             }
         });
 
         //Save project button actions
-        btnSaveProj = new JButton("Save Project");
+        JButton btnSaveProj = new JButton("Save Project");
         //Creating a list of type BufferedImage so we can save previous image generations of the
         //Creating a list that we can save each generated image to
-        btnSaveProj.addActionListener(new ActionListener() {
-            @Override
-            public void actionPerformed(ActionEvent e) {
+        btnSaveProj.addActionListener(e -> {
 
-                if(ImageScreen.currentImage == null) {
-                    JOptionPane.showMessageDialog(null, "No current image");
-                    return;
+            if(ImageScreen.currentImage == null) {
+                JOptionPane.showMessageDialog(null, "No current image");
+                return;
+            }
+
+            JFileChooser chooseFiles = new JFileChooser();
+            FileNameExtensionFilter fileTypes = new FileNameExtensionFilter("Project Files", "imgne");
+            chooseFiles.setFileFilter(fileTypes);
+
+            int saving = chooseFiles.showSaveDialog(null);
+            if(saving == JFileChooser.APPROVE_OPTION) {
+
+                File newFile = chooseFiles.getSelectedFile();
+                String path = newFile.getAbsolutePath();
+
+                //Exclusively save imogene files
+                if (!path.toLowerCase().endsWith(".imgne")) {
+                    newFile = new File(path + ".imgne");
                 }
 
-                JFileChooser chooseFiles = new JFileChooser();
-                FileNameExtensionFilter fileTypes = new FileNameExtensionFilter("Project Files", "imgne");
-                chooseFiles.setFileFilter(fileTypes);
+                try{
+                    //setup to write file
+                    //using DataOutputStream to write image data as bytes
+                    DataOutputStream dataOut = new DataOutputStream(new FileOutputStream(newFile));
 
-                int saving = chooseFiles.showSaveDialog(null);
-                if(saving == JFileChooser.APPROVE_OPTION) {
+                    //writing out how many images are in the project file
+                    dataOut.writeInt(imgHistory.size());
 
-                    File newFile = chooseFiles.getSelectedFile();
-                    String path = newFile.getAbsolutePath();
+                        for (int i = 0; i < imgHistory.size(); i++) {
+                            BufferedImage img = imgHistory.get(i);
 
-                    //Exclusively save imogene files
-                    if (!path.toLowerCase().endsWith(".imgne")) {
-                        newFile = new File(path + ".imgne");
-                    }
+                            //convert images to png bytes and write them to the project file
+                            ByteArrayOutputStream imgByteOut = new ByteArrayOutputStream();
+                            ImageIO.write(img, "png", imgByteOut);
+                            byte[] imgBytes = imgByteOut.toByteArray();
 
-                    try{
-                        //setup to write file
-                        //using DataOutputStream to write image data as bytes
-                        DataOutputStream dataOut = new DataOutputStream(new FileOutputStream(newFile));
+                            //write image size and image bytes
+                            dataOut.writeInt(imgBytes.length);
+                            dataOut.write(imgBytes);
+                        }
 
-                        //writing out how many images are in the project file
-                        dataOut.writeInt(imgHistory.size());
+                    //close streams when new file is written
+                    dataOut.close();
 
-                            for (int i = 0; i < imgHistory.size(); i++) {
-                                BufferedImage img = imgHistory.get(i);
+                    JOptionPane.showMessageDialog(null, "Project saved successfully!(" + imgHistory.size() + "past edits saved)");
 
-                                //convert images to png bytes and write them to the project file
-                                ByteArrayOutputStream imgByteOut = new ByteArrayOutputStream();
-                                ImageIO.write(img, "png", imgByteOut);
-                                byte[] imgBytes = imgByteOut.toByteArray();
-
-                                //write image size and image bytes
-                                dataOut.writeInt(imgBytes.length);
-                                dataOut.write(imgBytes);
-                            }
-
-                        //close streams when new file is written
-                        dataOut.close();
-
-                        JOptionPane.showMessageDialog(null, "Project saved successfully!(" + imgHistory.size() + "past edits saved)");
-
-                    } catch(Exception e1){
-                        JOptionPane.showMessageDialog(null, "Project save failed " + e1.getMessage());
-                    }
+                } catch(Exception e1){
+                    JOptionPane.showMessageDialog(null, "Project save failed " + e1.getMessage());
                 }
             }
         });
 
         //load file button actions
-        btnToLoad = new JButton("Load Image");
-        btnToLoad.addActionListener(new ActionListener() {
-            @Override
-            public void actionPerformed(ActionEvent e) {
-                JFileChooser chooseFiles = new JFileChooser();
+        JButton btnToLoad = new JButton("Load Image");
+        btnToLoad.addActionListener(e -> {
+            JFileChooser chooseFiles = new JFileChooser();
 
-                //exclusively to save Image files
-                FileNameExtensionFilter loadImages = new FileNameExtensionFilter(
-                        "Image files", "png", "jpg", "jpeg", "gif", "bmp"
-                );
-                chooseFiles.setFileFilter(loadImages);
+            //exclusively to save Image files
+            FileNameExtensionFilter loadImages = new FileNameExtensionFilter(
+                    "Image files", "png", "jpg", "jpeg", "gif", "bmp"
+            );
+            chooseFiles.setFileFilter(loadImages);
 
-                //Same logic as the save button. If the user clicks load then it will allow them to load a file
-                int loading = chooseFiles.showOpenDialog(null);
-                if (loading == JFileChooser.APPROVE_OPTION) {
-                    File selFile = chooseFiles.getSelectedFile();
+            //Same logic as the save button. If the user clicks load then it will allow them to load a file
+            int loading = chooseFiles.showOpenDialog(null);
+            if (loading == JFileChooser.APPROVE_OPTION) {
+                File selFile = chooseFiles.getSelectedFile();
 
-                    try {
-                        // Reading the selected file and loading the image (hence the name)
-                        BufferedImage loadingImage = ImageIO.read(selFile);
+                try {
+                    // Reading the selected file and loading the image (hence the name)
+                    BufferedImage loadingImage = ImageIO.read(selFile);
 
-                        //if theres no file/image to load it'll send an error message
-                        //Also won't allow  file types other than the ones specified
-                        if (loadingImage == null) {
-                            JOptionPane.showMessageDialog(null, "Invalid file type selected");
-                            return;
-                        }
-
-                        // Converting BufferedImage back to a bitmap image
-                        BitMapImage loadedFile = toBitMapImage(loadingImage);
-
-                        // Storing the image so ImageScreen knows what to draw/upload
-                        ImageScreen.currentImage = loadedFile;
-                        //Getting image dimensions
-                        ImageScreen.currentImageHeight = loadedFile.getHeight();
-                        ImageScreen.currentImageWidth = loadedFile.getWidth();
-
-                        //Uploads image to the DrawingPanel
-                        ImageScreen.redraw();
-                        //Repaint the image panel
-                        ImageScreen.getInstance().revalidate();
-                        ImageScreen.getInstance().repaint();
-
-                        JOptionPane.showMessageDialog(null,
-                                "Image loaded successfully");
-
-                    } catch (Exception x){
-                        JOptionPane.showMessageDialog(null, "image load failed");
+                    //if theres no file/image to load it'll send an error message
+                    //Also won't allow  file types other than the ones specified
+                    if (loadingImage == null) {
+                        JOptionPane.showMessageDialog(null, "Invalid file type selected");
+                        return;
                     }
 
+                    // Converting BufferedImage back to a bitmap image
+                    BitMapImage loadedFile = toBitMapImage(loadingImage);
+
+                    // Storing the image so ImageScreen knows what to draw/upload
+                    ImageScreen.currentImage = loadedFile;
+                    //Getting image dimensions
+                    ImageScreen.currentImageHeight = loadedFile.getHeight();
+                    ImageScreen.currentImageWidth = loadedFile.getWidth();
+
+                    //Uploads image to the DrawingPanel
+                    ImageScreen.redraw();
+                    //Repaint the image panel
+                    ImageScreen.getInstance().revalidate();
+                    ImageScreen.getInstance().repaint();
+
+                    JOptionPane.showMessageDialog(null,
+                            "Image loaded successfully");
+
+                } catch (Exception x){
+                    JOptionPane.showMessageDialog(null, "image load failed");
                 }
+
             }
         });
 
-        btnLoadProj = new JButton("Load Project");
-        btnLoadProj.addActionListener(new ActionListener() {
-            @Override
-            public void actionPerformed(ActionEvent e) {
-                JFileChooser chooseFiles = new JFileChooser();
-                //Exclusively save imogene files
-                FileNameExtensionFilter loadProjs = new FileNameExtensionFilter("Project Files", "imgne");
-                chooseFiles.setFileFilter(loadProjs);
+        JButton btnLoadProj = new JButton("Load Project");
+        btnLoadProj.addActionListener(e -> {
+            JFileChooser chooseFiles = new JFileChooser();
+            //Exclusively save imogene files
+            FileNameExtensionFilter loadProjs = new FileNameExtensionFilter("Project Files", "imgne");
+            chooseFiles.setFileFilter(loadProjs);
 
-                //clear current image history before loading a new project
-                imgHistory.clear();
+            //clear current image history before loading a new project
+            imgHistory.clear();
 
-                int loading1 = chooseFiles.showOpenDialog(null);
-                if(loading1 == chooseFiles.APPROVE_OPTION){
-                    try{
+            int loading1 = chooseFiles.showOpenDialog(null);
+            if(loading1 == JFileChooser.APPROVE_OPTION){
+                try{
 
-                        //using DataInputStream to read the information from the selected project file so we can read image bytes (PNG Image)
-                        DataInputStream dataIn = new DataInputStream(new FileInputStream(chooseFiles.getSelectedFile()));
+                    //using DataInputStream to read the information from the selected project file so we can read image bytes (PNG Image)
+                    DataInputStream dataIn = new DataInputStream(new FileInputStream(chooseFiles.getSelectedFile()));
 
-                        //counting amount of images in the project file itself
-                        int counter = dataIn.readInt();
+                    //counting amount of images in the project file itself
+                    int counter = dataIn.readInt();
 
-                        //read each image in the file
-                        for(int i = 0; i < counter; i++){
+                    //read each image in the file
+                    for(int i = 0; i < counter; i++){
 
-                            //reads image size of each saved image
-                            int imgLength = dataIn.readInt();
-                            //creating a byte array to hold png image data
-                            byte[] imgBytes = new byte[imgLength];
-                            //reads image bytes from file to the array
-                            dataIn.readFully(imgBytes);
+                        //reads image size of each saved image
+                        int imgLength = dataIn.readInt();
+                        //creating a byte array to hold png image data
+                        byte[] imgBytes = new byte[imgLength];
+                        //reads image bytes from file to the array
+                        dataIn.readFully(imgBytes);
 
-                            //wrapping byte array into the stream so it can be read
-                            ByteArrayInputStream imgByteIn = new ByteArrayInputStream(imgBytes);
-                            //convert png bytes to a buffered image
-                            BufferedImage loadedImg = ImageIO.read(imgByteIn);
+                        //wrapping byte array into the stream so it can be read
+                        ByteArrayInputStream imgByteIn = new ByteArrayInputStream(imgBytes);
+                        //convert png bytes to a buffered image
+                        BufferedImage loadedImg = ImageIO.read(imgByteIn);
 
-                            imgHistory.add(loadedImg);
-                        }
-                        //close input stream
-                        dataIn.close();
-
-                        //Var created in order to access each index where an image is saved
-                        //loading and displaying most recent image
-                        if(!imgHistory.isEmpty()){
-                            //populate undo and redo stacks
-                            ImageScreen.loadImgHistory(imgHistory);
-
-                            //set current image to last generated when saving project
-                            BufferedImage lastImg = imgHistory.get(imgHistory.size() - 1);
-                            ImageScreen.currentImage = toBitMapImage(lastImg);
-                            ImageScreen.getInstance().redraw();
-
-                            //paint to ImageScreen
-                            ImageScreen.currentImageHeight = lastImg.getWidth();
-                            ImageScreen.currentImageHeight = lastImg.getHeight();
-                            ImageScreen.getInstance().revalidate();
-                            ImageScreen.getInstance().repaint();
-                        }
-
-                        JOptionPane.showMessageDialog(null, "Project loaded successfully! ");
-
-                    } catch(Exception e1){
-                        JOptionPane.showMessageDialog(null, "Failed to load project " + e1.getMessage());
+                        imgHistory.add(loadedImg);
                     }
+                    //close input stream
+                    dataIn.close();
+
+                    //Var created in order to access each index where an image is saved
+                    //loading and displaying most recent image
+                    if(!imgHistory.isEmpty()){
+                        //populate undo and redo stacks
+                        ImageScreen.loadImgHistory(imgHistory);
+
+                        //set current image to last generated when saving project
+                        BufferedImage lastImg = imgHistory.get(imgHistory.size() - 1);
+                        ImageScreen.currentImage = toBitMapImage(lastImg);
+                        ImageScreen.redraw();
+
+                        //paint to ImageScreen
+                        ImageScreen.currentImageHeight = lastImg.getWidth();
+                        ImageScreen.currentImageHeight = lastImg.getHeight();
+                        ImageScreen.getInstance().revalidate();
+                        ImageScreen.getInstance().repaint();
+                    }
+
+                    JOptionPane.showMessageDialog(null, "Project loaded successfully! ");
+
+                } catch(Exception e1){
+                    JOptionPane.showMessageDialog(null, "Failed to load project " + e1.getMessage());
                 }
             }
         });

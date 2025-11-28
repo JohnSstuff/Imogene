@@ -4,12 +4,10 @@ import uk.ac.kent.gen.IndividualImage;
 import uk.ac.kent.GA.utils.Util;
 import uk.ac.kent.gen.ImageUtils;
 
-import java.io.Serializable;
-
 
 /**
  * A mutation function that applies a paintcan operation to the image.
- *
+ * <p>
  * It selects a random pixel on the image and uses paintcan tool
  * to change the colour of the areas that are the same colour as
  * the pixel that was selected that are connected to that pixel.
@@ -34,7 +32,6 @@ public class PaintCanMutation extends MutationFunction {
         int b = Util.rng.nextInt(256);
         int y = Util.rng.nextInt(image.getImage().getHeight());
         int x = Util.rng.nextInt(image.getImage().getWidth());
-        IndividualImage out = new IndividualImage(ImageUtils.paintCan(image.getImage(), x, y, r, g, b));
-        return out;
+        return new IndividualImage(ImageUtils.paintCan(image.getImage(), x, y, r, g, b));
     }
 }

@@ -4,7 +4,6 @@ import uk.ac.kent.gen.IndividualImage;
 import uk.ac.kent.GA.utils.Util;
 
 
-import java.io.Serializable;
 import java.util.ArrayList;
 
 /**
@@ -69,7 +68,6 @@ public class EnsembleMutation extends MutationFunction  {
             selection -= weights.get(functionIndex);
         }
         MutationFunction selectedFunction = functions.get(functionIndex);
-        IndividualImage mutatedImage = selectedFunction.mutationAttempt(individualImage);
-        return mutatedImage;
+        return selectedFunction.mutationAttempt(individualImage);
     }
 }

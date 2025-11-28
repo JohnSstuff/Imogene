@@ -4,16 +4,14 @@ import uk.ac.kent.gen.IndividualImage;
 import uk.ac.kent.gen.BitMapImage;
 import uk.ac.kent.GA.utils.Util;
 
-import java.io.Serializable;
-
 
 /**
  * A simple mutation function that replaces some of the pixels
  * with completely random colours.
- *
+ * <p>
  * An additional parameter is added: the probability for each
  * pixel to be altered.
- *
+ * <p>
  * For example, if the probability is 0.1 then around 10% of the
  * pixels of the image will have their rgb values randomised.
  *

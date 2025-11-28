@@ -2,8 +2,6 @@ package uk.ac.kent.GA.fitness;
 
 import uk.ac.kent.gen.IndividualImage;
 
-import java.io.Serializable;
-
 public abstract class FitnessFunction  {
 
     // A flag for the normalised fitness feature

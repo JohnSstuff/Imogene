@@ -4,7 +4,6 @@ import uk.ac.kent.gen.IndividualImage;
 import uk.ac.kent.GA.utils.Util;
 
 
-import java.io.Serializable;
 import java.util.ArrayList;
 
 public class EnsembleCrossoverFunction extends CrossoverFunction {
@@ -47,14 +46,13 @@ public class EnsembleCrossoverFunction extends CrossoverFunction {
             selection -= weights.get(functionIndex);
         }
         CrossoverFunction selectedFunction = functions.get(functionIndex);
-        IndividualImage childImage = selectedFunction.crossoverAttempt(image1, image2);
-        return childImage;
+        return selectedFunction.crossoverAttempt(image1, image2);
     }
 
     /**
      * Selects a random crossover function from the list, with probability of
      * each function being selected proportional to its weight and applies it.
-     *
+     * <p>
      * Uses weighted crossover based on image fitness.
      *
      * @param image1 First parent image
@@ -70,7 +68,7 @@ public class EnsembleCrossoverFunction extends CrossoverFunction {
             selection -= weights.get(functionIndex);
         }
         CrossoverFunction selectedFunction = functions.get(functionIndex);
-        IndividualImage childImage = selectedFunction.weightedCrossoverAttempt(image1, image2); // TODO: performs weighted crossover regardless of whether the function passed in was originally weighted or not, maybe resolve this somehow?
-        return childImage;
+        // TODO: performs weighted crossover regardless of whether the function passed in was originally weighted or not, maybe resolve this somehow?
+        return selectedFunction.weightedCrossoverAttempt(image1, image2);
     }
 }

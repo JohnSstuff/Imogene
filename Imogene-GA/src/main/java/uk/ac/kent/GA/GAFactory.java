@@ -107,22 +107,24 @@ public class GAFactory {
     }
 
     public static CrossoverFunction createCrossoverFunction(String functionName, FitnessFunction fitnessFunction) {
-        if(functionName.equals(CROSSOVER_FUNCTION_PIXELWISE_RGB)) {
-            return new PixelwiseRGBCrossover();
-        }
-        if(functionName.equals(CROSSOVER_FUNCTION_PIXELWISE_HSL)) {
-            return new PixelwiseHSLCrossover();
-        }
-        if(functionName.equals(CROSSOVER_FUNCTION_PIXELWISE_STRONG)) {
-            CrossoverFunction crossOverFunction1 = new PixelwiseRGBCrossover();
-            crossOverFunction1.makeWeighted();
-            crossOverFunction1.makeGreedy(3, fitnessFunction);
-            CrossoverFunction crossOverFunction2 = new BlendCrossover();
-            crossOverFunction2.makeWeighted();
-            EnsembleCrossoverFunction crossoverFunction = new EnsembleCrossoverFunction();
-            crossoverFunction.addFunction(crossOverFunction1, 1.0);
-            crossoverFunction.addFunction(crossOverFunction2, 0.01);
-            return crossoverFunction;
+        switch (functionName) {
+            case CROSSOVER_FUNCTION_PIXELWISE_RGB -> {
+                return new PixelwiseRGBCrossover();
+            }
+            case CROSSOVER_FUNCTION_PIXELWISE_HSL -> {
+                return new PixelwiseHSLCrossover();
+            }
+            case CROSSOVER_FUNCTION_PIXELWISE_STRONG -> {
+                CrossoverFunction crossOverFunction1 = new PixelwiseRGBCrossover();
+                crossOverFunction1.makeWeighted();
+                crossOverFunction1.makeGreedy(3, fitnessFunction);
+                CrossoverFunction crossOverFunction2 = new BlendCrossover();
+                crossOverFunction2.makeWeighted();
+                EnsembleCrossoverFunction crossoverFunction = new EnsembleCrossoverFunction();
+                crossoverFunction.addFunction(crossOverFunction1, 1.0);
+                crossoverFunction.addFunction(crossOverFunction2, 0.01);
+                return crossoverFunction;
+            }
         }
         throw new IllegalArgumentException("Unknown Crossover Function: " + functionName);
     }

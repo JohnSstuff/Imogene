@@ -11,14 +11,9 @@ import uk.ac.kent.GA.utils.Util;
 import uk.ac.kent.gen.IndividualImage;
 
 
-import java.io.Serializable;
-import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Comparator;
 import java.util.function.Function;
-import java.util.Deque;
-import java.util.ArrayDeque;
-import java.util.List;
 
 public class GeneticAlgorithm {
 
@@ -93,7 +88,7 @@ public class GeneticAlgorithm {
                     for (int i = 0; i < populationSize / 4; i++) {
                         edaMeans[y][x][c] += 0.0 + population[i].getImage().getRgb()[y][x][c];
                     }
-                    edaMeans[y][x][c] /= 0.0 + (populationSize / 4); // TODO: parametrise the 2 here
+                    edaMeans[y][x][c] /= 0.0 + ((double) populationSize / 4); // TODO: parametrise the 2 here
                 }
             }
         }
@@ -264,9 +259,7 @@ public class GeneticAlgorithm {
             }
         }
 
-        IndividualImage image = new IndividualImage(new BitMapImage(rgb));
-
-        return image;
+        return new IndividualImage(new BitMapImage(rgb));
     }
 
     // For use in manual adjustments between GA steps

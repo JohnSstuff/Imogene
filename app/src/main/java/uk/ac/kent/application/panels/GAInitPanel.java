@@ -2,8 +2,6 @@ package uk.ac.kent.application.panels;
 
 import javax.swing.*;
 import java.awt.*;
-import java.awt.event.ActionEvent;
-import java.awt.event.ActionListener;
 
 public class GAInitPanel extends JPanel {
 
@@ -19,12 +17,7 @@ public class GAInitPanel extends JPanel {
     public GAInitPanel() {
         setLayout(new BoxLayout(this, BoxLayout.Y_AXIS));
         JButton btnInitialiseGA = new JButton("Initialise GA");
-        btnInitialiseGA.addActionListener(new ActionListener() {
-            @Override
-            public void actionPerformed(ActionEvent e) {
-                RightSidebar.layout.show(RightSidebar.getInstance(), "GA Params");
-            }
-        });
+        btnInitialiseGA.addActionListener(e -> RightSidebar.layout.show(RightSidebar.getInstance(), "GA Params"));
 
         add(btnInitialiseGA);
 

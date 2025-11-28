@@ -368,10 +368,9 @@ public class BackendApplication {
         if (valueStart >= json.length()) return null;
 
         if (json.charAt(valueStart) == '"') {
-            int firstQuote = valueStart;
-            int secondQuote = json.indexOf('"', firstQuote + 1);
+            int secondQuote = json.indexOf('"', valueStart + 1);
             if (secondQuote == -1) return null;
-            return json.substring(firstQuote + 1, secondQuote);
+            return json.substring(valueStart + 1, secondQuote);
         } else {
             int valueEnd = valueStart;
             while (valueEnd < json.length() && json.charAt(valueEnd) != ',' && json.charAt(valueEnd) != '}' && json.charAt(valueEnd) != '\n') {

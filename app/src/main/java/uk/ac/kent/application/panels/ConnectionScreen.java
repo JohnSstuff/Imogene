@@ -2,8 +2,6 @@ package uk.ac.kent.application.panels;
 
 import javax.swing.*;
 import java.awt.*;
-import java.awt.event.ActionEvent;
-import java.awt.event.ActionListener;
 
 public class ConnectionScreen extends JPanel {
 
@@ -21,14 +19,11 @@ public class ConnectionScreen extends JPanel {
         super(new GridBagLayout());
         JTextField txtRemote = new JTextField(remote);
         JButton btnRemoteStart = new JButton("Run");
-        btnRemoteStart.addActionListener(new ActionListener() {
-            @Override
-            public void actionPerformed(ActionEvent e) {
-                remote = txtRemote.getText();
-                LeftSidebar.getInstance().setRemote(true);
-                //RightSidebar.getInstance().setRemote(true);
-                ApplicationWindow.layout.show(ApplicationWindow.cards, "Image");
-            }
+        btnRemoteStart.addActionListener(e -> {
+            remote = txtRemote.getText();
+            LeftSidebar.getInstance().setRemote(true);
+            //RightSidebar.getInstance().setRemote(true);
+            ApplicationWindow.layout.show(ApplicationWindow.cards, "Image");
         });
 
         Dimension buttonSize = new Dimension(300, 80);

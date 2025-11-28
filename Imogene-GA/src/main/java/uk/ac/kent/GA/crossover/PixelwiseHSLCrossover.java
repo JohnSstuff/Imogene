@@ -4,8 +4,6 @@ import uk.ac.kent.gen.BitMapImage;
 import uk.ac.kent.gen.IndividualImage;
 import uk.ac.kent.GA.utils.Util;
 
-import java.io.Serializable;
-
 public class PixelwiseHSLCrossover extends CrossoverFunction {
 
     protected IndividualImage crossoverAttempt(IndividualImage image1, IndividualImage image2) {
@@ -35,8 +33,7 @@ public class PixelwiseHSLCrossover extends CrossoverFunction {
                 }
             }
         }
-        IndividualImage child = new IndividualImage(new BitMapImage(rgbChild));
-        return child;
+        return new IndividualImage(new BitMapImage(rgbChild));
     }
 
 }

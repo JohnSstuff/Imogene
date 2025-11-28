@@ -4,8 +4,6 @@ import uk.ac.kent.gen.IndividualImage;
 import uk.ac.kent.GA.fitness.FitnessFunction;
 import uk.ac.kent.GA.utils.Util;
 
-import java.io.Serializable;
-
 /**
  * Mutation functions are used to make changes in the generated
  * individuals, regardless of their fitness. Conventional

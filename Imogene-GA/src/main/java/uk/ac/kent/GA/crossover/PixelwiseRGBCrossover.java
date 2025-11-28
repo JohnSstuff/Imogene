@@ -4,14 +4,12 @@ import uk.ac.kent.gen.BitMapImage;
 import uk.ac.kent.gen.IndividualImage;
 import uk.ac.kent.GA.utils.Util;
 
-import java.io.Serializable;
-
 
 /**
  * Pixel-wise crossover function mixes pixels from both parent images.
  * Each pixel has a 50% to be selected from the first image and 50%
  * from the second.
- *
+ * <p>
  * Weighted option changes these probabilities to be proportional to
  * the fitnesses of the images, so that the child image inherits
  * more pixels from the fitter parent.
@@ -47,8 +45,7 @@ public class PixelwiseRGBCrossover extends CrossoverFunction {
                 }
             }
         }
-        IndividualImage child = new IndividualImage(new BitMapImage(rgbChild));
-        return child;
+        return new IndividualImage(new BitMapImage(rgbChild));
     }
 
 }
