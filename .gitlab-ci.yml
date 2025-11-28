@@ -38,7 +38,7 @@ build:
     # Install Docker CLI in the Gradle container
     - apt-get update && apt-get install -y docker.io
     # Wait for Docker daemon to be ready
-    - until docker info > /dev/null 2>&1; do echo "Waiting for docker..."; sleep 1; done
+    - docker info
     - echo "Docker is ready"
     # Login to GitLab Container Registry
     - echo $CI_REGISTRY_PASSWORD | docker login -u $CI_REGISTRY_USER --password-stdin $CI_REGISTRY
