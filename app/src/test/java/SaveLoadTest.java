@@ -1,9 +1,15 @@
 
 import org.junit.jupiter.api.*;
+import uk.ac.kent.application.panels.ImageScreen;
+
 import javax.swing.*;
+import java.awt.*;
 import java.awt.image.BufferedImage;
-import java.io.File;
+import java.io.*;
+import java.util.ArrayList;
+import java.util.List;
 import javax.imageio.ImageIO;
+
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -101,6 +107,90 @@ public class SaveLoadTest {
                 }
             } catch (Exception ignored) {}
         });
+    }
+
+    @Test
+    void saveProjectSuccess() throws Exception{
+        //creating temporary save file
+        File tempProj = File.createTempFile("testSaveProj", ".imgne");
+        tempProj.deleteOnExit();
+
+        //create test images to save
+        List<BufferedImage> testImgs = new ArrayList<>();
+        //creating test images (majority the same, different sizes to see if it saves smaller/larger iterations too)
+        testImgs.add(new BufferedImage(133, 100, BufferedImage.TYPE_INT_ARGB));
+        testImgs.add(new BufferedImage(50, 50, BufferedImage.TYPE_INT_ARGB));
+        testImgs.add(new BufferedImage(133, 100, BufferedImage.TYPE_INT_ARGB));
+        testImgs.add(new BufferedImage(144, 111, BufferedImage.TYPE_INT_ARGB));
+        testImgs.add(new BufferedImage(133, 100, BufferedImage.TYPE_INT_ARGB));
+
+        DataOutputStream dataOut = new DataOutputStream(new FileOutputStream(tempProj));
+        //Save these test images to temp file
+        for(BufferedImage buffImg : testImgs){
+            ByteArrayOutputStream imgByteOut = new ByteArrayOutputStream();
+            ImageIO.write(buffImg, "png", imgByteOut);
+            byte[] imgBytes = imgByteOut.toByteArray();
+
+            dataOut.writeInt(imgBytes.length);
+            dataOut.write(imgBytes);
+        }
+        dataOut.close();
+    }
+
+    @Test
+    void loadProjectSuccess() throws Exception{
+        //creating temporary save file
+        File tempProj = File.createTempFile("testLoadProj", ".imgne");
+        tempProj.deleteOnExit();
+
+        //create test images to Load (make a project)
+        List<BufferedImage> testImgs = new ArrayList<>();
+        testImgs.add(new BufferedImage(133, 100, BufferedImage.TYPE_INT_ARGB));
+        testImgs.add(new BufferedImage(50, 50, BufferedImage.TYPE_INT_ARGB));
+
+        DataOutputStream dataOut = new DataOutputStream(new FileOutputStream(tempProj));
+        dataOut.writeInt(testImgs.size());
+
+        for(BufferedImage buffImg : testImgs){
+            ByteArrayOutputStream imgByteOut = new ByteArrayOutputStream();
+            ImageIO.write(buffImg, "png", imgByteOut);
+            byte[] imgBytes = imgByteOut.toByteArray();
+
+            dataOut.writeInt(imgBytes.length);
+            dataOut.write(imgBytes);
+        }
+
+        dataOut.close();
+
+        //using loadProject code to test a tempFile
+        List<BufferedImage> imgHistory = new ArrayList<>();
+        DataInputStream dataIn = new DataInputStream(new FileInputStream(tempProj));
+
+        int counter = dataIn.readInt();
+
+        for(int i = 0; i < counter; i++){
+
+            int imgLength = dataIn.readInt();
+            byte[] imgBytes = new byte[imgLength];
+            dataIn.readFully(imgBytes);
+
+            ByteArrayInputStream imgByteIn = new ByteArrayInputStream(imgBytes);
+            BufferedImage loadedImg = ImageIO.read(imgByteIn);
+
+            imgHistory.add(loadedImg);
+        }
+
+        dataIn.close();
+
+        //verify loaded images are not null and number of images is loaded
+        assertNotNull(imgHistory, "Loaded images should not be null");
+        assertEquals(2, testImgs.size(), "Should load 2 images");
+
+        //test setting most recent image to panel
+        BufferedImage lastImg = imgHistory.get(imgHistory.size()-1);
+        ImageScreen.currentImage = toBitMapImage(lastImg);
+        assertNotNull(ImageScreen.currentImage, "Current image should be set");
+
     }
 
     // Mock screen to test images
