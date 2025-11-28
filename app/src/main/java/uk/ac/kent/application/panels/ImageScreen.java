@@ -8,7 +8,11 @@ import uk.ac.kent.gen.BitMapImage;
 import javax.swing.*;
 import java.awt.*;
 import java.awt.event.ActionEvent;
+import java.awt.image.BufferedImage;
 import java.util.Stack;
+//added for load project
+import java.util.List;
+import java.util.ArrayList;
 
 
 public class ImageScreen extends JPanel {
@@ -22,6 +26,9 @@ public class ImageScreen extends JPanel {
     //Undo/Redo Stack
     private static final Stack<BitMapImage> undoStack = new Stack<>();
     private static final Stack<BitMapImage> redoStack = new Stack<>();
+
+    //initialising img history here
+    private static final List<BufferedImage> imgHistory = new ArrayList<BufferedImage>();
 
 
     public static int currentImageHeight = 100;
@@ -234,6 +241,23 @@ public class ImageScreen extends JPanel {
             undoStack.push(new BitMapImage(currentImage.getRgb()));
             currentImage = redoStack.pop();
             redraw();
+        }
+    }
+
+    //making a helper to fill undo and redo stack so we can access previous versions of the loaded file
+    public static void loadImgHistory(List<BufferedImage> imgHistory){
+        //clear stacks to prevent mixing with other loaded projects within same session
+        undoStack.clear();
+        redoStack.clear();
+
+        //add all images except most recent to the undo stack
+        //Most recent image is set as the current image
+        for(int i = 0; i < imgHistory.size() - 1; i++){
+            BufferedImage buffImg = imgHistory.get(i);
+            BitMapImage bmImg = LeftSidebar.toBitMapImage(buffImg);
+
+            //adding each image generation to the undo stack
+            undoStack.push(bmImg);
         }
     }
 
