@@ -1,14 +1,17 @@
 import React from "react";
 
 export default function NavBar({
-    darkMode,
-    setDarkMode,
-    openGAModal,
-    save,
-    load,
-    undo,
-    redo
-}) {
+                                   darkMode,
+                                   setDarkMode,
+                                   openGAModal,
+                                   save,
+                                   load,
+                                   undo,
+                                   redo,
+                                   gaStarted,
+                                   handleNextGA,
+                                   handleStopGA
+                               }) {
     return (
         <div
             style={{
@@ -28,16 +31,18 @@ export default function NavBar({
                 zIndex: 10
             }}
         >
-        <div style={{ display: "flex", gap: "10px", alignItems: "center" }}>
-            <button onClick={() => setDarkMode(!darkMode)}>
-                {darkMode ? "Light Mode" : "Dark Mode"}
-            </button>
-            <button onClick={openGAModal}>Start GA</button>
-            <button onClick={save}>Save</button>
-            <button onClick={load}>Load</button>
-            <button onClick={undo}>Undo</button>
-            <button onClick={redo}>Redo</button>
+            <div style={{ display: "flex", gap: "10px", alignItems: "center" }}>
+                <button onClick={() => setDarkMode(!darkMode)}>
+                    {darkMode ? "Light Mode" : "Dark Mode"}
+                </button>
+                {!gaStarted && <button onClick={openGAModal}>Start GA</button>}
+                {gaStarted && <button onClick={handleNextGA}>Next Generation</button>}
+                {gaStarted && <button onClick={handleStopGA}>Stop GA</button>}
+                <button onClick={save}>Save</button>
+                <button onClick={load}>Load</button>
+                <button onClick={undo}>Undo</button>
+                <button onClick={redo}>Redo</button>
+            </div>
         </div>
-</div>
-);
+    );
 }

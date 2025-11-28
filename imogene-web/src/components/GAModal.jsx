@@ -7,11 +7,11 @@ export default function GAModal({ open, onClose, onConfirm }) {
   const [elite, setElite] = useState(2);
   const [reGeneration, setReGeneration] = useState(5);
 
-  const [generationFunction, setGenerationFunction] = useState("randomPixels");
-  const [fitnessFunction, setFitnessFunction] = useState("checkerboard");
-  const [selectionFunction, setSelectionFunction] = useState("roulette");
-  const [crossoverFunction, setCrossoverFunction] = useState("rgb");
-  const [mutationFunction, setMutationFunction] = useState("randomRandomisation");
+  const [generationFunction, setGenerationFunction] = useState("Random Pixels");
+  const [fitnessFunction, setFitnessFunction] = useState("Checkerboard");
+  const [selectionFunction, setSelectionFunction] = useState("Roulette Wheel");
+  const [crossoverFunction, setCrossoverFunction] = useState("Pixelwise RGB");
+  const [mutationFunction, setMutationFunction] = useState("Random Pixels Randomization");
 
   return (
     <div
@@ -82,8 +82,8 @@ export default function GAModal({ open, onClose, onConfirm }) {
             onChange={(e) => setGenerationFunction(e.target.value)}
             style={{ width: "100%" }}
           >
-            <option value="randomPixels">Random Pixels</option>
-            <option value="randomColor">Random Colour</option>
+            <option value="Random Pixels">Random Pixels</option>
+            <option value="Random Colour">Random Colour</option>
           </select>
         </label>
 
@@ -95,11 +95,11 @@ export default function GAModal({ open, onClose, onConfirm }) {
             onChange={(e) => setFitnessFunction(e.target.value)}
             style={{ width: "100%" }}
           >
-            <option value="checkerboard">Checkerboard</option>
-            <option value="simpleLikeness">Simple Image Likeness</option>
-            <option value="strongLikeness">Strong Image Likeness</option>
-            <option value="hueOnly">Hue-Only Image Likeness</option>
-            <option value="lightnessOnly">Lightness-Only Image Likeness</option>
+            <option value="Checkerboard">Checkerboard</option>
+            <option value="Simple image likeness">Simple Image Likeness</option>
+            <option value="Strong image likeness">Strong Image Likeness</option>
+            <option value="Hue-only image likeness">Hue-Only Image Likeness</option>
+            <option value="Lightness-only image likeness">Lightness-Only Image Likeness</option>
           </select>
         </label>
 
@@ -111,8 +111,8 @@ export default function GAModal({ open, onClose, onConfirm }) {
             onChange={(e) => setSelectionFunction(e.target.value)}
             style={{ width: "100%" }}
           >
-            <option value="roulette">Roulette Wheel</option>
-            <option value="tournament">Tournament</option>
+            <option value="Roulette Wheel">Roulette Wheel</option>
+            <option value="Tournament">Tournament</option>
           </select>
         </label>
 
@@ -124,9 +124,9 @@ export default function GAModal({ open, onClose, onConfirm }) {
             onChange={(e) => setCrossoverFunction(e.target.value)}
             style={{ width: "100%" }}
           >
-            <option value="rgb">Pixelwise RGB</option>
-            <option value="hsl">Pixelwise HSL</option>
-            <option value="strong">Strong Pixelwise</option>
+            <option value="Pixelwise RGB">Pixelwise RGB</option>
+            <option value="Pixelwise HSL">Pixelwise HSL</option>
+            <option value="Strong Pixelwise">Strong Pixelwise</option>
           </select>
         </label>
 
@@ -138,14 +138,14 @@ export default function GAModal({ open, onClose, onConfirm }) {
             onChange={(e) => setMutationFunction(e.target.value)}
             style={{ width: "100%" }}
           >
-            <option value="randomRandomisation">
-              Random Pixels Randomisation
+            <option value="Random Pixels Randomization">
+              Random Pixels Randomization
             </option>
-            <option value="randomAdjustment">
+            <option value="Random Pixels Adjustment">
               Random Pixels Adjustment
             </option>
-            <option value="strongAdjustment">
-              Strong Pixels Adjustment
+            <option value="Strong pixel adjustments">
+              Strong Pixel Adjustments
             </option>
           </select>
         </label>
@@ -168,7 +168,7 @@ export default function GAModal({ open, onClose, onConfirm }) {
               })
             }
           >
-            Start GA
+            Begin GA
           </button>
         </div>
       </div>
