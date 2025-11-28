@@ -9,6 +9,7 @@ variables:
 stages:
   - build
   - test
+  - docker
   - release
 
 before_script:
@@ -40,7 +41,61 @@ test:
     reports:
       junit: build/test-results/test/TEST-*.xml
 
+docker-build:
+  stage: docker
+  image: docker:24-dind
+  services:
+    - docker:24-dind
+  before_script:
+    - docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD $CI_REGISTRY
+  script:
+    - echo "Building Docker images for commit $CI_COMMIT_SHORT_SHA"
 
+    # Build all Spring Boot services at once using bootBuildImage
+    - docker run --rm
+      -v "$CI_PROJECT_DIR:/workspace"
+      -v /var/run/docker.sock:/var/run/docker.sock
+      -w /workspace
+      gradle:9.2.0-jdk25-graal
+      gradle bootBuildImage
+
+    # Build React Frontend using Dockerfile
+    - echo "Building React Frontend Image"
+    - docker build -t ${DOCKER_IMAGE_PREFIX}/imogene-frontend:${CI_COMMIT_SHORT_SHA} ./${FRONTEND_PROJECT}
+
+    # Tag and push all images
+    - docker tag ${EUREKA_PROJECT}:0.0.1-SNAPSHOT ${DOCKER_IMAGE_PREFIX}/${EUREKA_PROJECT}:${CI_COMMIT_SHORT_SHA}
+    - docker tag ${GEN_SERVICE_PROJECT}:0.0.1-SNAPSHOT ${DOCKER_IMAGE_PREFIX}/${GEN_SERVICE_PROJECT}:${CI_COMMIT_SHORT_SHA}
+    - docker tag ${GA_SERVICE_PROJECT}:0.0.1-SNAPSHOT ${DOCKER_IMAGE_PREFIX}/${GA_SERVICE_PROJECT}:${CI_COMMIT_SHORT_SHA}
+    - docker tag ${GATEWAY_PROJECT}:0.0.1-SNAPSHOT ${DOCKER_IMAGE_PREFIX}/${GATEWAY_PROJECT}:${CI_COMMIT_SHORT_SHA}
+
+    - docker push ${DOCKER_IMAGE_PREFIX}/${EUREKA_PROJECT}:${CI_COMMIT_SHORT_SHA}
+    - docker push ${DOCKER_IMAGE_PREFIX}/${GEN_SERVICE_PROJECT}:${CI_COMMIT_SHORT_SHA}
+    - docker push ${DOCKER_IMAGE_PREFIX}/${GA_SERVICE_PROJECT}:${CI_COMMIT_SHORT_SHA}
+    - docker push ${DOCKER_IMAGE_PREFIX}/${GATEWAY_PROJECT}:${CI_COMMIT_SHORT_SHA}
+    - docker push ${DOCKER_IMAGE_PREFIX}/imogene-frontend:${CI_COMMIT_SHORT_SHA}
+
+    # Tag latest for main branch
+    - |
+      if [ "$CI_COMMIT_BRANCH" == "main" ]; then
+        docker tag ${DOCKER_IMAGE_PREFIX}/${EUREKA_PROJECT}:${CI_COMMIT_SHORT_SHA} ${DOCKER_IMAGE_PREFIX}/${EUREKA_PROJECT}:latest
+        docker tag ${DOCKER_IMAGE_PREFIX}/${GEN_SERVICE_PROJECT}:${CI_COMMIT_SHORT_SHA} ${DOCKER_IMAGE_PREFIX}/${GEN_SERVICE_PROJECT}:latest
+        docker tag ${DOCKER_IMAGE_PREFIX}/${GA_SERVICE_PROJECT}:${CI_COMMIT_SHORT_SHA} ${DOCKER_IMAGE_PREFIX}/${GA_SERVICE_PROJECT}:latest
+        docker tag ${DOCKER_IMAGE_PREFIX}/${GATEWAY_PROJECT}:${CI_COMMIT_SHORT_SHA} ${DOCKER_IMAGE_PREFIX}/${GATEWAY_PROJECT}:latest
+        docker tag ${DOCKER_IMAGE_PREFIX}/imogene-frontend:${CI_COMMIT_SHORT_SHA} ${DOCKER_IMAGE_PREFIX}/imogene-frontend:latest
+      
+        docker push ${DOCKER_IMAGE_PREFIX}/${EUREKA_PROJECT}:latest
+        docker push ${DOCKER_IMAGE_PREFIX}/${GEN_SERVICE_PROJECT}:latest
+        docker push ${DOCKER_IMAGE_PREFIX}/${GA_SERVICE_PROJECT}:latest
+        docker push ${DOCKER_IMAGE_PREFIX}/${GATEWAY_PROJECT}:latest
+        docker push ${DOCKER_IMAGE_PREFIX}/imogene-frontend:latest
+      fi
+  dependencies:
+    - build
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "main"'
+    - if: '$CI_COMMIT_TAG'
+    - when: manual
 release:
   stage: release
   image: registry.gitlab.com/gitlab-org/release-cli:latest
