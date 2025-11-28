@@ -2,20 +2,21 @@
 
 variables:
   GRADLE_USER_HOME: "$CI_PROJECT_DIR/.gradle"
-  DOCKER_IMAGE: "$CI_REGISTRY_IMAGE:$CI_COMMIT_SHORT_SHA"
+  DOCKER_IMAGE_PREFIX: "$CI_REGISTRY_IMAGE"
   DOCKER_DRIVER: overlay2
   DOCKER_TLS_CERTDIR: "/certs"
-  DOCKER_HOST: tcp://docker:2375
+  # Project names
+  GA_SERVICE_PROJECT: "imogene-ga-service"
+  GEN_SERVICE_PROJECT: "imogene-gen-service"
+  EUREKA_PROJECT: "imogene-eurekaserver"
+  GATEWAY_PROJECT: "imogene-gateway"
+  FRONTEND_PROJECT: "imogene-web"
 
 stages:
   - build
-  - docker
   - test
+  - docker
   - release
-
-before_script:
-  - export GRADLE_USER_HOME
-  - echo "Using Gradle cache at $GRADLE_USER_HOME"
 
 cache:
   key: "$CI_COMMIT_REF_NAME"
@@ -26,11 +27,15 @@ cache:
 build:
   image: gradle:9.2.0-jdk25-graal
   stage: build
+  before_script:
+    - export GRADLE_USER_HOME
+    - echo "Using Gradle cache at $GRADLE_USER_HOME"
   script:
     - gradle --build-cache assemble
   artifacts:
     paths:
       - build/libs/*.jar
+      - "**/build/libs/*.jar"
     expire_in: 1 hour
 
 test:
@@ -46,19 +51,24 @@ docker-build:
   stage: docker
   image: gradle:9.2.0-jdk25-graal
   services:
-    - name: docker:dind
+    - docker:24.0.5-dind
+  variables:
+    DOCKER_HOST: tcp://docker:2376
+    DOCKER_TLS_CERTDIR: "/certs"
+    DOCKER_TLS_VERIFY: 1
+    DOCKER_CERT_PATH: "$DOCKER_TLS_CERTDIR/client"
   before_script:
-    - apt-get update
-    - apt-get install -y apt-transport-https ca-certificates curl software-properties-common
-    - curl -fsSL https://download.docker.com/linux/ubuntu/gpg | apt-key add
-    - add-apt-repository "deb [arch=amd64] https://download.docker.com/linux/ubuntu $(lsb_release -cs) stable"
-    - apt-get update -y
-    - apt-get install -y docker-ce
-    - service docker start
+    - |
+      # Wait for Docker daemon to be ready
+      until docker info >/dev/null 2>&1; do
+        echo "Waiting for Docker daemon..."
+        sleep 1
+      done
     - docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD $CI_REGISTRY
   script:
     - echo "Building Docker images for commit $CI_COMMIT_SHORT_SHA"
 
+    # Build all Spring Boot services at once
     - gradle bootBuildImage
 
     # Build React Frontend using Dockerfile
@@ -77,7 +87,7 @@ docker-build:
     - docker push ${DOCKER_IMAGE_PREFIX}/${GATEWAY_PROJECT}:${CI_COMMIT_SHORT_SHA}
     - docker push ${DOCKER_IMAGE_PREFIX}/imogene-frontend:${CI_COMMIT_SHORT_SHA}
 
-    # Tag latest for main branch
+    # Tag and push latest for main branch
     - |
       if [ "$CI_COMMIT_BRANCH" == "main" ]; then
         docker tag ${DOCKER_IMAGE_PREFIX}/${EUREKA_PROJECT}:${CI_COMMIT_SHORT_SHA} ${DOCKER_IMAGE_PREFIX}/${EUREKA_PROJECT}:latest
@@ -111,5 +121,9 @@ release:
     description: |
       Automated release from pipeline $CI_PIPELINE_ID
       - Commit: $CI_COMMIT_SHORT_SHA
-      - Docker Image: $DOCKER_IMAGE
-      - Registry: $CI_REGISTRY_IMAGE
+      - Docker Images:
+        - $DOCKER_IMAGE_PREFIX/$EUREKA_PROJECT:$CI_COMMIT_SHORT_SHA
+        - $DOCKER_IMAGE_PREFIX/$GEN_SERVICE_PROJECT:$CI_COMMIT_SHORT_SHA
+        - $DOCKER_IMAGE_PREFIX/$GA_SERVICE_PROJECT:$CI_COMMIT_SHORT_SHA
+        - $DOCKER_IMAGE_PREFIX/$GATEWAY_PROJECT:$CI_COMMIT_SHORT_SHA
+        - $DOCKER_IMAGE_PREFIX/imogene-frontend:$CI_COMMIT_SHORT_SHA
