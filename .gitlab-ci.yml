@@ -24,6 +24,8 @@ cache:
 build:
   image: gradle:9.2.0-jdk25-graal
   stage: build
+  services:
+    - docker:dind
   script:
     - gradle --build-cache assemble
     - gradle bootBuildImage
