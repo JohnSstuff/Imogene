@@ -1,0 +1,399 @@
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: imogene
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: eurekaserver
+  namespace: imogene
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: eurekaserver
+  template:
+    metadata:
+      labels:
+        app: eurekaserver
+    spec:
+      containers:
+        - name: eurekaserver
+          image: imogene-eurekaserver:0.0.1-snapshot
+          imagePullPolicy: IfNotPresent  # For local images
+          ports:
+            - containerPort: 8761
+              name: http
+          resources:
+            requests:
+              memory: "512Mi"
+              cpu: "250m"
+            limits:
+              memory: "1Gi"
+              cpu: "500m"
+          livenessProbe:
+            httpGet:
+              path: /actuator/health
+              port: 8761
+            initialDelaySeconds: 60
+            periodSeconds: 10
+          readinessProbe:
+            httpGet:
+              path: /actuator/health
+              port: 8761
+
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: eurekaserver
+  namespace: imogene
+spec:
+  selector:
+    app: eurekaserver
+  ports:
+    - port: 8761
+      targetPort: 8761
+      name: http
+  type: ClusterIP  # Internal only - not exposed externally
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: imogene-gen-service
+  namespace: imogene
+spec:
+  replicas: 2  # Increased for HA
+  selector:
+    matchLabels:
+      app: imogene-gen-service
+  template:
+    metadata:
+      labels:
+        app: imogene-gen-service
+    spec:
+      containers:
+        - name: imogene-gen-service
+          image: imogene-gen-service:0.0.1-snapshot
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 8082
+              name: http
+          env:
+            - name: EUREKA_CLIENT_SERVICEURL_DEFAULTZONE
+              value: http://eurekaserver.imogene.svc.cluster.local:8761/eureka
+          resources:
+            requests:
+              memory: "512Mi"
+              cpu: "250m"
+            limits:
+              memory: "1Gi"
+              cpu: "1000m"
+          livenessProbe:
+            httpGet:
+              path: /actuator/health
+              port: 8082
+            initialDelaySeconds: 60
+            periodSeconds: 10
+          readinessProbe:
+            httpGet:
+              path: /actuator/health
+              port: 8082
+
+
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: imogene-gen-service
+  namespace: imogene
+spec:
+  selector:
+    app: imogene-gen-service
+  ports:
+    - port: 8082
+      targetPort: 8082
+      name: http
+  type: ClusterIP
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: imogene-ga-service
+  namespace: imogene
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: imogene-ga-service
+  template:
+    metadata:
+      labels:
+        app: imogene-ga-service
+    spec:
+      containers:
+        - name: imogene-ga-service
+          image: imogene-ga-service:0.0.1-snapshot
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 8081
+              name: http
+          env:
+            - name: EUREKA_CLIENT_SERVICEURL_DEFAULTZONE
+              value: http://eurekaserver.imogene.svc.cluster.local:8761/eureka
+          resources:
+            requests:
+              memory: "1Gi"
+              cpu: "250m"
+            limits:
+              memory: "4Gi" ##this is an insane amount of ram to allocate... the service is crashing due to ram requirements on less
+              cpu: "1000m"
+          livenessProbe:
+            httpGet:
+              path: /actuator/health
+              port: 8081
+            initialDelaySeconds: 60
+            periodSeconds: 10
+          readinessProbe:
+            httpGet:
+              path: /actuator/health
+              port: 8081
+
+
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: imogene-ga-service
+  namespace: imogene
+spec:
+  selector:
+    app: imogene-ga-service
+  ports:
+    - port: 8081
+      targetPort: 8081
+      name: http
+  type: ClusterIP
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: imogene-gateway
+  namespace: imogene
+spec:
+  replicas: 1  # might be causing issues with sticky session. needs to be investigated
+  selector:
+    matchLabels:
+      app: imogene-gateway
+  template:
+    metadata:
+      labels:
+        app: imogene-gateway
+    spec:
+      containers:
+        - name: imogene-gateway
+          image: imogene-gateway:0.0.1-snapshot
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 8080
+              name: http
+          env:
+            - name: EUREKA_CLIENT_SERVICEURL_DEFAULTZONE
+              value: http://eurekaserver.imogene.svc.cluster.local:8761/eureka
+          resources:
+            requests:
+              memory: "512Mi"
+              cpu: "250m"
+            limits:
+              memory: "1Gi"
+              cpu: "1000m"
+          livenessProbe:
+            httpGet:
+              path: /actuator/health
+              port: 8080
+            initialDelaySeconds: 60
+            periodSeconds: 10
+            failureThreshold: 3
+          readinessProbe:
+            httpGet:
+              path: /actuator/health
+              port: 8080
+            initialDelaySeconds: 30
+            periodSeconds: 5
+            failureThreshold: 3
+
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: imogene-gateway
+  namespace: imogene
+spec:
+  selector:
+    app: imogene-gateway
+  ports:
+    - port: 8080
+      targetPort: 8080
+      name: http
+  type: ClusterIP  # Only gateway exposed externally
+
+---
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  name: imogene-ga-service-hpa
+  namespace: imogene
+spec:
+  scaleTargetRef:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: imogene-ga-service
+  minReplicas: 2
+  maxReplicas: 5
+  metrics:
+    - type: Resource
+      resource:
+        name: cpu
+        target:
+          # Scale up when average CPU usage exceeds 50%
+          type: Utilization
+          averageUtilization: 50
+  behavior:
+
+    scaleDown:
+      policies:
+        - type: Pods
+          value: 1 # Scale down by 1 pod per step
+          periodSeconds: 30
+      selectPolicy: Max
+    scaleUp:
+      policies:
+        - type: Pods
+          value: 4 # Scale up by 4 pods per step
+          periodSeconds: 60
+      selectPolicy: Max
+
+---
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  name: imogene-gen-service-hpa
+  namespace: imogene
+spec:
+  scaleTargetRef:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: imogene-gen-service
+  minReplicas: 2
+  maxReplicas: 5
+  metrics:
+    - type: Resource
+      resource:
+        name: cpu
+        target:
+          # Scale up when average CPU usage exceeds 50%
+          type: Utilization
+          averageUtilization: 50
+  behavior:
+
+    scaleDown:
+      policies:
+        - type: Pods
+          value: 1 # Scale down by 1 pod per step
+          periodSeconds: 30
+      selectPolicy: Max
+    scaleUp:
+      policies:
+        - type: Pods
+          value: 4 # Scale up by 4 pods per step
+          periodSeconds: 60
+      selectPolicy: Max
+---
+# --- Frontend (React/Static Web App) Deployment ---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: imogene-frontend
+  namespace: imogene
+spec:
+  replicas: 2 #two replicas
+  selector:
+    matchLabels:
+      app: imogene-frontend
+  template:
+    metadata:
+      labels:
+        app: imogene-frontend
+    spec:
+      containers:
+        - name: imogene-frontend
+          image: imogene-frontend:0.0.1-snapshot
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 80 # Frontend typically runs on port 80
+              name: http
+          resources:
+            requests:
+              memory: "128Mi"
+              cpu: "100m"
+            limits:
+              memory: "256Mi"
+              cpu: "200m"
+
+---
+# --- Frontend Service ---
+apiVersion: v1
+kind: Service
+metadata:
+  name: imogene-frontend
+  namespace: imogene
+spec:
+  selector:
+    app: imogene-frontend
+  ports:
+    - port: 80
+      targetPort: 80
+      name: http
+  type: ClusterIP # Internal exposure, accessed via Ingress
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: imogene-combined-ingress
+  namespace: imogene
+spec:
+  ingressClassName: nginx
+  rules:
+    - http:
+        paths:
+
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: imogene-frontend #React Service (port 80)
+                port:
+                  number: 80
+
+
+          - path: /ga
+            pathType: Prefix
+            backend:
+              service:
+                name: imogene-gateway # Spring Cloud Gateway (port 8080)
+                port:
+                  number: 8080
+
+          - path: /gen
+            pathType: Prefix
+            backend:
+              service:
+                name: imogene-gateway # Spring Cloud Gateway (port 8080)
+                port:
+                  number: 8080

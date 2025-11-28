@@ -1,0 +1,19 @@
+server:
+  port: 8082
+#logging:
+ # level:
+  #  uk.ac.kent.imogenegenservice: DEBUG
+  #  org.springframework.web: DEBUG
+  #  org.springframework.boot: DEBUG
+   # org.springframework: INFO
+
+spring:
+  application:
+    name: imogene-gen
+
+eureka:
+  client:
+    serviceUrl:
+      defaultZone: http://localhost:8761/eureka/
+  instance:
+    prefer-ip-address: true
