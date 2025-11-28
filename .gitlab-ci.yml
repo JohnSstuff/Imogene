@@ -32,7 +32,7 @@ build:
   before_script:
     - export GRADLE_USER_HOME
     # Wait for Docker daemon to be ready
-    - until docker info > /dev/null 2>&1; do echo "Waiting for docker..."; sleep 1; done
+    - docker info
     # Login to GitLab Container Registry for bootBuildImage --publishImage
     - echo $CI_REGISTRY_PASSWORD | docker login -u $CI_REGISTRY_USER --password-stdin $CI_REGISTRY
   script:
