@@ -5,6 +5,9 @@ variables:
   DOCKER_IMAGE: "$CI_REGISTRY_IMAGE:$CI_COMMIT_SHORT_SHA"
   DOCKER_DRIVER: overlay2
   DOCKER_TLS_CERTDIR: "/certs"
+  DOCKER_HOST: tcp://docker:2376
+  DOCKER_TLS_VERIFY: 1
+  DOCKER_CERT_PATH: "$DOCKER_TLS_CERTDIR/client"
 
 stages:
   - build
@@ -25,10 +28,24 @@ build:
   image: gradle:9.2.0-jdk25-graal
   stage: build
   services:
-    - docker:dind
+    - docker:27-dind
+  before_script:
+    - export GRADLE_USER_HOME
+    # Wait for Docker daemon to be ready
+    - until docker info > /dev/null 2>&1; do echo "Waiting for docker..."; sleep 1; done
+    # Login to GitLab Container Registry for bootBuildImage --publishImage
+    - echo $CI_REGISTRY_PASSWORD | docker login -u $CI_REGISTRY_USER --password-stdin $CI_REGISTRY
   script:
+    # Build JAR
     - gradle --build-cache assemble
-    - gradle bootBuildImage
+    # Build and push Docker image in one step
+    - gradle bootBuildImage --imageName=${DOCKER_IMAGE} --publishImage
+    # Also tag and push as 'latest' if on main branch
+    - |
+      if [ "$CI_COMMIT_BRANCH" = "main" ]; then
+        docker tag ${DOCKER_IMAGE} ${CI_REGISTRY_IMAGE}:latest
+        docker push ${CI_REGISTRY_IMAGE}:latest
+      fi
   artifacts:
     paths:
       - build/libs/*.jar
@@ -57,3 +74,9 @@ release:
       - Commit: $CI_COMMIT_SHORT_SHA
       - Docker Image: $DOCKER_IMAGE
       - Registry: $CI_REGISTRY_IMAGE
+    assets:
+      links:
+        - name: "Docker Image (SHA)"
+          url: "$CI_REGISTRY_IMAGE:$CI_COMMIT_SHORT_SHA"
+        - name: "Docker Image (latest)"
+          url: "$CI_REGISTRY_IMAGE:latest"
