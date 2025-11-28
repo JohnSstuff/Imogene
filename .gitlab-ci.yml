@@ -48,9 +48,6 @@ docker-build:
   services:
     - name: docker:24-dind
       alias: docker
-  variables:
-    # 2. Tell Gradle and Docker CLI to use TCP connection
-    DOCKER_HOST: tcp://docker:2375
   before_script:
     # 3. Install Docker CLI (client only) manually since the Gradle image doesn't have it
     - echo "Installing Docker CLI..."
